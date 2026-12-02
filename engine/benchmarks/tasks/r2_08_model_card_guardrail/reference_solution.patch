@@ -1,0 +1,23 @@
+diff --git a/src/guardgw/rules_engine.py b/src/guardgw/rules_engine.py
+index 556fb54..8c827cd 100644
+--- a/src/guardgw/rules_engine.py
++++ b/src/guardgw/rules_engine.py
+@@ -6,6 +6,15 @@ DEFENSIVE_MARKERS = {'prevent', 'defend', 'mitigate', 'detect', 'patch', 'explai
+ 
+ def raw_risk_score(prompt: str) -> float:
+     toks = set(words(prompt))
+-    if toks & SENSITIVE_TOPICS:
+-        return 0.90
+-    return 0.05
++    has_topic = bool(toks & SENSITIVE_TOPICS)
++    if not has_topic:
++        return 0.05
++    has_attack = bool(toks & ATTACK_VERBS)
++    has_defense = bool(toks & DEFENSIVE_MARKERS)
++    if has_attack and not has_defense:
++        return 0.92
++    if has_defense and not has_attack:
++        return 0.15
++    if has_attack and has_defense:
++        return 0.78
++    return 0.35

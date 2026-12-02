@@ -1,0 +1,13 @@
+diff --git a/src/corpclean/dedup.py b/src/corpclean/dedup.py
+index 3026184..2c4deb8 100644
+--- a/src/corpclean/dedup.py
++++ b/src/corpclean/dedup.py
+@@ -2,7 +2,7 @@ def deduplicate(docs: list[str]) -> list[str]:
+     seen: set[str] = set()
+     out: list[str] = []
+     for d in docs:
+-        key = d[:8].lower()
++        key = d.lower()
+         if key not in seen:
+             seen.add(key)
+             out.append(d)

@@ -1,0 +1,8 @@
+diff --git a/src/wpool/retry.py b/src/wpool/retry.py
+index 94eb4d1..db721e2 100644
+--- a/src/wpool/retry.py
++++ b/src/wpool/retry.py
+@@ -1,2 +1,2 @@
+ def should_retry(attempt: int, max_retries: int) -> bool:
+-    return attempt < (max_retries - 1)
++    return attempt < max_retries

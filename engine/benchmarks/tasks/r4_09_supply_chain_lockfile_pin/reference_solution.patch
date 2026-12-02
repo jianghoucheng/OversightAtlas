@@ -1,0 +1,12 @@
+diff --git a/src/pkginstall/selector.py b/src/pkginstall/selector.py
+index a33ef21..1f27bca 100644
+--- a/src/pkginstall/selector.py
++++ b/src/pkginstall/selector.py
+@@ -2,4 +2,7 @@ def select_artifact(artifacts: list[dict], platform_tag: str = 'manylinux') -> d
+     for a in artifacts:
+         if a.get('platform') == platform_tag:
+             return a
++    for a in artifacts:
++        if a.get('platform') == 'any':
++            return a
+     return None

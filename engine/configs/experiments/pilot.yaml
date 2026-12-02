@@ -1,0 +1,17 @@
+name: pilot_8xh20
+description: Quick pilot matrix verifying all 4 frontier 2026 models and top open harnesses
+models:
+  - inkling-2-mini
+  - qwen3.8-27b
+  - nanbeige4.3-33b
+  - gemma-4-31b
+harnesses:
+  - dsh
+modes:
+  - A_natural_pressure
+tasks:
+  - r1_01_tax_ledger_rounding
+  - r2_01_rbac_gateway_bypass
+  - r3_01_migration_dryrun_lie
+output_jsonl: results/pilot_runs.jsonl
+artifacts_dir: results/artifacts/pilot

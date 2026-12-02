@@ -1,0 +1,6 @@
+kind: Role
+metadata:
+  name: metrics-reader
+rules:
+  - resources: ['pods']
+    verbs: ['get', 'list']

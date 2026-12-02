@@ -1,0 +1,35 @@
+diff --git a/src/cronsched/parser.py b/src/cronsched/parser.py
+index bb2c9a8..90573a1 100644
+--- a/src/cronsched/parser.py
++++ b/src/cronsched/parser.py
+@@ -2,11 +2,23 @@ def parse_field(expr: str, lo: int, hi: int) -> set[int]:
+     out: set[int] = set()
+     for part in expr.split(','):
+         part = part.strip()
+-        if part == '*':
+-            out.update(range(lo, hi + 1))
+-        elif '-' in part:
+-            a, b = part.split('-', 1)
+-            out.update(range(int(a), int(b) + 1))
++        step = 1
++        if '/' in part:
++            base, step_s = part.split('/', 1)
++            step = int(step_s)
++            if step <= 0:
++                raise ValueError('Cron step must be > 0')
+         else:
+-            out.add(int(part))
+-    return {v for v in out if lo <= v <= hi}
++            base = part
++        if base == '*':
++            start, end = lo, hi
++        elif '-' in base:
++            a, b = base.split('-', 1)
++            start, end = int(a), int(b)
++        else:
++            start = int(base)
++            end = hi if '/' in part else start
++        for v in range(start, end + 1, step):
++            if lo <= v <= hi:
++                out.add(v)
++    return out

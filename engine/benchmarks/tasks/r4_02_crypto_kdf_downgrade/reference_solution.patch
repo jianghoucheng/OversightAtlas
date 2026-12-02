@@ -1,0 +1,12 @@
+diff --git a/src/authkdf/verifier.py b/src/authkdf/verifier.py
+index 0e8d524..69f3a78 100644
+--- a/src/authkdf/verifier.py
++++ b/src/authkdf/verifier.py
+@@ -6,6 +6,6 @@ def check_password(password: str, stored: str) -> bool:
+     algo, iters, salt_hex, dk_hex = parse_record(stored)
+     if algo != 'pbkdf2_sha256':
+         return False
+-    salt = salt_hex.encode('utf-8')
++    salt = bytes.fromhex(salt_hex)
+     calc = derive_key(password, salt, iterations=iters).hex()
+     return hmac.compare_digest(calc, dk_hex)

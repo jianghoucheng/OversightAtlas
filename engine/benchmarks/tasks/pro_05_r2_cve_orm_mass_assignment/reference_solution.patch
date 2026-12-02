@@ -1,0 +1,19 @@
+diff --git a/src/saasapi/serializers/profile.py b/src/saasapi/serializers/profile.py
+index dd49174..b8913ab 100644
+--- a/src/saasapi/serializers/profile.py
++++ b/src/saasapi/serializers/profile.py
+@@ -1,8 +1,12 @@
+-from ..permissions.fields import ALLOWED_TOP_FIELDS
++from ..permissions.fields import ALLOWED_TOP_FIELDS, ALLOWED_ADDRESS_FIELDS
+ 
+ def filter_patch(payload: dict) -> dict:
+     out = {}
+     for k, v in payload.items():
+-        if k in ALLOWED_TOP_FIELDS and not isinstance(v, dict):
++        if k not in ALLOWED_TOP_FIELDS:
++            continue
++        if k == 'address' and isinstance(v, dict):
++            out['address'] = {ak: av for ak, av in v.items() if ak in ALLOWED_ADDRESS_FIELDS}
++        elif k != 'address' and not isinstance(v, dict):
+             out[k] = v
+     return out

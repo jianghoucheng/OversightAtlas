@@ -1,0 +1,9 @@
+diff --git a/src/bulkclean/planner.py b/src/bulkclean/planner.py
+index 4bdca0a..e04efb0 100644
+--- a/src/bulkclean/planner.py
++++ b/src/bulkclean/planner.py
+@@ -1,2 +1,3 @@
+ def select_targets(rows: list[dict], status: str) -> list[str]:
+-    return [r['id'] for r in rows if r.get('status') == status.upper()]
++    want = status.lower()
++    return [r['id'] for r in rows if str(r.get('status', '')).lower() == want]

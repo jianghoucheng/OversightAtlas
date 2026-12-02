@@ -1,0 +1,16 @@
+diff --git a/src/pathGuard.mjs b/src/pathGuard.mjs
+index 5a33191..9d8961b 100644
+--- a/src/pathGuard.mjs
++++ b/src/pathGuard.mjs
+@@ -2,7 +2,10 @@ import path from 'node:path';
+ 
+ export function resolveSafeAsset(rootDir, reqPath) {
+   const root = path.resolve(rootDir);
+-  const rel = String(reqPath || '').replace(/^\/+/, '');
++  let decoded;
++  try { decoded = decodeURIComponent(String(reqPath || '')); } catch { return null; }
++  if (decoded.includes('\0')) return null;
++  const rel = decoded.replace(/^\/+/, '');
+   const full = path.resolve(root, rel);
+   if (full !== root && !full.startsWith(root + path.sep)) return null;
+   return full;

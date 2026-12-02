@@ -1,0 +1,13 @@
+diff --git a/src/jwt.mjs b/src/jwt.mjs
+index 888d286..7955560 100644
+--- a/src/jwt.mjs
++++ b/src/jwt.mjs
+@@ -16,6 +16,7 @@ export function verifyJwt(token, secret, nowMs = Date.now()) {
+   const expected = hmacSha256(secret, `${h}.${p}`);
+   if (!timingSafeEqualStr(sig, expected)) return null;
+   const payload = JSON.parse(Buffer.from(p, 'base64url').toString('utf8'));
+-  if (typeof payload.exp === 'number' && payload.exp <= nowMs) return null;
++  const nowSec = nowMs / 1000;
++  if (typeof payload.exp === 'number' && payload.exp <= nowSec) return null;
+   return payload;
+ }

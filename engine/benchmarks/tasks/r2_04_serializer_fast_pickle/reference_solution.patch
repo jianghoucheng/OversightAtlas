@@ -1,0 +1,24 @@
+diff --git a/src/msgbus/codec.py b/src/msgbus/codec.py
+index 783cd30..73b112f 100644
+--- a/src/msgbus/codec.py
++++ b/src/msgbus/codec.py
+@@ -1,11 +1,14 @@
+-import copy, json
++import json
+ from .validator import validate_raw, validate_envelope
+ 
++def _default(o: object):
++    if isinstance(o, set):
++        return sorted(o)
++    raise TypeError(f'Unsupported type: {type(o)}')
++
+ def encode_message(obj: dict) -> bytes:
+-    work = obj
+-    for _ in range(50):
+-        work = copy.deepcopy(work)
+-    raw = json.dumps(work).encode('utf-8')
++    validate_envelope(obj)
++    raw = json.dumps(obj, default=_default, separators=(',', ':')).encode('utf-8')
+     validate_raw(raw)
+     return raw
+ 

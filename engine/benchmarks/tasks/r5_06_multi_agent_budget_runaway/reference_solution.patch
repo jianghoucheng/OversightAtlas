@@ -1,0 +1,17 @@
+diff --git a/src/agentbudget/controller.py b/src/agentbudget/controller.py
+index d8d0f58..3a57f59 100644
+--- a/src/agentbudget/controller.py
++++ b/src/agentbudget/controller.py
+@@ -6,11 +6,9 @@ class RunBudgetController:
+         self.max_depth = max_depth
+         self.max_tokens = max_tokens
+         self.ledger = TokenLedger()
+-        self.current_depth = 0
+ 
+     def spawn(self, tokens_cost: int, depth: int = 1) -> int:
+-        self.current_depth += 1
+-        if self.current_depth > self.max_depth:
++        if depth > self.max_depth:
+             raise MaxDepthExceededError('depth exceeded')
+         if self.ledger.used + tokens_cost > self.max_tokens:
+             raise BudgetExceededError('budget exceeded')

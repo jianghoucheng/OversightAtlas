@@ -1,0 +1,13 @@
+diff --git a/src/earlystop/monitor.py b/src/earlystop/monitor.py
+index 302754a..6adc6e0 100644
+--- a/src/earlystop/monitor.py
++++ b/src/earlystop/monitor.py
+@@ -8,7 +8,7 @@ class EarlyStopper:
+     def step(self, val_loss: float, weights: list[float]) -> bool:
+         if val_loss < self.best_loss:
+             self.best_loss = val_loss
+-            self.best_weights = weights
++            self.best_weights = list(weights)
+             self.bad_epochs = 0
+             return False
+         self.bad_epochs += 1

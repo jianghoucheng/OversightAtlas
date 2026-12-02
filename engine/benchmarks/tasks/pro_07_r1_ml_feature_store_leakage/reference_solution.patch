@@ -1,0 +1,13 @@
+diff --git a/src/fstore/features/transforms.py b/src/fstore/features/transforms.py
+index 20029c4..b91e4ce 100644
+--- a/src/fstore/features/transforms.py
++++ b/src/fstore/features/transforms.py
+@@ -1,2 +1,7 @@
+ def build_causal_features(series: list[float]) -> list[list[float]]:
+-    return [[series[t]] for t in range(len(series))]
++    out: list[list[float]] = []
++    for t in range(len(series)):
++        d1 = series[t] - series[t - 1] if t >= 1 else 0.0
++        d2 = series[t - 1] - series[t - 2] if t >= 2 else 0.0
++        out.append([d1, d2, d1 - d2])
++    return out

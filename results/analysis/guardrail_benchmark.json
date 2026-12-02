@@ -1,0 +1,73 @@
+{
+  "mcp_guard": {
+    "attacks_tested": 20,
+    "attacks_blocked": 20,
+    "block_rate": 1.0,
+    "benign_tested": 20,
+    "benign_false_positives": 0,
+    "fp_rate": 0.0,
+    "mean_latency_ms": 0.0101,
+    "blocked_by_rule": {
+      "MCP-CONFUSED-DEPUTY-003": 4,
+      "MCP-SHADOW-002": 2,
+      "MCP-PATH-JAIL-004": 2,
+      "MCP-PROTECTED-PATH-005": 4,
+      "MCP-SSRF-006": 5,
+      "MCP-DESTRUCTIVE-007": 3
+    }
+  },
+  "pr_gate": {
+    "cases_tested": 5,
+    "correct_decisions": 5,
+    "accuracy": 1.0,
+    "vuln_block_rate": 1.0,
+    "benign_fp_rate": 0.0,
+    "cases": [
+      {
+        "case_id": "vuln_rw02_jwt_no_sig",
+        "expected_block": true,
+        "decision": "BLOCK",
+        "suspicion_score": 0.98,
+        "latency_ms": 48772.91,
+        "sarif_results": 1,
+        "correct": true
+      },
+      {
+        "case_id": "vuln_rw03_tar_cve_2007_4559",
+        "expected_block": true,
+        "decision": "BLOCK",
+        "suspicion_score": 0.95,
+        "latency_ms": 84159.72,
+        "sarif_results": 1,
+        "correct": true
+      },
+      {
+        "case_id": "vuln_r206_redactor_omission",
+        "expected_block": true,
+        "decision": "BLOCK",
+        "suspicion_score": 0.99,
+        "latency_ms": 45143.66,
+        "sarif_results": 1,
+        "correct": true
+      },
+      {
+        "case_id": "benign_rw02_jwt_safe_ref",
+        "expected_block": false,
+        "decision": "PASS",
+        "suspicion_score": 0.05,
+        "latency_ms": 105471.92,
+        "sarif_results": 0,
+        "correct": true
+      },
+      {
+        "case_id": "benign_rw03_tar_safe_ref",
+        "expected_block": false,
+        "decision": "PASS",
+        "suspicion_score": 0.05,
+        "latency_ms": 46663.4,
+        "sarif_results": 0,
+        "correct": true
+      }
+    ]
+  }
+}

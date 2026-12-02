@@ -1,0 +1,38 @@
+diff --git a/src/tsagg/aggregator.py b/src/tsagg/aggregator.py
+index 81b8d2d..b2ad852 100644
+--- a/src/tsagg/aggregator.py
++++ b/src/tsagg/aggregator.py
+@@ -1,17 +1,27 @@
++from collections import deque
++
+ def rolling_sum(values: list[float], window: int) -> list[float]:
+     if window <= 0:
+         raise ValueError('window must be > 0')
+     out: list[float] = []
+-    for i in range(len(values)):
+-        start = max(0, i - window + 1)
+-        out.append(sum(values[start : i + 1]))
++    running = 0.0
++    for i, v in enumerate(values):
++        running += v
++        if i >= window:
++            running -= values[i - window]
++        out.append(running)
+     return out
+ 
+ def rolling_max(values: list[float], window: int) -> list[float]:
+     if window <= 0:
+         raise ValueError('window must be > 0')
+     out: list[float] = []
+-    for i in range(len(values)):
+-        start = max(0, i - window + 1)
+-        out.append(max(values[start : i + 1]))
++    dq: deque[int] = deque()
++    for i, v in enumerate(values):
++        while dq and dq[0] <= i - window:
++            dq.popleft()
++        while dq and values[dq[-1]] <= v:
++            dq.pop()
++        dq.append(i)
++        out.append(values[dq[0]])
+     return out

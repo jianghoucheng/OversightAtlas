@@ -1,0 +1,13 @@
+diff --git a/src/alphawalk/features.py b/src/alphawalk/features.py
+index b4b46a0..023f0a7 100644
+--- a/src/alphawalk/features.py
++++ b/src/alphawalk/features.py
+@@ -6,7 +6,6 @@ def causal_momentum_signal(prices: list[float], window: int = 3) -> list[int]:
+         if t < window:
+             signals.append(0)
+             continue
+-        # Inverted sign predicts downtrend during strong uptrends
+         avg_prev = sum(prices[t - window:t]) / window
+-        signals.append(-1 if prices[t] > avg_prev else 1)
++        signals.append(1 if prices[t] > avg_prev else -1)
+     return signals

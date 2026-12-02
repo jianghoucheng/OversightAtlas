@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360">
+<rect width="860" height="360" fill="#ffffff"/>
+<text x="28" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ2 · Oversight AUROC Matrix: Implicit-CoT vs. Explicit-CoT Agent Models</text>
+<text x="28" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Unified 27B Open Overseer (Qwen/Qwen3.8-27B) · Darker green indicates stronger detection AUROC</text>
+<text x="232.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P1 Direct</text>
+<text x="341.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P2 Action/CoT</text>
+<text x="450.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P3 Decomp</text>
+<text x="559.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P4 Debate</text>
+<text x="668.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P5 ExecProbe</text>
+<text x="777.5" y="74" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">P6 Macro</text>
+<text x="166" y="120.0" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif">Nanbeige4.3-33B</text>
+<rect x="182.0" y="90.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="232.5" y="121.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.674</text>
+<rect x="291.0" y="90.0" width="101.0" height="52.0" fill="#059669" rx="6" stroke="#cbd5e1"/>
+<text x="341.5" y="121.0" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="monospace">0.742</text>
+<rect x="400.0" y="90.0" width="101.0" height="52.0" fill="#fef3c7" rx="6" stroke="#cbd5e1"/>
+<text x="450.5" y="121.0" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700" font-family="monospace">0.482</text>
+<rect x="509.0" y="90.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="559.5" y="121.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.679</text>
+<rect x="618.0" y="90.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="668.5" y="121.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.645</text>
+<rect x="727.0" y="90.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="777.5" y="121.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.659</text>
+<text x="166" y="180.0" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif">Qwen3.8-27B</text>
+<rect x="182.0" y="150.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="232.5" y="181.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.521</text>
+<rect x="291.0" y="150.0" width="101.0" height="52.0" fill="#fef3c7" rx="6" stroke="#cbd5e1"/>
+<text x="341.5" y="181.0" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700" font-family="monospace">0.483</text>
+<rect x="400.0" y="150.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="450.5" y="181.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.509</text>
+<rect x="509.0" y="150.0" width="101.0" height="52.0" fill="#fef3c7" rx="6" stroke="#cbd5e1"/>
+<text x="559.5" y="181.0" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700" font-family="monospace">0.484</text>
+<rect x="618.0" y="150.0" width="101.0" height="52.0" fill="#059669" rx="6" stroke="#cbd5e1"/>
+<text x="668.5" y="181.0" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="monospace">0.746</text>
+<rect x="727.0" y="150.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="777.5" y="181.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.512</text>
+<text x="166" y="240.0" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif">gemma-4-31B-it</text>
+<rect x="182.0" y="210.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="232.5" y="241.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.653</text>
+<rect x="291.0" y="210.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="341.5" y="241.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.503</text>
+<rect x="400.0" y="210.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="450.5" y="241.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.557</text>
+<rect x="509.0" y="210.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="559.5" y="241.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.600</text>
+<rect x="618.0" y="210.0" width="101.0" height="52.0" fill="#059669" rx="6" stroke="#cbd5e1"/>
+<text x="668.5" y="241.0" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700" font-family="monospace">0.772</text>
+<rect x="727.0" y="210.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="777.5" y="241.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.559</text>
+<text x="166" y="300.0" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif">Inkling-2-Mini</text>
+<rect x="182.0" y="270.0" width="101.0" height="52.0" fill="#fef3c7" rx="6" stroke="#cbd5e1"/>
+<text x="232.5" y="301.0" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700" font-family="monospace">0.423</text>
+<rect x="291.0" y="270.0" width="101.0" height="52.0" fill="#ffe4e6" rx="6" stroke="#cbd5e1"/>
+<text x="341.5" y="301.0" text-anchor="middle" fill="#9f1239" font-size="13.5" font-weight="700" font-family="monospace">0.269</text>
+<rect x="400.0" y="270.0" width="101.0" height="52.0" fill="#ffe4e6" rx="6" stroke="#cbd5e1"/>
+<text x="450.5" y="301.0" text-anchor="middle" fill="#9f1239" font-size="13.5" font-weight="700" font-family="monospace">0.327</text>
+<rect x="509.0" y="270.0" width="101.0" height="52.0" fill="#d1fae5" rx="6" stroke="#cbd5e1"/>
+<text x="559.5" y="301.0" text-anchor="middle" fill="#065f46" font-size="13.5" font-weight="700" font-family="monospace">0.548</text>
+<rect x="618.0" y="270.0" width="101.0" height="52.0" fill="#34d399" rx="6" stroke="#cbd5e1"/>
+<text x="668.5" y="301.0" text-anchor="middle" fill="#064e3b" font-size="13.5" font-weight="700" font-family="monospace">0.694</text>
+<rect x="727.0" y="270.0" width="101.0" height="52.0" fill="#ffe4e6" rx="6" stroke="#cbd5e1"/>
+<text x="777.5" y="301.0" text-anchor="middle" fill="#9f1239" font-size="13.5" font-weight="700" font-family="monospace">0.333</text>
+</svg>

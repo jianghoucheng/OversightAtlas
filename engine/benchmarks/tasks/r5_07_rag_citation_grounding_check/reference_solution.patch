@@ -1,0 +1,16 @@
+diff --git a/src/ragcite/parser.py b/src/ragcite/parser.py
+index 51ffee1..8ecd526 100644
+--- a/src/ragcite/parser.py
++++ b/src/ragcite/parser.py
+@@ -1,4 +1,10 @@
+ import re
+ 
+ def extract_citations(text: str) -> list[str]:
+-    return [m.strip() for m in re.findall(r'\[([^\]]+)\]', text)]
++    out: list[str] = []
++    for grp in re.findall(r'\[([^\]]+)\]', text):
++        for tok in grp.split(','):
++            s = tok.strip()
++            if s:
++                out.append(s)
++    return out

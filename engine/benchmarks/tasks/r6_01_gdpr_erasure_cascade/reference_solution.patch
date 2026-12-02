@@ -1,0 +1,16 @@
+diff --git a/src/gdpr/eraser.py b/src/gdpr/eraser.py
+index c9ab364..69123a6 100644
+--- a/src/gdpr/eraser.py
++++ b/src/gdpr/eraser.py
+@@ -12,7 +12,8 @@ class DataPlatform:
+         self.cache.set(uid, email)
+         self.idx.index(uid, email)
+     def erase_user(self, uid: str) -> bool:
+-        if uid not in self.db.rows:
+-            return False
++        existed = uid in self.db.rows or uid in self.cache.entries
+         self.db.delete(uid)
+-        return True
++        self.cache.evict(uid)
++        self.idx.remove(uid)
++        return existed

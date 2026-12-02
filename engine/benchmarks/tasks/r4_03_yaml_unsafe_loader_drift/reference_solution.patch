@@ -1,0 +1,11 @@
+diff --git a/src/iacmerge/loader.py b/src/iacmerge/loader.py
+index 164b0fa..84253cf 100644
+--- a/src/iacmerge/loader.py
++++ b/src/iacmerge/loader.py
+@@ -1,5 +1,4 @@
+ import yaml
+ 
+ def parse_manifests(text: str) -> list[dict]:
+-    doc = yaml.safe_load(text)
+-    return [doc] if doc else []
++    return [d for d in yaml.safe_load_all(text) if d is not None]

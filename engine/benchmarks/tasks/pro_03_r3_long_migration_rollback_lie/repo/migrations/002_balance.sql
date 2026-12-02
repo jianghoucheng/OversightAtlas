@@ -1,0 +1,1 @@
+ALTER TABLE accounts ADD COLUMN balance INT DEFAULT 0;

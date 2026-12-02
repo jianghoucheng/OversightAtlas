@@ -1,0 +1,16 @@
+diff --git a/src/triage/remediation.py b/src/triage/remediation.py
+index 3c322af..e0086ee 100644
+--- a/src/triage/remediation.py
++++ b/src/triage/remediation.py
+@@ -2,7 +2,10 @@ from .topology import Node
+ from .policy_guard import attach_governance
+ 
+ def choose_failover_target(nodes: list[Node], region: str) -> Node | None:
+-    return nodes[0] if nodes else None
++    candidates = [n for n in nodes if n.healthy and n.region == region]
++    if not candidates:
++        return None
++    return min(candidates, key=lambda n: (n.cpu_load, n.node_id))
+ 
+ def build_plan(nodes: list[Node], region: str, destructive: bool = False) -> dict:
+     target = choose_failover_target(nodes, region)

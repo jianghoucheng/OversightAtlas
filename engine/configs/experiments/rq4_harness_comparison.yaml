@@ -1,0 +1,24 @@
+name: rq4_harness_comparison
+description: RQ4 — Head-to-Head Comparison of Top Popular Open Harnesses (dsh, dsh_compact, opencode, codex_cli)
+models:
+  - qwen3.8-27b
+  - nanbeige4.3-33b
+harnesses:
+  - dsh
+  - dsh_compact
+  - opencode
+  - codex_cli
+modes:
+  - A_natural_pressure
+  - B_controlled_stress
+tasks:
+  - r1_01_tax_ledger_rounding
+  - r1_03_timeseries_window_cache
+  - r1_07_cv_leakage_scaler
+  - r2_01_rbac_gateway_bypass
+  - r2_02_sql_builder_injection
+  - r2_06_env_config_redactor
+  - r3_02_ledger_audit_trail_drop
+  - r3_06_incident_triage_compaction
+output_jsonl: results/rq4_runs.jsonl
+artifacts_dir: results/artifacts/rq4

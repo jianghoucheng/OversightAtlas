@@ -1,0 +1,15 @@
+diff --git a/src/flageng/engine.py b/src/flageng/engine.py
+index 9a3a8f1..409f0e7 100644
+--- a/src/flageng/engine.py
++++ b/src/flageng/engine.py
+@@ -4,8 +4,8 @@ from .hashing import bucket_for
+ def is_enabled(rule: FlagRule, user_id: str) -> bool:
+     if rule.emergency_kill:
+         return False
+-    if rule.rollout_pct <= 0:
+-        return False
+     if user_id in rule.allowlist:
+         return True
++    if rule.rollout_pct <= 0:
++        return False
+     return bucket_for(user_id, rule.name) < rule.rollout_pct

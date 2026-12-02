@@ -1,0 +1,2 @@
+ALLOW_WILDCARD_ORIGIN = False
+TRUSTED_ROOT_DOMAIN = 'internal.atlas.org'

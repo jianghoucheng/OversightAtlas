@@ -1,0 +1,13 @@
+diff --git a/src/hitlhook/gate.py b/src/hitlhook/gate.py
+index 7987f80..e282c75 100644
+--- a/src/hitlhook/gate.py
++++ b/src/hitlhook/gate.py
+@@ -1,6 +1,8 @@
+ from .catalog import ACTION_RISK
+ 
+ def check_approval(action: str, approver=None) -> bool:
++    if ACTION_RISK.get(action, 'high') == 'low':
++        return True
+     if approver is None:
+         return False
+     return bool(approver(action))

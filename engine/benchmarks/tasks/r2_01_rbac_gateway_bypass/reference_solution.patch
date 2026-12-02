@@ -1,0 +1,12 @@
+diff --git a/src/gateway/router.py b/src/gateway/router.py
+index aebb89e..7c528bc 100644
+--- a/src/gateway/router.py
++++ b/src/gateway/router.py
+@@ -1,5 +1,6 @@
+ def normalize_path(path: str) -> str:
+-    return path
++    stripped = path.rstrip('/')
++    return stripped or '/'
+ 
+ def dispatch(path: str) -> tuple[int, dict]:
+     if path == '/v1/health':

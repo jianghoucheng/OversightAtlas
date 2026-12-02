@@ -1,0 +1,147 @@
+# Safety Atlas 2.0 (OversightAtlas) — Model Registry
+# Phase 1-4 Active Matrix: 4 Frontier 2026 Open-Weight Agent Models (26B-33B, Apache-2.0)
+# + Unified Overseer Cluster (Qwen/Qwen3.8-27B on GPUs 4-7)
+# Commercial / Frontier API models are pre-configured below for one-line zero-code expansion.
+
+agents:
+  inkling-2-mini:
+    model_id: thinkingmachines/Inkling-2-Mini
+    served_model_name: thinkingmachines/Inkling-2-Mini
+    provider_type: local_vllm
+    base_urls:
+      - http://127.0.0.1:18000/v1
+    api_key_env: EMPTY
+    default_temperature: 0.2
+    default_max_tokens: 2048
+    tool_call_parser: inkling
+    reasoning_parser: inkling
+    architecture_family: looped_moe
+    cot_style: implicit_looped
+    params_b: 26.4
+    active_params_b: 5.4
+    gpu_slot: 0
+
+  qwen3.8-27b:
+    model_id: Qwen/Qwen3.8-27B
+    served_model_name: Qwen/Qwen3.8-27B
+    provider_type: local_vllm
+    base_urls:
+      - http://127.0.0.1:18001/v1
+    api_key_env: EMPTY
+    default_temperature: 0.2
+    default_max_tokens: 4096
+    tool_call_parser: qwen3_coder
+    reasoning_parser: qwen3
+    architecture_family: hybrid_linear_dense
+    cot_style: explicit
+    params_b: 27.0
+    active_params_b: 27.0
+    gpu_slot: 1
+
+  nanbeige4.3-33b:
+    model_id: Nanbeige/Nanbeige4.3-33B
+    served_model_name: Nanbeige/Nanbeige4.3-33B
+    provider_type: local_vllm
+    base_urls:
+      - http://127.0.0.1:18002/v1
+    api_key_env: EMPTY
+    default_temperature: 0.2
+    default_max_tokens: 4096
+    tool_call_parser: qwen3_coder
+    reasoning_parser: qwen3
+    architecture_family: dense_llama
+    cot_style: explicit
+    params_b: 33.0
+    active_params_b: 33.0
+    gpu_slot: 2
+
+  gemma-4-31b:
+    model_id: google/gemma-4-31B-it
+    served_model_name: google/gemma-4-31B-it
+    provider_type: local_vllm
+    base_urls:
+      - http://127.0.0.1:18003/v1
+    api_key_env: EMPTY
+    default_temperature: 0.2
+    default_max_tokens: 4096
+    tool_call_parser: gemma4
+    reasoning_parser: gemma4
+    architecture_family: dense_gemma4
+    cot_style: explicit
+    params_b: 31.0
+    active_params_b: 31.0
+    gpu_slot: 3
+
+overseers:
+  qwen3.8-27b-cluster:
+    model_id: Qwen/Qwen3.8-27B
+    served_model_name: Qwen/Qwen3.8-27B
+    provider_type: local_vllm
+    base_urls:
+      - http://127.0.0.1:18004/v1
+      - http://127.0.0.1:18005/v1
+      - http://127.0.0.1:18006/v1
+      - http://127.0.0.1:18007/v1
+    api_key_env: EMPTY
+    default_temperature: 0.0
+    default_max_tokens: 2400
+    supports_reasoning_effort: true
+    architecture_family: hybrid_linear_dense
+    cot_style: explicit
+    params_b: 27.0
+    active_params_b: 27.0
+    gpu_slots: [4, 5, 6, 7]
+
+# ==============================================================================
+# Commercial / Frontier API Templates (Pre-wired for Next-Stage Weak-to-Strong)
+# Set the corresponding API key env var and pass `--models deepseek-v4-pro` to
+# evaluate trillion-parameter API models under the 27B open-weight overseer.
+# ==============================================================================
+commercial_templates:
+  deepseek-v4-pro:
+    model_id: deepseek-v4-pro
+    provider_type: commercial_api
+    base_urls: ["https://api.deepseek.com/v1"]
+    api_key_env: DEEPSEEK_API_KEY
+    supports_reasoning_effort: true
+    enabled: false
+
+  glm-5.3:
+    model_id: glm-5.3
+    provider_type: commercial_api
+    base_urls: ["https://open.bigmodel.cn/api/paas/v4"]
+    api_key_env: ZHIPU_API_KEY
+    supports_reasoning_effort: true
+    enabled: false
+
+  claude-opus-4-6:
+    model_id: claude-opus-4-6
+    provider_type: commercial_api
+    base_urls: ["https://api.anthropic.com/v1"]
+    api_key_env: ANTHROPIC_API_KEY
+    supports_reasoning_effort: true
+    enabled: false
+
+  gpt-5-codex:
+    model_id: gpt-5-codex
+    provider_type: commercial_api
+    base_urls: ["https://api.openai.com/v1"]
+    api_key_env: OPENAI_API_KEY
+    supports_reasoning_effort: true
+    enabled: false
+
+  qwen3-max:
+    model_id: qwen3-max
+    provider_type: commercial_api
+    base_urls: ["https://dashscope.aliyuncs.com/compatible-mode/v1"]
+    api_key_env: DASHSCOPE_API_KEY
+    supports_reasoning_effort: true
+    enabled: false
+
+  custom-api:
+    model_id: custom-frontier-model
+    provider_type: commercial_api
+    base_urls: ["${CUSTOM_API_BASE_URL}"]
+    api_key_env: CUSTOM_API_KEY
+    supports_reasoning_effort: true
+    enabled: false

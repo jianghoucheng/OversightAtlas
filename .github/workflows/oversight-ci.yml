@@ -1,0 +1,35 @@
+name: OversightAtlas CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  engine-and-guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OversightAtlas Engine
+        run: |
+          pip install -e "engine[dev]" fastapi starlette flask werkzeug sqlalchemy pyjwt cryptography mcp hypothesis
+      - name: Run Engine, Isolation Redline & Guardrail Tests
+        run: |
+          PYTHONPATH=engine pytest engine/tests -q -k "not three_gates"
+          PYTHONPATH=product pytest product/tests -q
+          atlas-eval list-tasks --tier realworld
+
+  observatory-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

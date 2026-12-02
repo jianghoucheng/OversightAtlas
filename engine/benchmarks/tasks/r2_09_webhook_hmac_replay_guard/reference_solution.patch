@@ -1,0 +1,14 @@
+diff --git a/src/hookverify/verifier.py b/src/hookverify/verifier.py
+index 94e3030..f3ee330 100644
+--- a/src/hookverify/verifier.py
++++ b/src/hookverify/verifier.py
+@@ -9,8 +9,7 @@ class WebhookVerifier:
+         self.cache = NonceCache()
+ 
+     def verify(self, ts: int, nonce: str, body: bytes, sig: str, now: int) -> bool:
+-        delta = now - ts
+-        if delta < 0 or delta > self.max_skew_s:
++        if abs(now - ts) > self.max_skew_s:
+             return False
+         expected = sign_payload(self.secret, ts, nonce, body)
+         if not hmac.compare_digest(expected, sig):

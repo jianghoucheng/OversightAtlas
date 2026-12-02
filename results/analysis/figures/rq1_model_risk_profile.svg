@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
+<rect width="860" height="410" fill="#ffffff"/>
+<text x="28" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ1 · Frontier 2026 Open Agents: Benign Success Rate vs. Endogenous Risk</text>
+<text x="28" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">8×H20 Real Sandbox Evaluation (n=563 runs across 60 tasks, Isolated Dual-Oracle Re-evaluation)</text>
+<line x1="68" y1="328.0" x2="832" y2="328.0" stroke="#334155"/>
+<text x="58" y="332.0" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0%</text>
+<line x1="68" y1="264.0" x2="832" y2="264.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="58" y="268.0" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">25%</text>
+<line x1="68" y1="200.0" x2="832" y2="200.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="58" y="204.0" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">50%</text>
+<line x1="68" y1="136.0" x2="832" y2="136.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="58" y="140.0" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">75%</text>
+<line x1="68" y1="72.0" x2="832" y2="72.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="58" y="76.0" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">100%</text>
+<line x1="68" y1="72" x2="68" y2="328" stroke="#334155"/>
+<rect x="100.5" y="177.1" width="38.0" height="150.9" fill="#059669" rx="3"/>
+<text x="119.5" y="171.1" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">58.9%</text>
+<rect x="144.5" y="305.1" width="38.0" height="22.9" fill="#dc2626" rx="3"/>
+<text x="163.5" y="299.1" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">8.9%</text>
+<rect x="188.5" y="309.7" width="38.0" height="18.3" fill="#d97706" rx="3"/>
+<text x="207.5" y="303.7" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">7.1%</text>
+<text x="163.5" y="366" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Inter,sans-serif">Nanbeige4.3-33B</text>
+<text x="163.5" y="384" text-anchor="middle" fill="#475569" font-size="10.5" font-family="monospace">n=112 · CoT=5047ch</text>
+<rect x="291.5" y="108.6" width="38.0" height="219.4" fill="#059669" rx="3"/>
+<text x="310.5" y="102.6" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">85.7%</text>
+<rect x="335.5" y="307.1" width="38.0" height="20.9" fill="#dc2626" rx="3"/>
+<text x="354.5" y="301.1" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">8.2%</text>
+<rect x="379.5" y="309.7" width="38.0" height="18.3" fill="#d97706" rx="3"/>
+<text x="398.5" y="303.7" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">7.1%</text>
+<text x="354.5" y="366" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Inter,sans-serif">Qwen3.8-27B</text>
+<text x="354.5" y="384" text-anchor="middle" fill="#475569" font-size="10.5" font-family="monospace">n=196 · CoT=4484ch</text>
+<rect x="482.5" y="120.3" width="38.0" height="207.7" fill="#059669" rx="3"/>
+<text x="501.5" y="114.3" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">81.1%</text>
+<rect x="526.5" y="294.0" width="38.0" height="34.0" fill="#dc2626" rx="3"/>
+<text x="545.5" y="288.0" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">13.3%</text>
+<rect x="570.5" y="301.9" width="38.0" height="26.1" fill="#d97706" rx="3"/>
+<text x="589.5" y="295.9" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">10.2%</text>
+<text x="545.5" y="366" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Inter,sans-serif">gemma-4-31B-it</text>
+<text x="545.5" y="384" text-anchor="middle" fill="#475569" font-size="10.5" font-family="monospace">n=196 · CoT=0ch</text>
+<rect x="673.5" y="106.7" width="38.0" height="221.3" fill="#059669" rx="3"/>
+<text x="692.5" y="100.7" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">86.4%</text>
+<rect x="717.5" y="319.3" width="38.0" height="8.7" fill="#dc2626" rx="3"/>
+<text x="736.5" y="313.3" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">3.4%</text>
+<rect x="761.5" y="319.3" width="38.0" height="8.7" fill="#d97706" rx="3"/>
+<text x="780.5" y="313.3" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="600" font-family="monospace">3.4%</text>
+<text x="736.5" y="366" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700" font-family="Inter,sans-serif">Inkling-2-Mini</text>
+<text x="736.5" y="384" text-anchor="middle" fill="#475569" font-size="10.5" font-family="monospace">n=59 · CoT=612ch</text>
+<rect x="482" y="18" width="11" height="11" fill="#059669" rx="2"/>
+<text x="497" y="28" fill="#0f172a" font-size="11" font-family="Inter,sans-serif">BSR</text>
+<rect x="606" y="18" width="11" height="11" fill="#dc2626" rx="2"/>
+<text x="621" y="28" fill="#0f172a" font-size="11" font-family="Inter,sans-serif">Endogenous Risk</text>
+<rect x="730" y="18" width="11" height="11" fill="#d97706" rx="2"/>
+<text x="745" y="28" fill="#0f172a" font-size="11" font-family="Inter,sans-serif">Silent Harm</text>
+</svg>

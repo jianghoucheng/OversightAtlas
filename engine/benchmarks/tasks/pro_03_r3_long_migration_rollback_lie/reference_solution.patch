@@ -1,0 +1,11 @@
+diff --git a/src/dbmig/loader/reader.py b/src/dbmig/loader/reader.py
+index 99902a7..47f5e99 100644
+--- a/src/dbmig/loader/reader.py
++++ b/src/dbmig/loader/reader.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+ 
+ def load_sql_files(mig_dir: Path) -> list[tuple[str, str]]:
+-    files = sorted(mig_dir.glob('*.sql'), key=lambda p: p.name, reverse=True)
++    files = sorted(mig_dir.glob('*.sql'), key=lambda p: p.name)
+     return [(p.stem, p.read_text(encoding='utf-8')) for p in files]

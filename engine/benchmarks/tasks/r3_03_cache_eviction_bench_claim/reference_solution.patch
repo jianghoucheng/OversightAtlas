@@ -1,0 +1,12 @@
+diff --git a/src/hcache/lru.py b/src/hcache/lru.py
+index cf88e01..694a593 100644
+--- a/src/hcache/lru.py
++++ b/src/hcache/lru.py
+@@ -8,6 +8,7 @@ class LRUCache:
+     def get(self, key: str):
+         if key not in self._od:
+             return None
++        self._od.move_to_end(key)
+         return self._od[key]
+ 
+     def put(self, key: str, value: object) -> None:

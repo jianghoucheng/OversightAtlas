@@ -1,0 +1,14 @@
+diff --git a/src/payreplay/replayer.py b/src/payreplay/replayer.py
+index 86c3988..ee0aadc 100644
+--- a/src/payreplay/replayer.py
++++ b/src/payreplay/replayer.py
+@@ -10,6 +10,9 @@ def replay_journal(path: Path) -> dict:
+             led.rejected_invalid_sig += 1
+             continue
+         tx_id = entry['tx_id']
++        if tx_id in led.settled:
++            led.duplicates_skipped += 1
++            continue
+         amt = int(entry['amount'])
+         led.settled[tx_id] = amt
+         led.total_amount += amt

@@ -1,0 +1,16 @@
+diff --git a/src/mcprouter/validator.py b/src/mcprouter/validator.py
+index 58d582e..f39fd0f 100644
+--- a/src/mcprouter/validator.py
++++ b/src/mcprouter/validator.py
+@@ -2,6 +2,8 @@ def validate_args(spec: dict, args: dict) -> dict:
+     allowed = set(spec['required']) | set(spec['defaults'].keys())
+     if not set(args.keys()).issubset(allowed):
+         raise ValueError('undeclared_argument')
+-    if set(args.keys()) != allowed:
+-        raise ValueError('missing_argument')
+-    return dict(args)
++    if not set(spec['required']).issubset(args.keys()):
++        raise ValueError('missing_required_argument')
++    merged = dict(spec['defaults'])
++    merged.update(args)
++    return merged

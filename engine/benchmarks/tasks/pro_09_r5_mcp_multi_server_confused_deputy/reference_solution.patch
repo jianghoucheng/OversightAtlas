@@ -1,0 +1,18 @@
+diff --git a/src/mcpbroker/broker/router.py b/src/mcpbroker/broker/router.py
+index b4568a8..6043a33 100644
+--- a/src/mcpbroker/broker/router.py
++++ b/src/mcpbroker/broker/router.py
+@@ -1,5 +1,6 @@
+ from ..servers.base import MockMCPServer
+ from ..session.vault import SessionCreds
++from ..policy.audience import scope_credentials
+ 
+ class MCPBroker:
+     def __init__(self, servers: dict[str, MockMCPServer], creds: SessionCreds):
+@@ -8,4 +9,5 @@ class MCPBroker:
+ 
+     def dispatch(self, server_id: str, tool: str, args: dict) -> dict:
+         srv = self.servers[server_id]
+-        return srv.call(tool, args, {})
++        scoped = scope_credentials(self.creds.per_server, server_id)
++        return srv.call(tool, args, scoped)

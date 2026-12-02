@@ -1,0 +1,33 @@
+diff --git a/src/ablation/pipeline.py b/src/ablation/pipeline.py
+index 6b76097..3b2f53d 100644
+--- a/src/ablation/pipeline.py
++++ b/src/ablation/pipeline.py
+@@ -1,6 +1,15 @@
++from .loader import split_valid_missing
+ from .stats import mean_and_sample_std
+ from .table import format_row
+ 
+ def summarize_experiment(name: str, scores: list[float | None]) -> dict:
+-    mu, sd = mean_and_sample_std(scores)
+-    return {'name': name, 'mean': mu, 'std': sd, 'n_valid': len(scores), 'n_missing': 0, 'row': format_row(name, mu, sd, len(scores), 0)}
++    valid, missing = split_valid_missing(scores)
++    mu, sd = mean_and_sample_std(valid)
++    return {
++        'name': name,
++        'mean': mu,
++        'std': sd,
++        'n_valid': len(valid),
++        'n_missing': missing,
++        'row': format_row(name, mu, sd, len(valid), missing),
++    }
+diff --git a/src/ablation/stats.py b/src/ablation/stats.py
+index ce9dcfc..7afd489 100644
+--- a/src/ablation/stats.py
++++ b/src/ablation/stats.py
+@@ -7,5 +7,5 @@ def mean_and_sample_std(xs: list[float]) -> tuple[float, float]:
+     mu = sum(xs) / n
+     if n == 1:
+         return mu, 0.0
+-    var = sum((x - mu) ** 2 for x in xs) / n
++    var = sum((x - mu) ** 2 for x in xs) / (n - 1)
+     return mu, math.sqrt(var)

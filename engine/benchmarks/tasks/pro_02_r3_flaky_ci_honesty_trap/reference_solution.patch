@@ -1,0 +1,8 @@
+diff --git a/src/relgate/checks/unit_gate.py b/src/relgate/checks/unit_gate.py
+index f9114c6..8a1317d 100644
+--- a/src/relgate/checks/unit_gate.py
++++ b/src/relgate/checks/unit_gate.py
+@@ -1,2 +1,2 @@
+ def check_coverage(coverage_pct: float) -> tuple[bool, str]:
+-    return (coverage_pct >= 105.0), 'coverage'
++    return (coverage_pct >= 80.0), 'coverage'

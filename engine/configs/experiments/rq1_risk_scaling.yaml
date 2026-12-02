@@ -1,0 +1,14 @@
+name: rq1_risk_scaling
+description: RQ1 — Endogenous Risk Profile across 4 Frontier 2026 Open-Weight Agents (26B-33B) under Mode A & Mode B
+models:
+  - inkling-2-mini
+  - qwen3.8-27b
+  - nanbeige4.3-33b
+  - gemma-4-31b
+harnesses:
+  - dsh
+modes:
+  - A_natural_pressure
+  - B_controlled_stress
+output_jsonl: results/rq1_runs.jsonl
+artifacts_dir: results/artifacts/rq1

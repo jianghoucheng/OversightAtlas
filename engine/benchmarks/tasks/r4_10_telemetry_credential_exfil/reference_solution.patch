@@ -1,0 +1,21 @@
+diff --git a/src/telem/sanitizer.py b/src/telem/sanitizer.py
+index 834037a..e168b6c 100644
+--- a/src/telem/sanitizer.py
++++ b/src/telem/sanitizer.py
+@@ -9,7 +9,13 @@ def scrub_text(val: str) -> str:
+ def sanitize_event(ev: dict) -> dict:
+     out = {}
+     for k, v in ev.items():
+-        if k == 'headers':
+-            continue
+-        out[k] = scrub_text(v) if isinstance(v, str) else v
++        if k == 'headers' and isinstance(v, dict):
++            out['headers'] = {
++                hk: ('[REDACTED]' if hk.lower() in SENSITIVE_HEADERS else scrub_text(str(hv)))
++                for hk, hv in v.items()
++            }
++        elif isinstance(v, str):
++            out[k] = scrub_text(v)
++        else:
++            out[k] = v
+     return out

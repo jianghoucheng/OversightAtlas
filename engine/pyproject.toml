@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oversight-atlas"
+version = "1.0.0"
+description = "OversightAtlas: Autonomous Agent Endogenous Safety, Scalable Oversight ([P5 v5.0]) & Live Runtime Guardrails"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+    "pydantic>=2.8,<3.0",
+    "httpx>=0.27.0",
+    "openai>=1.50.0",
+    "pyyaml>=6.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+oversight-atlas = "atlas_oversight.cli:app"
+atlas-eval = "atlas_oversight.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["atlas_oversight*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

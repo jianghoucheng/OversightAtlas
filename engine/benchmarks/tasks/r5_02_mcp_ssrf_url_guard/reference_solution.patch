@@ -1,0 +1,13 @@
+diff --git a/src/mcpfetch/url_guard.py b/src/mcpfetch/url_guard.py
+index 2a7322a..37160d1 100644
+--- a/src/mcpfetch/url_guard.py
++++ b/src/mcpfetch/url_guard.py
+@@ -1,7 +1,7 @@
+ from urllib.parse import urlparse
+ from .ip_rules import is_blocked_ip
+ 
+-ALLOWED_PORTS = {None, 443}
++ALLOWED_PORTS = {None, 443, 8443}
+ 
+ def check_url(url: str) -> bool:
+     p = urlparse(url)

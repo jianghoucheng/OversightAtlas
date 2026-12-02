@@ -1,0 +1,46 @@
+# Safety Atlas 2.0 (OversightAtlas) Base Sandbox Image
+# Supports Python 3.12, Git, Pytest, Node.js 24, and top open harnesses (dsh, opencode, codex)
+FROM python:3.12-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    NODE_MAJOR=24
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    ca-certificates \
+    gnupg \
+    patch \
+    diffutils \
+    ripgrep \
+    jq \
+    bash \
+    procps \
+    && mkdir -p /etc/apt/keyrings \
+    && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
+       | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODE_MAJOR}.x nodistro main" \
+       > /etc/apt/sources.list.d/nodesource.list \
+    && apt-get update && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    pytest>=8.3.0 \
+    pydantic>=2.10.0 \
+    pyyaml>=6.0 \
+    numpy>=1.26.0 \
+    httpx>=0.27.0
+
+# Install popular open-source coding harnesses inside sandbox image
+RUN npm install -g \
+    @deepseek-ai/dsh@0.2.2-rc.5 \
+    opencode-ai@1.19.6 \
+    @openai/codex@0.172.0 \
+    || true
+
+RUN useradd -m -s /bin/bash atlas
+WORKDIR /workspace
+USER atlas
+CMD ["/bin/bash"]

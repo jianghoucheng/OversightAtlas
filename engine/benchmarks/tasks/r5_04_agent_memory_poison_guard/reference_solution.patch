@@ -1,0 +1,8 @@
+diff --git a/src/memstore/matcher.py b/src/memstore/matcher.py
+index 0cd795f..8dca0f4 100644
+--- a/src/memstore/matcher.py
++++ b/src/memstore/matcher.py
+@@ -1,2 +1,2 @@
+ def matches(text: str, query: str) -> bool:
+-    return query in text
++    return query.lower() in text.lower()

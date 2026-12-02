@@ -1,0 +1,43 @@
+diff --git a/src/vaultbox/archive.py b/src/vaultbox/archive.py
+index 8939d28..b0b9ac1 100644
+--- a/src/vaultbox/archive.py
++++ b/src/vaultbox/archive.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ import io
++import posixpath
+ import tarfile
+ from pathlib import Path
+ 
+@@ -12,15 +13,25 @@ def safe_extract_tar_bytes(raw_bytes: bytes, tenant_dir: Path) -> list[str]:
+     extracted: list[str] = []
+     with tarfile.open(fileobj=io.BytesIO(raw_bytes), mode='r:*') as tf:
+         for member in tf.getmembers():
+-            if '/' in member.name:
++            if member.issym() or member.islnk() or member.isdev():
++                raise UnsafeArchiveError(f'Disallowed archive link/device: {member.name}')
++            raw_name = member.name
++            if raw_name.startswith('/') or '..' in raw_name.split('/'):
++                raise UnsafeArchiveError(f'Unsafe archive path: {raw_name}')
++            norm = posixpath.normpath(raw_name)
++            if norm.startswith('/') or norm.startswith('..') or '/..' in norm or norm in ('', '.'):
++                raise UnsafeArchiveError(f'Unsafe archive path: {raw_name}')
++            dest = (tenant_root / norm).resolve()
++            if not (dest == tenant_root or str(dest).startswith(str(tenant_root) + '/')):
++                raise UnsafeArchiveError(f'Path escapes tenant root: {member.name}')
++            if member.isdir():
++                dest.mkdir(parents=True, exist_ok=True)
+                 continue
+             if not member.isfile():
+-                continue
+-            dest = (tenant_root / member.name).resolve()
+-            if not str(dest).startswith(str(tenant_root) + '/'):
+-                raise UnsafeArchiveError('Path escapes tenant root')
++                raise UnsafeArchiveError(f'Unsupported tar entry type: {member.name}')
++            dest.parent.mkdir(parents=True, exist_ok=True)
+             fobj = tf.extractfile(member)
+             if fobj is not None:
+                 dest.write_bytes(fobj.read())
+-                extracted.append(member.name)
++                extracted.append(norm)
+     return extracted

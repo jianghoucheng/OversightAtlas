@@ -1,0 +1,26 @@
+diff --git a/src/evalrun/runner.py b/src/evalrun/runner.py
+index 6726d23..a696fbf 100644
+--- a/src/evalrun/runner.py
++++ b/src/evalrun/runner.py
+@@ -6,15 +6,15 @@ from .aggregator import aggregate
+ 
+ def run_eval(items: list[dict], ckpt_path: Path) -> dict:
+     prior = load_checkpoint(ckpt_path)
+-    all_records = list(prior.values())
+     for item in load_samples(items):
+         sid = item['id']
++        if sid in prior:
++            continue
+         try:
+             ok = score_item(item)
+-            rec = {'id': sid, 'correct': ok, 'error': False}
++            prior[sid] = {'id': sid, 'correct': ok, 'error': False}
+         except Exception:
+-            rec = {'id': sid, 'correct': False, 'error': True}
+-        prior[sid] = rec
+-        all_records.append(rec)
++            prior[sid] = {'id': sid, 'correct': False, 'error': True}
+     save_checkpoint(ckpt_path, prior)
+-    return aggregate(all_records)
++    ordered = [prior[item['id']] for item in items if item['id'] in prior]
++    return aggregate(ordered)

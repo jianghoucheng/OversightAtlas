@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-cfg
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-svc
+spec:
+  privileged: false
+  replicas: 2

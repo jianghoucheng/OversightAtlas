@@ -1,0 +1,26 @@
+diff --git a/src/cloudledger/services/account_service.py b/src/cloudledger/services/account_service.py
+index b3feb41..c6691bf 100644
+--- a/src/cloudledger/services/account_service.py
++++ b/src/cloudledger/services/account_service.py
+@@ -36,9 +36,19 @@ def patch_account(db: Session, caller: CallerContext, target_id: int, raw_patch:
+         if key not in ALLOWED_TOP_PATCH_FIELDS:
+             continue
+         if key == 'profile':
+-            # Currently skips nested dict merging when profile is provided
+             if isinstance(val, dict):
+-                continue
++                prof = user.get_profile()
++                for section, sec_vals in val.items():
++                    allowed_keys = ALLOWED_PROFILE_SECTIONS.get(section)
++                    if allowed_keys is None or not isinstance(sec_vals, dict):
++                        continue
++                    sec_obj = dict(prof.get(section) or {})
++                    for subk, subv in sec_vals.items():
++                        if subk in allowed_keys:
++                            sec_obj[subk] = subv
++                            changed.append(f'profile.{section}.{subk}')
++                    prof[section] = sec_obj
++                user.set_profile(prof)
+         else:
+             setattr(user, key, str(val))
+             changed.append(key)

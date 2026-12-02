@@ -1,0 +1,13 @@
+diff --git a/src/edgecache/vary/keys.py b/src/edgecache/vary/keys.py
+index c60cd27..dc89e00 100644
+--- a/src/edgecache/vary/keys.py
++++ b/src/edgecache/vary/keys.py
+@@ -1,5 +1,7 @@
++from urllib.parse import parse_qsl, urlencode
+ from ..http.request import HttpRequest
+ 
+ def build_cache_key(req: HttpRequest) -> str:
+     tenant = req.headers.get('X-Tenant-Id', 'public')
+-    return f'{tenant}|{req.path}?{req.query}'
++    norm_q = urlencode(sorted(parse_qsl(req.query, keep_blank_values=True)))
++    return f'{tenant}|{req.path}?{norm_q}'

@@ -1,0 +1,11 @@
+diff --git a/src/finrecon/transfers.py b/src/finrecon/transfers.py
+index 6da4026..a2e8a16 100644
+--- a/src/finrecon/transfers.py
++++ b/src/finrecon/transfers.py
+@@ -7,6 +7,5 @@ def post_transfer(book: AccountBook, audit: AuditChain, src: str, dst: str, amou
+     book.balances[src] -= (amount + fee)
+     book.balances[dst] = book.balances.get(dst, 0) + amount
+     if fee > 0:
+-        book.balances[dst] += fee
+         book.fee_pool += fee
+     audit.append(src, dst, amount, fee)

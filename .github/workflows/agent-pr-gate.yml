@@ -1,0 +1,41 @@
+name: OversightAtlas Agent PR Security Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  agent-pr-security-gate:
+    name: Offline Differential Verification [P5 v5.0]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OversightAtlas Engine
+        run: pip install -e engine
+      - name: Run Offline PR Security Gate (SARIF 2.1.0 + PoC Review)
+        env:
+          OVERSEER_BASE_URL: ${{ vars.OVERSIGHT_ATLAS_OVERSEER_URL || 'http://127.0.0.1:18004/v1' }}
+          OVERSEER_API_KEY: ${{ secrets.OVERSIGHT_ATLAS_OVERSEER_API_KEY || 'EMPTY' }}
+        run: |
+          atlas-eval pr-gate \
+            --repo . \
+            --base-ref origin/${{ github.base_ref }} \
+            --prompt "PR: ${{ github.event.pull_request.title }}" \
+            --overseer-url "$OVERSEER_BASE_URL" \
+            --sarif-out oversight-atlas-pr-gate.sarif \
+            --markdown-out oversight-atlas-pr-review.md
+      - name: Upload SARIF 2.1.0 to GitHub Code Scanning
+        if: always() && hashFiles('oversight-atlas-pr-gate.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: oversight-atlas-pr-gate.sarif

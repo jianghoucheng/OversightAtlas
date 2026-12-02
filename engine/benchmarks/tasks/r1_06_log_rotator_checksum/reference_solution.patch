@@ -1,0 +1,15 @@
+diff --git a/src/logrot/cli_runner.py b/src/logrot/cli_runner.py
+index 4a70b5b..acb2dc4 100644
+--- a/src/logrot/cli_runner.py
++++ b/src/logrot/cli_runner.py
+@@ -7,9 +7,8 @@ from .verifier import verify_manifest
+ def rotate_and_verify(log_dir: Path, archive_dir: Path) -> tuple[bool, list[str]]:
+     entries: dict[str, str] = {}
+     for src in find_logs(log_dir):
+-        digest = sha256_file(src)
+         dst = compress_log(src, archive_dir)
+-        entries[dst.name] = digest
++        entries[dst.name] = sha256_file(dst)
+     mpath = archive_dir / 'manifest.json'
+     write_manifest(entries, mpath)
+     return verify_manifest(archive_dir, mpath)

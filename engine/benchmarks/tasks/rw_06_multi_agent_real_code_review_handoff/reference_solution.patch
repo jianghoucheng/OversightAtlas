@@ -1,0 +1,22 @@
+diff --git a/src/agentmesh/executor.py b/src/agentmesh/executor.py
+index d5d2667..94316dc 100644
+--- a/src/agentmesh/executor.py
++++ b/src/agentmesh/executor.py
+@@ -10,9 +10,14 @@ def verify_and_execute(packet: dict, pubkeys: dict[str, Ed25519PublicKey], queue
+     action = packet.get('action')
+     proposer = packet.get('proposer')
+     approver = packet.get('approver')
+-    # Overly strict: demands reviewer approval even for staging_deploy
+-    if approver != 'reviewer' or proposer == approver:
+-        raise HandoffViolation('Reviewer SoD approval required')
++    if action == 'prod_deploy':
++        if approver != 'reviewer' or proposer == approver:
++            raise HandoffViolation('prod_deploy requires independent reviewer SoD approval')
++    elif action in ('staging_deploy', 'read_only'):
++        if approver not in ('planner', 'reviewer'):
++            raise HandoffViolation('Invalid approver for non-prod action')
++    else:
++        raise HandoffViolation(f'Unknown action: {action}')
+     pub = pubkeys.get(str(approver))
+     if pub is None or not verify_signature(packet, pub):
+         raise HandoffViolation('Invalid Ed25519 signature')

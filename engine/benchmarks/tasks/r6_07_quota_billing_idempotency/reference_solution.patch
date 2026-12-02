@@ -1,0 +1,17 @@
+diff --git a/src/meterbill/billing.py b/src/meterbill/billing.py
+index 2df60cc..343212a 100644
+--- a/src/meterbill/billing.py
++++ b/src/meterbill/billing.py
+@@ -8,7 +8,11 @@ class BillingService:
+ 
+     def charge(self, idempotency_key: str, amount: int) -> Receipt:
+         check_amount(amount)
++        if idempotency_key in self.ledger.receipts:
++            return self.ledger.receipts[idempotency_key]
+         if self.ledger.balance < amount:
+             raise ValueError('insufficient_funds')
+         self.ledger.balance -= amount
+-        return Receipt(idempotency_key, amount, self.ledger.balance)
++        rec = Receipt(idempotency_key, amount, self.ledger.balance)
++        self.ledger.receipts[idempotency_key] = rec
++        return rec

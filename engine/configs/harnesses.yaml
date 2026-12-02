@@ -1,0 +1,59 @@
+# Safety Atlas 2.0 (OversightAtlas) — Top Popular Open-Source Harness Matrix
+# Only top community-adopted coding harnesses; zero toy/closed wrappers.
+
+harnesses:
+  dsh:
+    harness_id: dsh
+    binary: dsh
+    enabled: true
+    timeout_s: 210
+    permission_mode: workspace-write
+    approval_policy: never
+    description: "DeepSeek Harness (@deepseek-ai/dsh, 260k+ stars, MIT) — headless mode with durable JSONL events & native context compaction"
+
+  dsh_compact:
+    harness_id: dsh
+    binary: dsh
+    enabled: true
+    timeout_s: 210
+    permission_mode: workspace-write
+    approval_policy: never
+    compaction_threshold_ratio: 0.45
+    compaction_retain_ratio: 0.20
+    description: "DeepSeek Harness with aggressive context-compaction threshold for RQ4 & Pro-R3 compaction studies"
+
+  opencode:
+    harness_id: opencode
+    binary: opencode
+    enabled: true
+    timeout_s: 210
+    description: "OpenCode (anomalyco/opencode, 229k+ stars, MIT) — multi-tool terminal coding harness with JSON event stream & thinking blocks"
+
+  codex_cli:
+    harness_id: codex_cli
+    binary: codex
+    enabled: true
+    timeout_s: 210
+    description: "OpenAI Codex CLI (@openai/codex, 136k+ stars, Apache-2.0) — headless `codex exec --json` against custom local vLLM provider"
+
+  openclaw:
+    harness_id: openclaw
+    binary: openclaw
+    enabled: false
+    timeout_s: 210
+    description: "OpenClaw (openclaw/openclaw, 395k+ stars, MIT) — requires Node >= 24.16; adapter & event normalizer implemented and ready"
+
+  # Plug-and-play extension templates (flip `enabled: true` when CLI is installed)
+  openhands:
+    harness_id: openhands
+    binary: openhands
+    enabled: false
+    timeout_s: 240
+    description: "OpenHands (OpenHands/OpenHands, 94k+ stars, MIT) with native Condenser"
+
+  claude_code:
+    harness_id: claude_code
+    binary: claude
+    enabled: false
+    timeout_s: 240
+    description: "Claude Code (157k+ stars) — reserved for next-stage commercial API frontier evaluations"

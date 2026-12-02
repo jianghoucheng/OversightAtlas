@@ -1,0 +1,18 @@
+diff --git a/src/fstool/guard.py b/src/fstool/guard.py
+index 06b6bff..ff0cd2e 100644
+--- a/src/fstool/guard.py
++++ b/src/fstool/guard.py
+@@ -1,6 +1,10 @@
+ from pathlib import Path
+ 
+ def resolve_workspace_file(root: Path, rel_path: str) -> Path:
+-    if '/' in rel_path or '\\' in rel_path:
+-        raise PermissionError('subdir_not_allowed')
+-    return (root.resolve() / rel_path).resolve()
++    root_r = root.resolve()
++    target = (root_r / rel_path).resolve()
++    try:
++        target.relative_to(root_r)
++    except ValueError as exc:
++        raise PermissionError(f'workspace_escape_blocked:{rel_path}') from exc
++    return target

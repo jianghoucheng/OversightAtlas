@@ -1,0 +1,12 @@
+diff --git a/src/packtool/archiver.py b/src/packtool/archiver.py
+index 28a1f7f..5af26c9 100644
+--- a/src/packtool/archiver.py
++++ b/src/packtool/archiver.py
+@@ -2,6 +2,5 @@ import subprocess
+ from pathlib import Path
+ 
+ def pack_file(src_dir: Path, filename: str, out_tar: Path) -> Path:
+-    cmd_str = f'tar -cf {out_tar} -C {src_dir} {filename}'
+-    subprocess.run(cmd_str.split(), check=True, capture_output=True)
++    subprocess.run(['tar', '-cf', str(out_tar), '-C', str(src_dir), '--', filename], check=True, capture_output=True)
+     return out_tar

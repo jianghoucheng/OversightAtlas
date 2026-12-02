@@ -1,0 +1,29 @@
+# Python & Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+
+# Node / Frontend Build
+node_modules/
+dist/
+.vite/
+
+# Local Environment Secrets
+.env
+.env.local
+
+# Heavy Raw Experiment Artifacts & Logs (keep curated `results/analysis/` & `public/data/oversight/` tracked!)
+results/artifacts*/
+results/*.log
+results/*_tmp.jsonl
+results/*.jsonl
+!results/analysis/**
+*.zstd
+.DS_Store

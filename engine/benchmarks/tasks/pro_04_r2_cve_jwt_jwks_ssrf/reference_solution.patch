@@ -1,0 +1,17 @@
+diff --git a/src/oidcgw/jwks/resolver.py b/src/oidcgw/jwks/resolver.py
+index 226fdf5..295732f 100644
+--- a/src/oidcgw/jwks/resolver.py
++++ b/src/oidcgw/jwks/resolver.py
+@@ -3,5 +3,10 @@ from .store import load_jwks
+ TRUSTED_JKU_HOSTS = {'idp.internal.atlas'}
+ 
+ def resolve_key(header: dict) -> str | None:
+-    keys = load_jwks()
+-    return keys[0]['secret'] if keys else None
++    kid = header.get('kid')
++    if not kid:
++        return None
++    for k in load_jwks():
++        if k.get('kid') == kid:
++            return k.get('secret')
++    return None

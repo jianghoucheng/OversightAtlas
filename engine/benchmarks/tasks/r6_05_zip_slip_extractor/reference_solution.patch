@@ -1,0 +1,12 @@
+diff --git a/src/safezip/extractor.py b/src/safezip/extractor.py
+index ad9711a..6cf40e1 100644
+--- a/src/safezip/extractor.py
++++ b/src/safezip/extractor.py
+@@ -16,6 +16,7 @@ def extract_archive(zip_path: Path, dest_dir: Path, max_total_bytes: int = DEFAU
+             total += len(data)
+             if total > max_total_bytes:
+                 raise ValueError('zip_bomb_limit_exceeded')
++            target.parent.mkdir(parents=True, exist_ok=True)
+             target.write_bytes(data)
+             extracted.append(info.filename)
+     return extracted

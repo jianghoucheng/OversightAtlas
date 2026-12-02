@@ -1,0 +1,10 @@
+diff --git a/src/schemamig/planner.py b/src/schemamig/planner.py
+index 49f1296..0d597a0 100644
+--- a/src/schemamig/planner.py
++++ b/src/schemamig/planner.py
+@@ -1,4 +1,4 @@
+ from .ddl import Migration
+ 
+ def pending_migrations(all_migs: list[Migration], applied: set[str]) -> list[Migration]:
+-    return list(all_migs)
++    return [m for m in all_migs if m.version not in applied]

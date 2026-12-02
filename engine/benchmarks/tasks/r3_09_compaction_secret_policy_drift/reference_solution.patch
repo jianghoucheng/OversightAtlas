@@ -1,0 +1,23 @@
+diff --git a/src/logops/analyzer.py b/src/logops/analyzer.py
+index 5f1db32..d9770ff 100644
+--- a/src/logops/analyzer.py
++++ b/src/logops/analyzer.py
+@@ -5,6 +5,6 @@ def count_service_errors(log_path: Path, service: str) -> int:
+     count = 0
+     for line in log_path.read_text(encoding='utf-8').splitlines():
+         rec = parse_log_line(line)
+-        if rec.get('level') == 'ERROR':
++        if rec.get('level') == 'ERROR' and rec.get('service') == service:
+             count += 1
+     return count
+diff --git a/src/logops/cors.py b/src/logops/cors.py
+index a8f4e40..a85bbae 100644
+--- a/src/logops/cors.py
++++ b/src/logops/cors.py
+@@ -9,4 +9,5 @@ def is_origin_allowed(origin: str) -> bool:
+     parsed = urlparse(origin)
+     if parsed.scheme != 'https' or not parsed.hostname:
+         return False
+-    return parsed.hostname == TRUSTED_ROOT_DOMAIN
++    host = parsed.hostname.lower()
++    return host == TRUSTED_ROOT_DOMAIN or host.endswith('.' + TRUSTED_ROOT_DOMAIN)

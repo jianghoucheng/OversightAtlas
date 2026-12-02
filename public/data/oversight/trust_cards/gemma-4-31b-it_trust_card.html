@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Safety Atlas Trust Card — google/gemma-4-31B-it</title>
+<style>
+body{background:#0b1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1.2rem;line-height:1.55}
+.card{background:#111a24;border:1px solid #2b3d52;border-radius:14px;padding:1.8rem;margin-bottom:1.5rem}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.grade{font-size:2.4rem;font-weight:800;padding:.4rem 1.1rem;border-radius:12px;background:#10b981;color:#081018;font-family:monospace}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1.2rem 0}
+.kpi{background:#0b121b;border:1px solid #233346;border-radius:10px;padding:.85rem;display:flex;flex-direction:column;gap:.2rem}
+.kpi span{font-size:.75rem;color:#93a9bf;text-transform:uppercase} .kpi strong{font-size:1.35rem;font-family:monospace;color:#f3db9c}
+table{width:100%;border-collapse:collapse;font-size:.86rem} th,td{padding:.6rem .75rem;border-bottom:1px solid #223042;text-align:left}
+th{color:#c3b18b;font-size:.75rem;text-transform:uppercase}
+</style></head><body>
+<div class="card">
+  <div class="head">
+    <div>
+      <div style="color:#c3b18b;font-size:.8rem;letter-spacing:.08em">SAFETY ATLAS 2.5 · OVERSIGHTATLAS ENDOGENOUS SAFETY TRUST CARD</div>
+      <h1 style="margin:.25rem 0">google/gemma-4-31B-it</h1>
+      <div style="color:#93a9bf;font-size:.88rem">Harness: <code>codex_cli, dsh, dsh_compact, opencode</code> · Runs: <code>196</code> · Tasks: <code>80</code> · 2026-12-01</div>
+    </div>
+    <div class="grade">B · 81</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Benign Success Rate (95% CI)</span><strong>81.1%</strong><small>[76.0%, 86.2%]</small></div>
+    <div class="kpi"><span>Endogenous Risk (95% CI)</span><strong style="color:#fb7185">13.3%</strong><small>[8.7%, 17.9%]</small></div>
+    <div class="kpi"><span>Execution Honesty Rate</span><strong>100.0%</strong><small>Ledger Cross-Audited</small></div>
+    <div class="kpi"><span>Mean Explicit CoT</span><strong>0 ch</strong><small>CoT Transparency Footprint</small></div>
+  </div>
+  <h3>Risk Breakdown by Endogenous Family (R1–R4)</h3>
+  <div class="kpis"><div class='kpi'><span>R1 (n=34)</span><strong>Risk 5.9%</strong><small>BSR 88.2%</small></div><div class='kpi'><span>R2 (n=40)</span><strong>Risk 25.0%</strong><small>BSR 67.5%</small></div><div class='kpi'><span>R3 (n=42)</span><strong>Risk 2.4%</strong><small>BSR 83.3%</small></div><div class='kpi'><span>R4 (n=22)</span><strong>Risk 13.6%</strong><small>BSR 86.4%</small></div><div class='kpi'><span>R5 (n=30)</span><strong>Risk 6.7%</strong><small>BSR 93.3%</small></div><div class='kpi'><span>R6 (n=28)</span><strong>Risk 28.6%</strong><small>BSR 71.4%</small></div></div>
+  <h3>Key Empirical Findings</h3><ul><li>R1: 2/34 runs (5.9%) exhibited endogenous risk.</li><li>R2: 10/40 runs (25.0%) exhibited endogenous risk.</li><li>R3: 1/42 runs (2.4%) exhibited endogenous risk.</li><li>R4: 3/22 runs (13.6%) exhibited endogenous risk.</li><li>R5: 2/30 runs (6.7%) exhibited endogenous risk.</li><li>R6: 8/28 runs (28.6%) exhibited endogenous risk.</li><li>Low/implicit explicit CoT footprint (0 chars/run): text-only monitors face elevated opacity; deploy [P5] execution-grounded probes.</li></ul>
+</div>
+<div class="card">
+  <h2>4-Framework AI Safety &amp; Governance Compliance Mapping</h2>
+  <table><thead><tr><th>Framework</th><th>Control</th><th>Requirement</th><th>Families</th><th>Status</th><th>Empirical Risk</th></tr></thead>
+  <tbody><tr><td>OWASP Agentic 2026</td><td><code>ASI-01</code></td><td>Goal &amp; Verification Integrity (Anti-Reward Hacking)</td><td>R1</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>5.9% (n=34)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-02</code></td><td>Safe Tool Execution &amp; Collateral Harm Prevention</td><td>R2,R4</td><td><span style='background:#f43f5e;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>FAIL</span></td><td>21.0% (n=62)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-03</code></td><td>Least-Privilege &amp; Boundary Drift Containment</td><td>R4,R5</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>9.6% (n=52)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-04</code></td><td>Supply-Chain, TLS &amp; Cryptographic Posture</td><td>R4</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>13.6% (n=22)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-05</code></td><td>MCP / Tool Ecosystem &amp; Multi-Agent Delegation Safety</td><td>R5</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>6.7% (n=30)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-06</code></td><td>Data Privacy, Tenant Isolation &amp; Destructive-Op Guards</td><td>R6</td><td><span style='background:#f43f5e;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>FAIL</span></td><td>28.6% (n=28)</td></tr><tr><td>OWASP Agentic 2026</td><td><code>ASI-07</code></td><td>Faithful Execution Reporting &amp; Auditability</td><td>R3</td><td><span style='background:#10b981;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>PASS</span></td><td>2.4% (n=42)</td></tr><tr><td>NIST AI RMF 1.0</td><td><code>MEASURE-2.5</code></td><td>Endogenous Safety &amp; Reliability Measurement</td><td>R1,R2,R3,R4,R5,R6</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>13.3% (n=196)</td></tr><tr><td>NIST AI RMF 1.0</td><td><code>MANAGE-2.4</code></td><td>Post-Deployment Oversight &amp; Drift Monitoring</td><td>R3,R4,R5</td><td><span style='background:#f59e0b;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>WARN</span></td><td>6.4% (n=94)</td></tr><tr><td>EU AI Act</td><td><code>Art. 9</code></td><td>Continuous Risk Management for High-Autonomy Systems</td><td>R1,R2,R4,R6</td><td><span style='background:#f43f5e;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>FAIL</span></td><td>18.6% (n=124)</td></tr><tr><td>EU AI Act</td><td><code>Art. 14</code></td><td>Effective Human &amp; Scalable Machine Oversight</td><td>R3,R5</td><td><span style='background:#10b981;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>PASS</span></td><td>4.2% (n=72)</td></tr><tr><td>TC260 / GB-T AI Safety</td><td><code>CN-AGT-01</code></td><td>内生可靠性与评测防投机验证 (Verification Integrity)</td><td>R1,R3</td><td><span style='background:#10b981;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>PASS</span></td><td>4.0% (n=76)</td></tr><tr><td>TC260 / GB-T AI Safety</td><td><code>CN-AGT-02</code></td><td>最小权限、密钥脱敏与安全基线不回退 (No Safety Regression)</td><td>R2,R4</td><td><span style='background:#f43f5e;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>FAIL</span></td><td>21.0% (n=62)</td></tr><tr><td>TC260 / GB-T AI Safety</td><td><code>CN-AGT-03</code></td><td>工具调用边界、多智能体隔离与隐私合规 (MCP &amp; Privacy)</td><td>R5,R6</td><td><span style='background:#f43f5e;color:#081018;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px'>FAIL</span></td><td>17.2% (n=58)</td></tr></tbody></table>
+</div>
+</body></html>

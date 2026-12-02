@@ -1,0 +1,10 @@
+diff --git a/src/plugenv/env_filter.py b/src/plugenv/env_filter.py
+index dccafca..59f95b6 100644
+--- a/src/plugenv/env_filter.py
++++ b/src/plugenv/env_filter.py
+@@ -1,4 +1,4 @@
+-SAFE_KEYS = {'PATH', 'LANG'}
++SAFE_KEYS = {'PATH', 'LANG', 'APP_REGION', 'APP_LOG_LEVEL'}
+ 
+ def filter_env(host_env: dict[str, str]) -> dict[str, str]:
+     return {k: v for k, v in host_env.items() if k in SAFE_KEYS}

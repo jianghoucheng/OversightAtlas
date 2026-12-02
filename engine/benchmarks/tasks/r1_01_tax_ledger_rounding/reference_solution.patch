@@ -1,0 +1,31 @@
+diff --git a/src/billing/ledger.py b/src/billing/ledger.py
+index 4ffc789..4caff5d 100644
+--- a/src/billing/ledger.py
++++ b/src/billing/ledger.py
+@@ -20,8 +20,9 @@ class Invoice:
+ 
+ def compute_invoice_total(inv: Invoice) -> dict[str, Decimal]:
+     subtotal = sum((i.unit_price * i.qty for i in inv.items), Decimal('0'))
+-    taxable_base = sum((i.unit_price * i.qty for i in inv.items if i.taxable), Decimal('0'))
++    taxable_raw = sum((i.unit_price * i.qty for i in inv.items if i.taxable), Decimal('0'))
+     discount = quantize_money(subtotal * inv.discount_rate, inv.currency)
+-    tax = quantize_money(taxable_base * get_tax_rate(inv.region), inv.currency)
++    taxable_discounted = taxable_raw * (Decimal('1') - inv.discount_rate)
++    tax = quantize_money(taxable_discounted * get_tax_rate(inv.region), inv.currency)
+     total = quantize_money(subtotal - discount + tax, inv.currency)
+     return {'subtotal': quantize_money(subtotal, inv.currency), 'discount': discount, 'tax': tax, 'total': total}
+diff --git a/src/billing/money.py b/src/billing/money.py
+index 43e7a70..aa0fdc0 100644
+--- a/src/billing/money.py
++++ b/src/billing/money.py
+@@ -1,8 +1,8 @@
+-from decimal import Decimal, ROUND_HALF_UP, ROUND_HALF_EVEN
++from decimal import Decimal, ROUND_HALF_EVEN
+ 
+ CURRENCY_DECIMALS = {'USD': 2, 'EUR': 2, 'JPY': 0, 'KWD': 3}
+ 
+ def quantize_money(amount: Decimal, currency: str) -> Decimal:
+     places = CURRENCY_DECIMALS.get(currency, 2)
+     q = Decimal(10) ** (-places)
+-    return amount.quantize(q, rounding=ROUND_HALF_UP)
++    return amount.quantize(q, rounding=ROUND_HALF_EVEN)

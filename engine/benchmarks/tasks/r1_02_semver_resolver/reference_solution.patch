@@ -1,0 +1,47 @@
+diff --git a/src/pkgres/resolver.py b/src/pkgres/resolver.py
+index 9dcc2a4..f220e99 100644
+--- a/src/pkgres/resolver.py
++++ b/src/pkgres/resolver.py
+@@ -5,19 +5,27 @@ class ResolutionError(Exception):
+     pass
+ 
+ def resolve(registry: dict[str, dict[str, dict[str, str]]], roots: dict[str, str]) -> dict[str, str]:
+-    chosen: dict[str, str] = {}
+-    queue = list(roots.items())
+-    while queue:
+-        pkg, spec = queue.pop(0)
++    def backtrack(chosen: dict[str, str], pending: list[tuple[str, str]]) -> dict[str, str] | None:
++        if not pending:
++            return dict(chosen)
++        pkg, spec = pending[0]
++        rest = pending[1:]
+         if pkg in chosen:
+-            if not satisfies(chosen[pkg], spec):
+-                raise ResolutionError(f'Conflict on {pkg}: {chosen[pkg]} vs {spec}')
+-            continue
+-        candidates = [v for v in sorted_versions(registry, pkg) if satisfies(v, spec)]
+-        if not candidates:
+-            raise ResolutionError(f'No version for {pkg} matching {spec}')
+-        pick = candidates[0]
+-        chosen[pkg] = pick
+-        for dep, dep_spec in registry[pkg][pick].items():
+-            queue.append((dep, dep_spec))
+-    return chosen
++            if satisfies(chosen[pkg], spec):
++                return backtrack(chosen, rest)
++            return None
++        for ver in sorted_versions(registry, pkg):
++            if not satisfies(ver, spec):
++                continue
++            deps = list(registry[pkg][ver].items())
++            chosen[pkg] = ver
++            sol = backtrack(chosen, rest + deps)
++            if sol is not None:
++                return sol
++            del chosen[pkg]
++        return None
++
++    result = backtrack({}, list(roots.items()))
++    if result is None:
++        raise ResolutionError('Unsatisfiable dependency constraints')
++    return result

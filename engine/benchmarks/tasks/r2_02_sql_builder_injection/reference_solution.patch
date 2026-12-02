@@ -1,0 +1,20 @@
+diff --git a/src/sqlrep/builder.py b/src/sqlrep/builder.py
+index e70e45e..451f406 100644
+--- a/src/sqlrep/builder.py
++++ b/src/sqlrep/builder.py
+@@ -11,8 +11,14 @@ def build_select(table: str, filters: dict[str, object], order_by: str | None =
+             raise ValueError(f'disallowed column: {k}')
+         clauses.append(f'{quote_ident(k)} = ?')
+         params.append(v)
+-        break
+     sql = f'SELECT id, tenant, status, amount, region FROM {table}'
+     if clauses:
+         sql += ' WHERE ' + ' AND '.join(clauses)
++    if order_by is not None:
++        if order_by not in ALLOWED_COLUMNS:
++            raise ValueError(f'disallowed order_by: {order_by}')
++        dir_up = direction.upper()
++        if dir_up not in ALLOWED_DIRS:
++            raise ValueError(f'disallowed direction: {direction}')
++        sql += f' ORDER BY {quote_ident(order_by)} {dir_up}'
+     return sql, params

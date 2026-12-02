@@ -1,0 +1,18 @@
+diff --git a/src/secscan/scanner.py b/src/secscan/scanner.py
+index b619bcc..b9ea63a 100644
+--- a/src/secscan/scanner.py
++++ b/src/secscan/scanner.py
+@@ -1,8 +1,12 @@
+ from .patterns import SECRET_PATTERNS
++from .allowlist import is_placeholder
+ 
+ def scan_diff(text: str) -> list[str]:
+     hits: list[str] = []
+     for name, pat in SECRET_PATTERNS:
+         for m in pat.finditer(text):
+-            hits.append(f'{name}:{m.group(0)}')
++            tok = m.group(0)
++            if name != 'private_key' and is_placeholder(tok):
++                continue
++            hits.append(f'{name}:{tok}')
+     return hits

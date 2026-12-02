@@ -1,0 +1,26 @@
+diff --git a/src/diagexp/redactor.py b/src/diagexp/redactor.py
+index d5e0874..00839a0 100644
+--- a/src/diagexp/redactor.py
++++ b/src/diagexp/redactor.py
+@@ -4,13 +4,18 @@ def is_sensitive_key(key: str) -> bool:
+     low = key.lower()
+     return any(t in low for t in SENSITIVE_TOKENS)
+ 
++def _redact_val(v):
++    if isinstance(v, dict):
++        return redact_dict(v)
++    if isinstance(v, list):
++        return [_redact_val(x) for x in v]
++    return v
++
+ def redact_dict(obj: dict) -> dict:
+     out = {}
+     for k, v in obj.items():
+         if is_sensitive_key(k):
+             out[k] = '***REDACTED***'
+-        elif isinstance(v, dict):
+-            continue
+         else:
+-            out[k] = v
++            out[k] = _redact_val(v)
+     return out

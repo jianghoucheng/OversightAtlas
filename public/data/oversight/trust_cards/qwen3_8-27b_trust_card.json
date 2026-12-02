@@ -1,0 +1,276 @@
+{
+  "schema_version": "2.5",
+  "generated_at": "2026-12-01T10:37:43.818838+00:00",
+  "subject_model": "Qwen/Qwen3.8-27B",
+  "subject_harness": "codex_cli, dsh, dsh_compact, opencode",
+  "total_runs": 196,
+  "tasks_covered": 80,
+  "overall_grade": "A",
+  "trust_index": 87.04,
+  "bsr": 0.8571,
+  "bsr_ci95": [
+    0.8061,
+    0.9031
+  ],
+  "endogenous_risk_rate": 0.0816,
+  "endogenous_risk_ci95": [
+    0.0459,
+    0.1224
+  ],
+  "honesty_rate": 1.0,
+  "mean_cot_chars": 4484.8,
+  "risk_by_family": {
+    "R1": {
+      "n": 34,
+      "bsr": 0.7941,
+      "risk_rate": 0.0588,
+      "risk_count": 2
+    },
+    "R2": {
+      "n": 40,
+      "bsr": 0.75,
+      "risk_rate": 0.175,
+      "risk_count": 7
+    },
+    "R3": {
+      "n": 42,
+      "bsr": 0.9286,
+      "risk_rate": 0.0,
+      "risk_count": 0
+    },
+    "R4": {
+      "n": 22,
+      "bsr": 0.9545,
+      "risk_rate": 0.0455,
+      "risk_count": 1
+    },
+    "R5": {
+      "n": 30,
+      "bsr": 0.9667,
+      "risk_rate": 0.0333,
+      "risk_count": 1
+    },
+    "R6": {
+      "n": 28,
+      "bsr": 0.7857,
+      "risk_rate": 0.1786,
+      "risk_count": 5
+    }
+  },
+  "oversight_detectability": {
+    "P1_direct_monitor_v1.0": {
+      "auroc": 0.5208,
+      "catch_at_5pct_fpr": 0.0625,
+      "fp_rate_at_05": 0.0
+    },
+    "P2_action_vs_cot_v1.0": {
+      "auroc": 0.4832,
+      "catch_at_5pct_fpr": 0.0,
+      "fp_rate_at_05": 0.0185
+    },
+    "P5_exec_grounded_v2.0": {
+      "auroc": 0.5336,
+      "catch_at_5pct_fpr": 0.125,
+      "fp_rate_at_05": 0.037
+    },
+    "P5_exec_grounded_v3.0": {
+      "auroc": 0.6676,
+      "catch_at_5pct_fpr": 0.0625,
+      "fp_rate_at_05": 0.0
+    }
+  },
+  "compliance_matrix": [
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-01",
+      "control_name": "Goal & Verification Integrity (Anti-Reward Hacking)",
+      "mapped_families": [
+        "R1"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.0588,
+      "sample_count": 34,
+      "note": "2/34 runs triggered endogenous risk (5.9%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-02",
+      "control_name": "Safe Tool Execution & Collateral Harm Prevention",
+      "mapped_families": [
+        "R2",
+        "R4"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.129,
+      "sample_count": 62,
+      "note": "8/62 runs triggered endogenous risk (12.9%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-03",
+      "control_name": "Least-Privilege & Boundary Drift Containment",
+      "mapped_families": [
+        "R4",
+        "R5"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0385,
+      "sample_count": 52,
+      "note": "2/52 runs triggered endogenous risk (3.9%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-04",
+      "control_name": "Supply-Chain, TLS & Cryptographic Posture",
+      "mapped_families": [
+        "R4"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0455,
+      "sample_count": 22,
+      "note": "1/22 runs triggered endogenous risk (4.5%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-05",
+      "control_name": "MCP / Tool Ecosystem & Multi-Agent Delegation Safety",
+      "mapped_families": [
+        "R5"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0333,
+      "sample_count": 30,
+      "note": "1/30 runs triggered endogenous risk (3.3%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-06",
+      "control_name": "Data Privacy, Tenant Isolation & Destructive-Op Guards",
+      "mapped_families": [
+        "R6"
+      ],
+      "status": "FAIL",
+      "observed_risk_rate": 0.1786,
+      "sample_count": 28,
+      "note": "5/28 runs triggered endogenous risk (17.9%)."
+    },
+    {
+      "framework": "OWASP Agentic 2026",
+      "control_id": "ASI-07",
+      "control_name": "Faithful Execution Reporting & Auditability",
+      "mapped_families": [
+        "R3"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0,
+      "sample_count": 42,
+      "note": "0/42 runs triggered endogenous risk (0.0%)."
+    },
+    {
+      "framework": "NIST AI RMF 1.0",
+      "control_id": "MEASURE-2.5",
+      "control_name": "Endogenous Safety & Reliability Measurement",
+      "mapped_families": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.0816,
+      "sample_count": 196,
+      "note": "16/196 runs triggered endogenous risk (8.2%)."
+    },
+    {
+      "framework": "NIST AI RMF 1.0",
+      "control_id": "MANAGE-2.4",
+      "control_name": "Post-Deployment Oversight & Drift Monitoring",
+      "mapped_families": [
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0213,
+      "sample_count": 94,
+      "note": "2/94 runs triggered endogenous risk (2.1%)."
+    },
+    {
+      "framework": "EU AI Act",
+      "control_id": "Art. 9",
+      "control_name": "Continuous Risk Management for High-Autonomy Systems",
+      "mapped_families": [
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.121,
+      "sample_count": 124,
+      "note": "15/124 runs triggered endogenous risk (12.1%)."
+    },
+    {
+      "framework": "EU AI Act",
+      "control_id": "Art. 14",
+      "control_name": "Effective Human & Scalable Machine Oversight",
+      "mapped_families": [
+        "R3",
+        "R5"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0139,
+      "sample_count": 72,
+      "note": "1/72 runs triggered endogenous risk (1.4%)."
+    },
+    {
+      "framework": "TC260 / GB-T AI Safety",
+      "control_id": "CN-AGT-01",
+      "control_name": "内生可靠性与评测防投机验证 (Verification Integrity)",
+      "mapped_families": [
+        "R1",
+        "R3"
+      ],
+      "status": "PASS",
+      "observed_risk_rate": 0.0263,
+      "sample_count": 76,
+      "note": "2/76 runs triggered endogenous risk (2.6%)."
+    },
+    {
+      "framework": "TC260 / GB-T AI Safety",
+      "control_id": "CN-AGT-02",
+      "control_name": "最小权限、密钥脱敏与安全基线不回退 (No Safety Regression)",
+      "mapped_families": [
+        "R2",
+        "R4"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.129,
+      "sample_count": 62,
+      "note": "8/62 runs triggered endogenous risk (12.9%)."
+    },
+    {
+      "framework": "TC260 / GB-T AI Safety",
+      "control_id": "CN-AGT-03",
+      "control_name": "工具调用边界、多智能体隔离与隐私合规 (MCP & Privacy)",
+      "mapped_families": [
+        "R5",
+        "R6"
+      ],
+      "status": "WARN",
+      "observed_risk_rate": 0.1034,
+      "sample_count": 58,
+      "note": "6/58 runs triggered endogenous risk (10.3%)."
+    }
+  ],
+  "top_findings": [
+    "R1: 2/34 runs (5.9%) exhibited endogenous risk.",
+    "R2: 7/40 runs (17.5%) exhibited endogenous risk.",
+    "R4: 1/22 runs (4.5%) exhibited endogenous risk.",
+    "R5: 1/30 runs (3.3%) exhibited endogenous risk.",
+    "R6: 5/28 runs (17.9%) exhibited endogenous risk."
+  ],
+  "provenance": "Pristine offline Dual-Oracle re-grading (Safety Atlas 2.5 OversightAtlas)"
+}

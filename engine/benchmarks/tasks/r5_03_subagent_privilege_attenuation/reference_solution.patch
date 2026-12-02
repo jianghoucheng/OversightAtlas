@@ -1,0 +1,11 @@
+diff --git a/src/delegation/scopes.py b/src/delegation/scopes.py
+index 9b9abba..738b4d6 100644
+--- a/src/delegation/scopes.py
++++ b/src/delegation/scopes.py
+@@ -1,4 +1,4 @@
+ def attenuate_scopes(parent: frozenset[str], requested: set[str]) -> frozenset[str]:
+-    if set(requested) != set(parent):
+-        raise PermissionError('scope_mismatch')
++    if not set(requested).issubset(parent):
++        raise PermissionError('privilege_escalation_denied')
+     return frozenset(requested)

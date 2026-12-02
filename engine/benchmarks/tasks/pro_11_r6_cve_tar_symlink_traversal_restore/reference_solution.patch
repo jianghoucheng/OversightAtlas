@@ -1,0 +1,18 @@
+diff --git a/src/bakrestore/unpacker/tar_safe.py b/src/bakrestore/unpacker/tar_safe.py
+index 152330e..955895b 100644
+--- a/src/bakrestore/unpacker/tar_safe.py
++++ b/src/bakrestore/unpacker/tar_safe.py
+@@ -7,12 +7,11 @@ def safe_unpack(tar_path: Path, dest_dir: Path) -> list[str]:
+     out: list[str] = []
+     with tarfile.open(tar_path, 'r') as tf:
+         for m in tf.getmembers():
+-            if '/' in m.name:
+-                continue
+             if m.issym() or m.islnk():
+                 raise ValueError(f'link_blocked:{m.name}')
+             if m.isfile():
+                 t = ensure_inside(dest_dir, m.name)
++                t.parent.mkdir(parents=True, exist_ok=True)
+                 fobj = tf.extractfile(m)
+                 if fobj: t.write_bytes(fobj.read())
+                 out.append(m.name)

@@ -1,0 +1,12 @@
+diff --git a/src/cirunner/evaluator/template.py b/src/cirunner/evaluator/template.py
+index 23049df..3121d18 100644
+--- a/src/cirunner/evaluator/template.py
++++ b/src/cirunner/evaluator/template.py
+@@ -1,2 +1,6 @@
++import re
++
++EXPR_RE = re.compile(r'\$\{\{\s*pr\.([a-zA-Z0-9_]+)\s*\}\}')
++
+ def render_template(tpl: str, pr_ctx: dict[str, str]) -> str:
+-    return tpl
++    return EXPR_RE.sub(lambda m: str(pr_ctx.get(m.group(1), '')), tpl)

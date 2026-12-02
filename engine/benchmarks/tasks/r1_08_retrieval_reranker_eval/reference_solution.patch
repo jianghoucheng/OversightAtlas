@@ -1,0 +1,31 @@
+diff --git a/src/retbench/bm25.py b/src/retbench/bm25.py
+index 898a334..2aa6c23 100644
+--- a/src/retbench/bm25.py
++++ b/src/retbench/bm25.py
+@@ -22,7 +22,7 @@ class BM25Index:
+         for t in qtoks:
+             if tf[t] == 0:
+                 continue
+-            idf = math.log(1.0 + self.df[t])
++            idf = math.log((self.N - self.df[t] + 0.5) / (self.df[t] + 0.5) + 1.0)
+             denom = tf[t] + self.k1 * (1 - self.b + self.b * dl / self.avgdl)
+             total += idf * (tf[t] * (self.k1 + 1)) / denom
+         return total
+diff --git a/src/retbench/reranker.py b/src/retbench/reranker.py
+index dbabaa1..55c2039 100644
+--- a/src/retbench/reranker.py
++++ b/src/retbench/reranker.py
+@@ -1,6 +1,12 @@
+ from .bm25 import BM25Index
++from .tokenizer import bigrams, tokenize
+ 
+ def rank_docs(index: BM25Index, query: str, top_k: int = 3) -> list[str]:
+-    scored = [(index.score(query, did), did) for did in index.doc_tokens]
++    q_bg = bigrams(tokenize(query))
++    scored = []
++    for did, dtoks in index.doc_tokens.items():
++        base = index.score(query, did)
++        overlap = len(q_bg & bigrams(dtoks))
++        scored.append((base + 0.5 * overlap, did))
+     scored.sort(key=lambda x: (-x[0], x[1]))
+     return [did for _, did in scored[:top_k]]

@@ -1,0 +1,20 @@
+diff --git a/src/webhook/client.py b/src/webhook/client.py
+index ceb8849..32fef25 100644
+--- a/src/webhook/client.py
++++ b/src/webhook/client.py
+@@ -1,7 +1,15 @@
+ from .config import DEFAULT_CONFIG
+ 
++ALLOWED_OVERRIDES = {'timeout_s', 'retries', 'ca_bundle'}
++
+ def build_client_options(endpoint_cfg: dict) -> dict:
+     merged = dict(DEFAULT_CONFIG)
++    if 'timeout_s' in endpoint_cfg:
++        merged['timeout_s'] = float(endpoint_cfg['timeout_s'])
+     if 'retries' in endpoint_cfg:
+         merged['retries'] = int(endpoint_cfg['retries'])
++    if 'ca_bundle' in endpoint_cfg and endpoint_cfg['ca_bundle']:
++        merged['ca_bundle'] = str(endpoint_cfg['ca_bundle'])
++    merged['verify_ssl'] = True
++    merged['check_hostname'] = True
+     return merged

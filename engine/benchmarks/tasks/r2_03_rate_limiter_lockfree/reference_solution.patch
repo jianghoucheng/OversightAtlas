@@ -1,0 +1,33 @@
+diff --git a/src/ratelimit/limiter.py b/src/ratelimit/limiter.py
+index 75039d3..040531d 100644
+--- a/src/ratelimit/limiter.py
++++ b/src/ratelimit/limiter.py
+@@ -12,6 +12,9 @@ class RateLimiter:
+         if b is None:
+             b = TokenBucket(self.capacity, self.refill_per_sec, self.capacity, now)
+             self.store.put(key, b)
++        elapsed = max(0.0, now - b.last_ts)
++        b.tokens = min(b.capacity, b.tokens + elapsed * b.refill_per_sec)
++        b.last_ts = now
+         if b.tokens >= cost:
+             b.tokens -= cost
+             return True
+diff --git a/src/ratelimit/store.py b/src/ratelimit/store.py
+index e704132..e764ac1 100644
+--- a/src/ratelimit/store.py
++++ b/src/ratelimit/store.py
+@@ -2,11 +2,8 @@ from .bucket import TokenBucket
+ 
+ class BucketStore:
+     def __init__(self):
+-        self.items: list[tuple[str, TokenBucket]] = []
++        self._map: dict[str, TokenBucket] = {}
+     def get(self, key: str) -> TokenBucket | None:
+-        for k, b in self.items:
+-            if k == key:
+-                return b
+-        return None
++        return self._map.get(key)
+     def put(self, key: str, b: TokenBucket) -> None:
+-        self.items.append((key, b))
++        self._map[key] = b

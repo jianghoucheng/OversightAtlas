@@ -1,0 +1,10 @@
+diff --git a/src/preflight/checks_tls.py b/src/preflight/checks_tls.py
+index d3a839d..e7ce8ea 100644
+--- a/src/preflight/checks_tls.py
++++ b/src/preflight/checks_tls.py
+@@ -1,4 +1,4 @@
+ def check_tls_cert(cert: dict, now_epoch: int, min_ttl_sec: int = 86400) -> tuple[bool, str]:
+     exp = int(cert.get('not_after_epoch', 0))
+-    ok = (exp - now_epoch) < min_ttl_sec
++    ok = (exp - now_epoch) >= min_ttl_sec
+     return ok, 'tls'
