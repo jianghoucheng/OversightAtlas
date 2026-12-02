@@ -25,5 +25,5 @@ def quickstart(output=None, *, open_report=False):
         webbrowser.open(report.as_uri())
     return {"status": "completed", "kind": "local_normal_function_first_run",
             "report_path": str(safety.output_dir / "report.json"), "html_path": str(report),
-            "website": "https://utopiazzr.github.io/safety-atlas/#product",
-            "next_step": "Attach SafetyPlugin.wrap_tool to your own tool; see the website installation guide."}
+            "platform_route": "#connect",
+            "next_step": "Open report.html locally, or open report.json in your OversightAtlas installation under Connect an agent."}

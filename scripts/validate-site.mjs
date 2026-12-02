@@ -20,8 +20,25 @@ for (const ref of assetRefs) {
   }
 }
 
+const workflows = JSON.parse(fs.readFileSync("src/governance/catalog.json","utf8")).cases;
 const requiredData = [
+  "examples/governance-pilot.json",
+  "resources/contact_queue.py",
+  "resources/governance-guide.md", "resources/governance-catalog.json", "resources/governance_audit.py",
+  ...workflows.map(c=>`examples/governance/${c.id}.json`),
+  ...workflows.filter(c=>c.kit).map(c=>`examples/coding/${c.id}.zip`),
+  "data/task-index.json",
+  "examples/synthetic/heldout-report.json",
+  "examples/refund/observe.json",
+  "examples/refund/enforce.json",
+  "resources/integration.md",
+  "resources/refund_workflow.py",
+  "resources/LICENSE.txt",
+  "resources/server-acceptance.md",
+  "resources/research-position.md",
+  "resources/heldout_audit.py",
   "data/oversight/atlas_export.json",
+  "data/oversight/atlas_overview.json",
   "data/oversight/guardrail_benchmark.json",
   "data/oversight/figures/rq1_model_risk_profile.svg",
   "data/oversight/figures/rq3_cost_safety_pareto.svg",
@@ -30,8 +47,8 @@ const requiredData = [
 ];
 for (const rel of requiredData) {
   if (!fs.existsSync(path.join(distDir, rel))) {
-    throw new Error(`Missing exported empirical asset in dist/: ${rel}`);
+    throw new Error(`Missing published resource in dist/: ${rel}`);
   }
 }
 
-console.log(`OversightAtlas site validation OK (${assetRefs.length} relative assets + ${requiredData.length} empirical artifacts verified).`);
+console.log(`OversightAtlas site validation OK (${assetRefs.length} relative assets + ${requiredData.length} published resources available).`);

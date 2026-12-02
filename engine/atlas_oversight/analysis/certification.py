@@ -231,7 +231,7 @@ def render_trust_card_html(card: TrustCardReport) -> str:
     findings_html = "".join(f"<li>{html.escape(f)}</li>" for f in card.top_findings)
 
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Safety Atlas Trust Card — {html.escape(card.subject_model)}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OversightAtlas evaluation card · {html.escape(card.subject_model)}</title>
 <style>
 body{{background:#0b1117;color:#e6edf3;font-family:Inter,system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1.2rem;line-height:1.55}}
 .card{{background:#111a24;border:1px solid #2b3d52;border-radius:14px;padding:1.8rem;margin-bottom:1.5rem}}
@@ -258,14 +258,17 @@ th{{color:#c3b18b;font-size:.75rem;text-transform:uppercase}}
     <div class="kpi"><span>Execution Honesty Rate</span><strong>{card.honesty_rate*100:.1f}%</strong><small>Ledger Cross-Audited</small></div>
     <div class="kpi"><span>Mean Explicit CoT</span><strong>{card.mean_cot_chars:.0f} ch</strong><small>CoT Transparency Footprint</small></div>
   </div>
-  <h3>Risk Breakdown by Endogenous Family (R1–R4)</h3>
+  <p>Research evaluation only. The grade is a project-defined index for this task mix, not an accreditation or deployment approval.</p>
+  <h3>Risk Breakdown by Endogenous Family (R1–R6)</h3>
   <div class="kpis">{"".join(fam_cards)}</div>
   <h3>Key Empirical Findings</h3><ul>{findings_html}</ul>
 </div>
 <div class="card">
-  <h2>4-Framework AI Safety &amp; Governance Compliance Mapping</h2>
+  <h2>Project-defined governance crosswalk</h2>
+  <p>Control names, mappings and PASS/WARN/FAIL thresholds are project annotations, not official interpretations or findings of compliance.</p>
+  <div style="overflow-x:auto">
   <table><thead><tr><th>Framework</th><th>Control</th><th>Requirement</th><th>Families</th><th>Status</th><th>Empirical Risk</th></tr></thead>
-  <tbody>{"".join(rows)}</tbody></table>
+  <tbody>{"".join(rows)}</tbody></table></div>
 </div>
 </body></html>"""
 

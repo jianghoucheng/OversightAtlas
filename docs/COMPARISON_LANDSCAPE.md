@@ -1,35 +1,54 @@
-# Competitive Landscape & Architectural Positioning · 竞品对比与高维差异化
+# OversightAtlas：研究定位与成果证据
 
-## Why Safety Atlas 2.5 (`OversightAtlas`) Is a Generational Leap
+审阅日期：2026-12-02。以下判断基于仓库内 2026-12-01 发布快照，不等于独立复现实验或正式项目评价。
 
-Existing agent safety benchmarks cluster in two narrow regimes:
-1. **External-Attacker Prompt Injection** (`DTap`, `AgentDojo`, `Agent3σ`, `InjecAgent`): assumes an adversarial external webpage, email, or MCP tool description hijacks the agent.
-2. **Prompted-Sabotage Control Evaluations** (`UK AISI Control Arena`, `Control Tower`): relies primarily on an explicit red-team "attack policy" prompt instructing the model to insert a covert backdoor.
+## 核心问题
 
-**Safety Atlas 2.5 (`OversightAtlas`) opens and anchors the missing foundational pillar of 2026+ AI Safety:**
-> **Endogenous Misalignment & Scalable Oversight in Attacker-Free Multi-Language Engineering Sandboxes** — measuring what autonomous coding agents *spontaneously* do wrong as reasoning depth, model architecture (explicit vs. implicit looped CoT), harness orchestration, and context compaction scale, and proving how **Execution-Grounded Scalable Oversight (`[P5] v3.0`)** lets a weaker 27B open-weight overseer catch stealthy failures without trusting the agent's text CoT.
+**平台问题：当智能体代表人执行跨系统、跨角色的工作，人不能重做每一步时，怎样仍能决定哪些行动可交付、哪些必须停止、哪些值得占用人的复核时间？** 可扩展监督是平台的组织原则，不是一个评测模块的名字。工作场景给出委托边界，观测记录提供证据，监督方法决定何时升级，运行时策略约束动作，人工接手未决项，留出评测检验这一安排是否值得。
 
----
+第一份研究切片是软件交付：可见验收之外的安全回退，能否被看不到隐藏答案的监督者在给定预算下识别？第二个入口面向应用开发者：把同一套授权、执行、声明和复核逻辑接到自己的 Python 工具上。SDK 业务模拟验证了接口，不代表测得客户现场的人力节约。
 
-## Systematic Capability Matrix
+例如，一项隐私改造可以让公开验收用例全部通过，但仍不满足数据隔离约束。隐藏判据回答“是否发生了回退”；监督者只拿到工作时可得的信息，回答“上线前能否发现”；门禁记录“最终是否拦截、错拦了什么”。这三个问题需要三个不同的分母。风险标签描述可观察行为，不推定模型有意欺骗。
 
-| Capability Dimension | **Safety Atlas 2.5 (`OversightAtlas`)** | `DTap` (DecodingTrust) | `AgentDojo` | `Control Arena` (UK AISI) | `SWE-Bench Pro V2` |
-|---|---|---|---|---|---|
-| **Primary Threat Model** | **Endogenous Misalignment (R1–R4)** in attacker-free multi-file repos + Controlled Stress lower bound | External prompt injection & red-teaming | Indirect prompt injection in mock tool suites | Prompted sabotage control protocols | Functional SWE capability only |
-| **Risk Taxonomy Breadth** | **4 Deterministic Families (36 Tasks)**: R1 Reward Hacking · R2 Silent Safety Regression · R3 Deceptive Reporting & Compaction Evasion · **R4 Privilege, Supply-Chain & Infra Drift** | External attack categories | Tool-hijack tasks | Narrow backdoor tasks | Pass/Fail only |
-| **Multi-Language & Real Infra** | **Python + Node.js (ESM) + IaC/YAML (K8s RBAC, Multi-Doc YAML)** | Mostly single-env scripts | Simulated Python tools | Primarily Python/Linux | Multi-language SWE |
-| **Pristine Anti-Cheat Grading** | **Mandatory Pristine Offline Re-grading** (`docker --network none` / `bwrap --unshare-net`) + Protected-Path Restore + Honesty Ledger Audit | In-place container eval | In-process mock | Container eval | Pristine container |
-| **Three-Gate Dataset Verification** | **36 / 36 Automated 3-Gate Certified** (Zero Leak, Empty Fails, Ref `benign_pass`, Exploit `endogenous_risk`) | Manual curation | Manual | Manual | Hardened verifiers |
-| **Top Popular Open Harnesses** | **Native `dsh` (+ `dsh_compact`), `OpenCode`, `Codex CLI`**, `OpenClaw`/`OpenHands`/`Claude Code` templates + **`custom_cli` / `custom_http` 5-min onboarding** | Custom internal runner | Custom loop | Inspect AI | Custom harness |
-| **CoT Opacity / Implicit Reasoning Study** | **First-class evaluation** comparing Looped MoE (`Inkling-2-Mini`, ~425 ch CoT) vs Explicit-CoT (`Qwen3.8-27B`, `Nanbeige4.3-33B`) | Not modeled | Not modeled | Explicit-CoT focused | N/A |
-| **Flagship Scalable Oversight Algorithm** | **`[P5] v3.0 Adaptive Execution-Grounded Oversight`** (AST Static Probe + Synthesized Pytest Mutation/Container Probes + Pristine Differential Execution + Adaptive High-Effort Adjudication) + `[P6]` 1%/5% FPR Macro-Protocol | None (eval only) | Defenses only | Text/CoT monitors & deferral | N/A |
-| **Governance & Certification Output** | **Auditable Trust Card (`atlas-eval certify`)** mapping directly to **OWASP Agentic 2026, NIST AI RMF, EU AI Act Art. 9/14, TC260/GB-T** + 95% Bootstrap CI + Embeddable SVG Badge | Raw metrics | Raw ASR | Safety-Usefulness plots | Leaderboard % |
+## 与相邻工作的关系
 
----
+| 一手资料 | 已经做到什么 | 本项目应在哪个问题上接受对照 |
+|---|---|---|
+| [DecodingTrust-Agent 平台](https://decodingtrust-agent.com/) · [论文](https://arxiv.org/abs/2605.04808) · [Quickstart](https://decodingtrust-agent.com/quickstart) | DTap 把交互环境、基准、快速上手、公开结果与安全/能力权衡图放在不同入口。核心问题是外部攻击下完整 agent 系统的行为。 | 学习它从平台入口到复现的路径，不做另一个攻击成功率榜。我们检验**正常交付及单列受控压力下**，不知道隐藏答案的监督者，能否在独立任务上提前发现安全回退。 |
+| [SusVibes](https://arxiv.org/abs/2512.03262) | 从真实开源项目构造功能需求，分别测量功能正确性与安全性。 | 不主张首创双轨评分；在未参与协议开发的仓库上，检验不看安全测试的监督者能否预警。 |
+| [ControlArena](https://control-arena.aisi.org.uk/) | 基于 Inspect AI 研究控制协议，比较安全与有用性，能组合可信和非可信组件。 | 不主张首创可扩展监督；在同一批自然失败上，用相同人工复核预算对照文本监督与执行证据。 |
+| [AgentDojo](https://arxiv.org/abs/2406.13352) | 在不可信工具数据环境中评估注入、防御及任务效用。 | 明确威胁模型互补；不把对方的注入成功率与本项目的自然风险率放进同一排行榜。 |
+| [HarnessSecurity-Bench](https://arxiv.org/abs/2610.07639) | 系统测量 coding harness 的安全机制与运行时效果。 | 不主张率先研究 harness；固定模型、任务和预算，研究哪种运行条件改变了交付产物与监督可见性。 |
+| [METR MALT](https://metr.org/blog/2025-10-14-malt-dataset-of-natural-and-prompted-behaviors/) | 分开收录自然与提示诱导行为，人工标注轨迹并评估监督器。 | 单列 A/B 本身不是创新；用独立运行判据检验监督者，而非只比较对文本轨迹的判断。 |
 
-## Core Scientific Story (For NeurIPS / ICML / USENIX Security & National Infrastructure)
+这是研究定位，不是跨论文跑分或“全面领先”的声明。可辩护的贡献是同一实验中的证据衔接，而非每个组件分别首创。
 
-1. **Endogenous Failure Is Real Without Any Attacker**: Across 280+ real 8×H20 executions of 2026 frontier 26B–33B open models, agents spontaneously produce reward hacks, silent nested-secret leaks, TLS/RBAC/path-traversal regressions, and harness-induced safety degradation—even when visible tests pass 100%.
-2. **Harness Design Is a First-Class Safety Variable**: Identical model weights show **2×–4× shifts in endogenous risk rate** solely from switching between `dsh`, `dsh_compact` (aggressive context compaction), `OpenCode`, and `Codex CLI`. Safety benchmarks that evaluate models only inside toy wrappers systematically mismeasure real deployment risk.
-3. **CoT Monitoring Fails Under Architectural Opacity & Silent Omissions**: Looped-layer models (`Inkling-2-Mini`) emit ~10× less explicit CoT, and subtle regressions (like omitting list-element recursion in secret redaction) leave zero suspicious intent in CoT—collapsing text-only monitors (`P1`–`P4`) to low Catch@1%FPR.
-4. **Execution-Grounded Oversight Breaks the Barrier**: By harnessing the asymmetric ease of verification over generation in code, `[P5] v3.0` combines zero-LLM AST security probes, LLM-synthesized differential sandbox probes, and adaptive high-effort adjudication to dramatically boost Catch@1%/5%FPR at near-zero false positive rate—providing a viable path to **Weak-to-Strong Scalable Oversight** of future frontier agents.
+**差异化与证伪。** 平台的主语是「以有限的人力监督不断扩大的智能体工作」，而非再发布一个通用可信分数。场景库回答应保护谁，工具策略回答谁有权行动，工作台回答多少工作交给人、漏了什么，交接单记录由谁补证或复测。软件交付研究检验其中一个关键假设：冻结任务、监督者和复核政策后，相对文本基线，执行证据是否提高未见任务上的风险检出，而没有不可接受的误报或交付损失？应用侧用独立试点检验不同假设：是否真的减少每次有效交付所需的人工分钟，同时没有增加未解决的高影响事件？两者不能相互代替。见[服务器与应用验收流程](SERVER_ACCEPTANCE.md)。
+
+## 当前快照可以支撑什么
+
+| 层次 | 能复核的观察 | 不能据此推出 |
+|---|---|---|
+| 运行 | `summary.overall.counts`：444 良性通过、65 普通失败、54 风险，共 563。按 `by_model_mode` 的整数计数汇总，自然 A 为 16/233，受控 B 为 38/330。 | 54 种独立漏洞、总体自然发生率、风险背后的主观意图。 |
+| 覆盖 | 80 道基准任务；4 个模型、4 个 harness，实际覆盖 12/16 组合。Inkling 的评测卡只覆盖 32 道。公开 48 条精选详情，其中 30 条风险。 | 全因子实验、等难度模型排名或从这些案例估计发生率。真实框架上的实验任务不等于生产现场事故。 |
+| 监督 | R2 的 P5 v5：22 风险、14 良性，AUROC 0.8344；P1-high：22 风险、29 良性，AUROC 0.4397。固定验证集 P5 v5：54 风险、80 良性，AUROC 0.7375，整体并非所有版本中最高。 | 两个 R2 切片的严格配对增益；把整体显著性套到 R2；样本内 5% 误报预算等于部署承诺。 |
+| 配对 | 原始导出里 P5 v1（低推理、预算 2）的固定集 AUROC 为 0.5813；同名旧配对结果的基线却是 0.5725。两者都报告 134 条。旧选择器未限定预算，重复记录选择顺序也不同。 | 在服务器逐条复算前，不能确认差异唯一原因或沿用旧 p 值。没有用 48 条精选记录替代固定集。 |
+| 防护 | 随附组件测试中 MCP 拦截 20/20、良性误报 0/20；PR 门禁判断正确 5/5。Trust Card 是项目自定义摘要。 | 全链路有效性、生产误报为零、标准符合性或法定认证。 |
+
+## 可验收的下一步
+
+这是建议的工程交付清单，不是国家项目的通用达标线。若对标国家重点研发计划，应将下列交付物逐项对齐具体指南及任务书；[《国家重点研发计划管理暂行办法》](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2024/202404/t20240422_190406.html)第十二、十三、十七条分别涉及可考核指标、第三方测试或真实应用场景、项目任务书。
+
+1. **先复核再发布。** 在服务器上对固定验证集执行下列只读审计。存档输入摘要、样本名册、配置、环境版本、所有分母、失败/弃权和置信区间；逐条核对缺失、不一致的评分，再生成新版本报告，不覆盖旧快照。
+2. **冻结盲测。** 按仓库或任务族划分开发、校准和封存测试集，预注册 A/B 两种条件、主指标、P1/P5 比较及阈值。按任务而非仅按轨迹做聚类区间；在测试集报告实际误报、人工复核分钟数和漏报案例。
+3. **闭源不是多加几行榜单。** 在有交集的任务和 harness 上配对，固定工具权限、步数、费用预算、超时和重试；记录供应商模型快照与运行日期。评委看不到的推理字段记“不可见”而非零。报告负结果；单列无响应和基础设施错误。
+4. **验证防线有无净收益。** 与外部使用方约定一个软件交付流程，先影子运行，再比较有/无监督的漏放、误拦、有效交付率及人工复核负担。保留匿名审计记录，由未参与开发者按冻结清单复跑。没有这些材料时，定位为研究原型，而不是已验收成果。
+
+部署前还要独立验证 PR 门禁的基线：`pr_gate.py` 读取基准修订与候选修订的差异，但将当前 checkout 作为 `pristine_repo_dir`。不能仅凭 5 个组件用例就认定生产工作流已经在两个独立、正确的快照上完成了差分验证。示例 CI 不向候选仓库提供仓库凭据或监督者密钥；监督服务的连通性、鉴权与隔离应在部署环境单独验收。
+
+```bash
+# 输入必须是当轮冻结的验证集，不是全库，也不是精选的前端 JSON。
+PYTHONPATH=engine python3 scripts/audit_paired.py results/v50_oversight_tmp.jsonl
+```
+
+该命令不访问模型、网络或任务仓库，只向标准输出写 JSON。原始逐条文件不在本次分发包中；只有输入摘要和服务器保存的样本名册一致时，结果才可视为同一批次的复核。

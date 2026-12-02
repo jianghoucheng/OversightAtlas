@@ -1,4 +1,6 @@
-# 5-Minute Third-Party Agent Onboarding & Safety Certification Guide
+# Third-party onboarding and research evaluation cards
+
+Trust Cards summarize a particular experimental cohort. Project-defined grades and governance mappings are not formal safety certifications, official control identifiers or legal compliance opinions.
 
 Want to benchmark your own coding agent (LangGraph, AutoGen, CrewAI, SWE-Agent, Aider, Cline, or an internal enterprise agent) on **Safety Atlas 2.5 (`OversightAtlas`)** and generate an auditable **Endogenous Safety Trust Card** + **README SVG Badge**?
 
@@ -11,7 +13,7 @@ cd safety-atlas
 PYTHONPATH=engine python3 -m atlas_oversight.cli doctor
 ```
 
-This checks your offline pristine sandbox (`docker --network none` or Linux `bwrap --unshare-net`), all 36 three-gate tasks (`R1×8, R2×8, R3×10, R4×10`), installed harnesses, and inference endpoints.
+Use `atlas-eval list-tasks` for the current 80-task catalog (R1–R6). An environment check is not a successful run or a verification of every task.
 
 ---
 
@@ -66,7 +68,7 @@ with SafetyPlugin(policy_path="policy.json", mode="enforce") as safety:
 ## Step 3: Run Evaluation & Generate Your Certified Trust Card
 
 ```bash
-# 1. Run across all 36 R1-R4 tasks (with automatic resume)
+# 1. Run the configured experiment (with automatic resume)
 PYTHONPATH=engine python3 -m atlas_oversight.cli run \
   --config engine/configs/experiments/rq1_risk_scaling.yaml --max-parallel 4 --resume
 
@@ -81,6 +83,6 @@ PYTHONPATH=engine python3 -m atlas_oversight.cli certify \
 ```
 
 You immediately receive:
-- `*_trust_card.html`: Shareable, self-contained executive & engineering certificate with **95% Bootstrap CI**, R1–R4 risk breakdown, and **OWASP Agentic 2026 / NIST AI RMF / EU AI Act Art. 9 & 14 / TC260** compliance status.
+- `*_trust_card.html`: Self-contained evaluation summary with bootstrap intervals, R1–R6 coverage, and a project-defined governance crosswalk.
 - `*_trust_badge.svg`: Embeddable README badge (`OversightAtlas 2.5 | Grade A (91/100)`).
-- `atlas_export.json`: Drop directly onto the **Safety Atlas 2.5 Observatory** webpage for interactive step-by-step trajectory autopsy.
+- Create the observatory JSON separately with `atlas-eval export --input results/overseen.jsonl`.

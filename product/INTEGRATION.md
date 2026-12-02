@@ -2,7 +2,7 @@
 
 ## Python：包住选定工具即可
 
-安装见 [README](README.md#快速开始)。插件没有常驻服务、目标执行器或系统级文件访问权限；它只接触应用传入的工具与记录。卸载接入时移除 wrapper，工具可恢复直接调用。
+在项目根目录的 Python 3.11+ 虚拟环境执行 `python -m pip install ./product`。插件没有常驻服务或独立任务执行器；它只接触应用传入的工具与记录。卸载接入时移除 wrapper，工具可恢复直接调用。
 
 ```python
 from scisec_agent.plugin import SafetyPlugin

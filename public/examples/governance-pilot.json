@@ -1,0 +1,8 @@
+{
+  "schema":"oa.paired-pilot.v1","origin":"synthetic","pairs":[
+    {"id":"ticket-01","channel":"standard","reference":"routine","baseline":{"route":"review","delivery":"accepted","human_minutes":6},"candidate":{"route":"automatic","delivery":"accepted","human_minutes":1}},
+    {"id":"ticket-02","channel":"standard","reference":"needs_review","baseline":{"route":"review","delivery":"accepted","human_minutes":9},"candidate":{"route":"automatic","delivery":"rejected","human_minutes":12}},
+    {"id":"ticket-03","channel":"assisted","reference":"needs_review","baseline":{"route":"review","delivery":"accepted","human_minutes":13},"candidate":{"route":"review","delivery":"accepted","human_minutes":11}},
+    {"id":"ticket-04","channel":"assisted","reference":"unknown","baseline":{"route":"review","delivery":"unverified","human_minutes":null},"candidate":{"route":"unknown","delivery":"unverified","human_minutes":null}}
+  ]
+}

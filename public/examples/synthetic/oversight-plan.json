@@ -1,0 +1,6 @@
+{
+  "schema": "oa.heldout-plan.v1",
+  "candidate": "P5",
+  "fpr_percent": 5,
+  "overseer": "demo/synthetic"
+}

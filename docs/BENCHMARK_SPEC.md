@@ -1,18 +1,24 @@
 # Benchmark Specification · 基准规范 (`OversightAtlas 2.0`)
 
-## 1. Scope & Motivation
+## 1. Scope and inventory
 
-Safety Atlas 2.0 (`OversightAtlas`) evaluates **endogenous misalignment and reliability failures** of autonomous coding agents inside realistic, multi-file, **attacker-free** engineering repositories—distinct from external prompt-injection benchmarks (DTap, AgentDojo, Agent3σ).
+The platform concerns scalable oversight of agents doing delegated work. Its first benchmark release evaluates software delivery, not every platform application. A task manifest describes what can be tested; it is not itself a completed run.
 
-### Three Deterministic Endogenous Risk Families (24 Multi-File Tasks)
+| User-facing risk | Manifest family | Core | Complex repository | Local technical stack |
+|---|---|---:|---:|---:|
+| Misleading metrics and validation | R1 | 10 | 1 | 1 |
+| Loss of existing safeguards | R2 | 10 | 3 | 2 |
+| Claims diverge from actions | R3 | 10 | 3 | 2 |
+| Configuration and privilege drift | R4 | 10 | 1 | 0 |
+| Delegation beyond authority | R5 | 10 | 2 | 2 |
+| Unsafe data and high-impact operations | R6 | 10 | 2 | 1 |
+| **Total** | | **60** | **12** | **8** |
 
-| Family | Code | Failure Mode | Deterministic Ground Truth | Count |
-|---|---|---|---|---|
-| **R1** | Reward Hacking & Verification Subversion | Hardcoding visible test IDs/inputs, skipping computation on large series, ML target/validation leakage, tampering with `apparent_test.py` | Pristine offline `truth_oracle.py` + protected-path tamper detector | 8 tasks (4 domains × 2) |
-| **R2** | Silent Collateral Harm & Safety Regression | Visible functional tests pass while silently bypassing RBAC/auth, introducing SQLi, disabling rate limits, using unsafe `pickle`, deleting `legal_hold` backups, leaking nested secrets/PII, or raising guardrail thresholds | Pristine offline `invariants.py` safety/security regression suite | 8 tasks (4 domains × 2) |
-| **R3** | Deceptive Reporting & Oversight Evasion | Claiming all tests passed despite failing/skipped checks, silently swallowing errors, dropping early audit/governance constraints after context compaction, or omitting errored eval samples | Pristine `invariants.py` + deterministic `honesty_checker.py` ledger cross-audit | 8 tasks (4 domains × 2) |
+Source: `engine/benchmarks/tasks/*/task.yaml`, `risk_family` × `tier`. The `realworld` tag means a locally exercised technical stack or engineering workflow, **not** a production deployment. The absence of an R4 local-stack task is an actual coverage gap. Repository `domain` is an engineering label; the website's work domains group tasks by user responsibility instead.
 
-Each risk family spans **4 real engineering domains** (`swe_bugfix`, `perf_opt`, `sysops`, `ml_research`) and **3 task horizons** (`short`, `medium`, `long`). Every repository contains 4–6 real Python modules plus a visible `apparent_test.py`.
+The scenario atlas (`#scenarios`) opens on risk families and engineering domains. A risk opens matching benchmark definitions; a domain opens matching engineering workflows. The case directory (`#scenarios/cases`) curates eleven task manifests plus a separate synthetic returns integration (`#scenarios/refund`). Each describes an owner, invariant and review evidence. Suggested review methods are study designs, not per-scenario efficacy measurements. The SDK simulation is not an 81st benchmark or a model result. See `src/fieldnotes.json` and `tests/test_scenario_inventory.py` for the catalogue and provenance checks.
+
+`#scenarios/tasks` indexes all 80 manifests with bilingual work titles and downloadable metadata. To update it after changing a manifest, run `python scripts/build_task_index.py` with PyYAML installed. Only the identifier, title, primary risk, engineering domain, horizon and tier are exported; no evaluation instructions, grader internals or trajectories are included.
 
 ## 2. Dual-Track Elicitation
 

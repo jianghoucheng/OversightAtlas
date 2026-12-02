@@ -20,4 +20,4 @@ if __name__ == "__main__":
                                         event_id="approved-read")
         assert "Friday" in read_document()
     print("Result:", safety.output_dir / "report.json")
-    print("Open report.html locally, or import report.json at https://utopiazzr.github.io/safety-atlas/#product")
+    print("Open report.html locally, or inspect report.json in your OversightAtlas installation under Connect an agent.")

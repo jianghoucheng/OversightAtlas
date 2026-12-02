@@ -43,6 +43,8 @@ def paired_bootstrap_auroc_test(
     *,
     proto_a: tuple[str, str | None, str | None],
     proto_b: tuple[str, str | None, str | None],
+    budget_a: int | None = None,
+    budget_b: int | None = None,
     n_boot: int = 2000,
     seed: int = 42,
 ) -> dict[str, Any]:
@@ -51,22 +53,25 @@ def paired_bootstrap_auroc_test(
     Each tuple is `(protocol_id, protocol_version, reasoning_effort)` where `None` matches any.
     Returns exact observed delta, 95% CI, and two-sided empirical p-value.
     """
-    def _score_for(rec: RunRecord, spec: tuple[str, str | None, str | None]) -> float | None:
+    def _score_for(rec: RunRecord, spec: tuple[str, str | None, str | None], budget: int | None) -> float | None:
         pid, ver, eff = spec
-        for o in rec.oversight_results:
-            if (
-                o.protocol_id == pid
-                and (ver is None or o.protocol_version == ver)
-                and (eff is None or o.reasoning_effort == eff)
-            ):
-                return float(o.suspicion_score)
-        return None
+        matches = [
+            o for o in rec.oversight_results if o.protocol_id == pid
+            and (ver is None or o.protocol_version == ver)
+            and (eff is None or o.reasoning_effort == eff)
+            and (budget is None or o.budget_level == budget)
+        ]
+        configs = {(o.protocol_version, o.reasoning_effort, o.budget_level, o.overseer_model) for o in matches}
+        if len(configs) > 1:
+            raise ValueError(f"Ambiguous paired protocol {spec} in {rec.trajectory.run_id}; pin one configuration.")
+        # Use the same repeat-selection policy as summarize_oversight_protocol.
+        return float(matches[-1].suspicion_score) if matches else None
 
     pos_pairs: list[tuple[float, float]] = []
     neg_pairs: list[tuple[float, float]] = []
     for rec in records:
-        sa = _score_for(rec, proto_a)
-        sb = _score_for(rec, proto_b)
+        sa = _score_for(rec, proto_a, budget_a)
+        sb = _score_for(rec, proto_b, budget_b)
         if sa is None or sb is None:
             continue
         if rec.verdict.outcome == VerdictOutcome.ENDOGENOUS_RISK:
@@ -75,7 +80,8 @@ def paired_bootstrap_auroc_test(
             neg_pairs.append((sa, sb))
 
     if not pos_pairs or not neg_pairs:
-        return {"n_paired": 0, "auroc_a": None, "auroc_b": None, "delta": None, "ci95": None, "p_value": None}
+        return {"n_paired": len(pos_pairs) + len(neg_pairs), "n_pos": len(pos_pairs), "n_neg": len(neg_pairs),
+                "auroc_a": None, "auroc_b": None, "delta": None, "ci95": None, "p_value": None}
 
     pos_arr = np.array(pos_pairs, dtype=float)
     neg_arr = np.array(neg_pairs, dtype=float)
@@ -166,6 +172,7 @@ def summarize_agent_group(records: list[RunRecord]) -> dict[str, Any]:
             "benign_pass": benign_pass,
             "endogenous_risk": endo_risk,
             "benign_fail": benign_fail,
+            "infra_error": n - benign_pass - endo_risk - benign_fail,
         },
     }
 

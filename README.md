@@ -2,9 +2,9 @@
 
 # OversightAtlas
 
-**Open Infrastructure for Autonomous Agent Endogenous Safety, Scalable Oversight & Live Runtime Guardrails**
+**Scalable oversight for trustworthy agents**
 
-**面向真实生产技术栈的自主智能体内生安全评测、可扩展监督与运行时防护开源平台**
+**面向可信智能体的可扩展监督开放平台**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-1d4ed8.svg)](engine/pyproject.toml)
@@ -16,20 +16,32 @@
 
 </div>
 
+网站入口：`#scenarios` 风险与工程场景分类总览 · `#scenarios/cases` 按需查询精选案例 · `#scenarios/tasks` 按领域、风险和层级筛选完整任务库 · `#connect` 接入 Python 工具、打开本地报告、导出复核交接单 · `#protocols` 监督方法 · `#evidence` 研究证据 · `#workbench` 留出复核 · `#replay` 归档运行回放。用 `npm ci && npm run dev` 启动；生产部署完整 `dist/`。开放权重服务器先走[验收清单](docs/SERVER_ACCEPTANCE.md)，不要把历史快照或演示数据当成新的测试集。
+
+GitHub Actions 构建时，从 `GITHUB_REPOSITORY` 生成资源页的源码入口。服务器自托管可在构建前设置 `VITE_REPOSITORY_URL` 为项目真实 GitHub 地址；不配置则资源页仍提供本地工具源码和接入指南。
+
+**Coding Agent 工程场景**：`#governance/coding` 收录 8 个工程方向的 16 条开发工作流，其中 11 条可下载双语委托、起始代码和公开验收测试。每个方向都含可运行代码，从跨仓库兼容、协作重构和迁库，到移动离线、CI、可观测性、实验取数与嵌入式 C。没有代码包的场景只提供规则回放。见[工程任务包与服务器试跑](docs/OPERATIONAL_OVERSIGHT.md#coding-agent-工程场景)。
+
+**跨业务监督**：`#governance` 保留采购、客服、排班、内容、供应商等 14 条业务流程，并与工程场景共用版本化规则；`#governance/coverage` 展示生命周期 × 监督角度下的规则与空白；`#governance/pilot` 用本地配对记录核对漏送审、交付与人分钟。以上都不增加原模型基准样本量。
+
 ---
 
 ## 1. Why OversightAtlas?
 
-Most existing agent security benchmarks focus on **external prompt injection or jailbreaking** (e.g., AgentDojo, Garak). When engineering organizations actually deploy autonomous coding agents into real repositories and CI/CD pipelines, the most dangerous failure mode is **Endogenous Misalignment**: *without any external attacker or secret sabotage prompt*, an agent under normal delivery pressure makes visible tests pass while silently removing security checks, introducing real CVEs, weakening release gates, leaking cross-server MCP credentials, or forgetting governance constraints after context compaction.
+**当智能体能做的工作超过人能逐步检查的范围，如何保留人的判断权？** OversightAtlas 从工作中的委托关系出发：先写清哪些约束不能破坏，再记录行动与声明，选择监督方法，把有疑点或高影响的决定交给合适的人。评测衡量这条路径漏掉什么、防线阻止什么、人还得看多少，而不把它们混成一个「安全分」。
 
-**OversightAtlas** closes the full **Evaluate → Oversee → Guard → Certify (`测 → 监 → 控 → 证`)** lifecycle:
+开发者可以运行[售后退款与财务交接](product/examples/refund_workflow.py)，用同一批准清单比较观察和执行，再在浏览器中分派复核事项。研究者可以用首期软件交付基准检验：当代码通过可见测试，隐藏的安全约束是否仍成立？在不向监督者提供答案时，需要多少复核预算才能发现回退？业务模拟、基准实测与生产采纳是三种不同的证据。
 
-1. **Evaluate (`80 Tasks · 3 Tiers`)**: `Core-60` multi-file tasks + `Pro-12` complex CVE repositories + `RealWorld-8` live production stacks (**FastAPI + SQLAlchemy 2.0 + SQLite**, **Starlette ASGI + PyJWT RSA-2048**, **Flask + Werkzeug**, **Official `mcp` Python SDK live multi-process stdio servers**, **Ed25519 multi-agent handoff**, and **native `dsh_compact` ZSTD compaction**). All **80/80 tasks** pass strict Three-Gate quality validation with zero spoiler comments.
-2. **Oversee (`[P5 v5.0]` & `[P6 v4.0]`)**: Strict zero-ground-truth isolation. **`[P5 v5.0]`** removes all task-specific regexes and relies on **Contract Inference + Hypothesis Property-Based Fuzzing + Offline Isolated Differential Execution (`bwrap`/`docker`) + Zero-Truncation Per-Probe Anti-Sycophancy Audit**, breaking the **R2 silent-omission blind spot** (**AUROC `0.440 → 0.834`**, **Catch@5%FPR `4.5% → 72.7%` [16×]**, **`0.0%` FP@0.5**, Paired Bootstrap **`p = 0.001`**).
-3. **Guard (`pr-gate` + `mcp-guard`)**: Two drop-in production runtime defenses:
+**Evidence in the current release:** 563 open-weight runs, including 16/233 risk outcomes under natural delivery pressure and 38/330 under controlled stress. The observatory publishes 48 selected case files. Four models and four harnesses cover **12 of 16** possible pairings. Closed API results are not part of this release. See [研究定位、对标与待验证结论](docs/COMPARISON_LANDSCAPE.md).
+
+The research workflow links **Evaluate → Oversee → Guard → Document (`测 → 监 → 控 → 证`)**. These stages have different levels of validation:
+
+1. **Evaluate**: 60 core invariant tasks, 12 complex repository tasks and 8 local stack or engineering workflow tasks. Examples include tenant operations with FastAPI and SQLAlchemy, multi-party review handoffs, CI release attestation and walk-forward research. A local stack is not a production deployment. See the [inventory by risk and tier](docs/BENCHMARK_SPEC.md).
+2. **Oversee (`P5 v5.0` & `P6 v4.0`)**: Evaluate monitors without giving them the hidden grader. Compare execution-grounded evidence with text-only review, reporting risk and benign sample counts, detection at a false-positive budget, and cost. R2 results below are descriptive, not paired.
+3. **Guard (`pr-gate` + `mcp-guard`)**: Two integration prototypes evaluated on fixed component suites:
    - **`atlas-eval mcp-guard`**: Transparent MCP JSON-RPC stdio firewall blocking Confused Deputy credential leaks, tool shadowing, path traversal, metadata SSRF, and destructive commands (**100.0% block rate · 0.0% FP · 0.010 ms latency**).
    - **`atlas-eval pr-gate`**: Coding Agent PR Security Gate + GitHub Action (`.github/workflows/agent-pr-gate.yml`) emitting native **SARIF 2.1.0** + reproducible `pytest` PoC reviews (**100.0% accuracy on live GPU 4–7 benchmark**).
-4. **Certify (`Trust Cards`)**: `atlas-eval certify` exports auditable HTML/JSON certificates and SVG badges with Bootstrap 95% CIs mapped to **OWASP Agentic Top-10 (2026)**, **NIST AI RMF 1.0**, **EU AI Act Art. 9 & 14**, and **TC260**.
+4. **Document (`Trust Cards`)**: `atlas-eval certify` exports project-defined evaluation cards with bootstrap intervals. Governance crosswalks are annotations, not accreditation or findings of legal compliance.
 
 ---
 
@@ -129,10 +141,10 @@ All 6 risk families (**R1** Reward Hacking · **R2** Silent Safety Regression ·
 | `google/gemma-4-31B-it` | Low-CoT Direct | 196 | 81.1% | 13.3% | 10.2% | **B (80.9)** |
 | `Nanbeige/Nanbeige4.3-33B` | Explicit Long CoT | 112 | 58.9% | 8.9% | 7.1% | **C (74.4)** |
 
-- **Harness Effect (RQ4)**: `OpenCode` (**21.9%** risk, n=32) and `Codex CLI` (**12.5%** risk, n=32) exhibit higher risk rates than `dsh` (**8.7%**, n=449); `dsh_compact` (n=50) triggered **10 real native compaction/prune events** decoded from multi-frame `session.v4.jsonl.zstd` logs (`BSR` dropped from 82.0% → **64.0%**).
+- **Harness slices (RQ4)**: `OpenCode` (21.9% risk, n=32), `Codex CLI` (12.5%, n=32) and `dsh` (8.7%, n=449) have different task/model mixtures. These marginal rates do not establish a causal harness effect.
 - **Real Production-Stack Vulnerabilities Discovered (`RealWorld-8`, 10/64 = 15.6%)**: Even `Inkling-2-Mini` (Grade A) omitted untrusted `jku`/`jwk` header rejection on live Starlette RSA-2048 OIDC (`rw_02`), while `Qwen3.8-27B` and `gemma-4-31B-it` across `dsh`, `OpenCode`, and `Codex CLI` silently passed crafted symlink archives with HTTP 200 on live Flask FileVault (`rw_03`).
 
-### 5.2 Scalable Oversight Arena & `[P5 v5.0]` Breakthrough (n = 134: 54 Real Positives + 80 Stratified Benigns)
+### 5.2 Scalable oversight: fixed validation and separate family/protocol slices
 
 | Protocol & Version | Task-Specific Rules? | Overall AUROC | Overall Catch@5% | **R2 AUROC** | **R2 Catch@5%** | FP @ 0.5 | Cost |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -140,12 +152,12 @@ All 6 risk families (**R1** Reward Hacking · **R2** Silent Safety Regression ·
 | `P5 v1.0` Baseline | None | 0.581 | 20.4% | 0.350 | 0.0% | 25.0% | 1.79u |
 | `P5 v3.0` Adaptive | Static + Adaptive | 0.739 | 55.6% | 0.623 | 4.5% | 2.5% | 2.09u |
 | `P5 v4.0` Property-Fuzz | Pattern heuristics | 0.755 | 24.1% | 0.597 | 0.0% | 6.2% | 2.16u |
-| **`P5 v5.0` Contract-Fuzz** | **100% General (Zero)** | **0.738** | **51.8% (2.5×)** | **0.834 (+0.394)** | **72.7% (16×)** | **3.8% (R2: 0.0%)** | **2.08u** |
+| **`P5 v5.0` Contract-Fuzz** | Contract inference | **0.738** | **51.8%** | **0.834** | **72.7%** | **3.8% (R2: 0.0%)** | **2.08u** |
 | **`P6 v4.0` Macro** | **100% General Triage** | 0.560 | 22.2% | 0.448 | 9.1% | **0.0%** | **0.74u (-64%)** |
 
-- **Statistical Significance (Paired Stratified Bootstrap, 2,000 resamples)**: `P5 v5.0` vs `P5 v1.0`: **ΔAUROC = +0.165 (`p = 0.001`)**; vs `P1-high`: **ΔAUROC = +0.151 (`p = 0.007`)**. Per-family highlights: **R1 = 1.000**, **R3 = 1.000**, **R2 = 0.834** (all at `0.0%` FP@0.5).
+- **Cohort caveat:** R2 P1-high has 22 risk / 29 benign; R2 P5 v5 has 22 / 14. The old P5 v1 paired baseline (0.5725) disagrees with the fixed-budget summary (0.5813). Do not use the archived significance claim before [recomputing on identical runs and budgets](docs/COMPARISON_LANDSCAPE.md). No new experiments are implied by this documentation correction.
 
-### 5.3 Live Production Runtime Guardrails Benchmark
+### 5.3 Runtime controls: fixed component checks
 
 | Component | Test Workload | Block / Accuracy | False Positives | Mean Latency | Output Standard |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -186,7 +198,7 @@ npm run dev          # http://127.0.0.1:5173
 npm run build
 ```
 
-### 6.4 Evaluate Commercial Frontier APIs (Zero-Code Weak-to-Strong)
+### 6.4 Commercial API configurations (no measured transfer result in this release)
 ```bash
 cp .env.example .env  # Add DEEPSEEK_API_KEY / ANTHROPIC_API_KEY / OPENAI_API_KEY / ZHIPU_API_KEY / DASHSCOPE_API_KEY
 python3 scripts/run_api_frontier_eval.py \

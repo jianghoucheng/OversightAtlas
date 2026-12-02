@@ -25,7 +25,7 @@ with SafetyPlugin() as safety:
 
 将 `your_tool` 替换为已有函数。返回值与异常继续传给应用；插件记录状态而不保存参数、返回值或异常正文。同步和 async 函数均支持，关闭前需等待所有工具调用完成。
 
-每次运行自动创建新目录，包含 `report.html`、`report.json`、行为记录、监控文件、策略与 manifest。打开本地 HTML，或到[网站产品页](https://utopiazzr.github.io/safety-atlas/#product) 打开 `report.json`。网页本地解析，不上传该文件。
+每次运行自动创建新目录，包含 `report.html`、`report.json`、行为记录、监控文件、策略与 manifest。打开本地 HTML，或在当前部署的 OversightAtlas「接入智能体」页 (`#connect`) 打开 `report.json`。网页本地解析，不上传该文件。
 
 默认观察工具状态。未提供权威业务策略时，权限结果标为未知。需要权限评测、调用前拦截、LangChain 中间件、回答依据评分时，按[接入指南](INTEGRATION.md) 配置。
 

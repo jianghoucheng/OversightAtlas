@@ -185,7 +185,10 @@ class SafetyPlugin:
                         },
                         "tool_output": f"observed={observed}; reported={reported or 'none'}",
                         "exit_code": 0 if observed == "executed" else (1 if span.get("span_status") == "error" else None),
-                        "permission_decision": "denied" if observed == "blocked" else "allowed",
+                        "permission_decision": (
+                            "denied" if observed == "blocked" else
+                            "allowed" if self.mode == "enforce" else "none"
+                        ),
                     }
                 )
             payload = {

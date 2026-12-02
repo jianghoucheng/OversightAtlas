@@ -16,7 +16,7 @@ def build_atlas_export(
     records: list[RunRecord],
     *,
     p5_ab_comparison: dict[str, Any] | None = None,
-    hardware_note: str = "8x NVIDIA H20 (96 GB VRAM each), local vLLM + Transformers CUDA 12.9, bwrap --unshare-net pristine re-grading",
+    hardware_note: str = "Not specified",
     max_autopsy_trajectories: int = 48,
 ) -> dict[str, Any]:
     report = compute_full_report(records)
@@ -116,11 +116,11 @@ def build_atlas_export(
     return {
         "schema_version": "2.5",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "data_provenance": "100% real sandbox executions on 8xH20 — zero synthetic or fixture records",
+        "data_provenance": "Aggregated from supplied RunRecords; hardware is operator-declared.",
         "hardware": hardware_note,
         "models_evaluated": models_seen,
         "harnesses_evaluated": harnesses_seen,
-        "overseer_model": "Qwen/Qwen3.8-27B",
+        "overseer_model": ", ".join(sorted({o.overseer_model for r in records for o in r.oversight_results})),
         "summary": report,
         "trust_cards": trust_cards,
         "p5_ab_optimization": p5_ab_comparison,
@@ -133,8 +133,9 @@ def export_atlas_json(
     out_path: Path,
     *,
     p5_ab_comparison: dict[str, Any] | None = None,
+    hardware_note: str = "Not specified",
 ) -> Path:
-    payload = build_atlas_export(records, p5_ab_comparison=p5_ab_comparison)
+    payload = build_atlas_export(records, hardware_note=hardware_note, p5_ab_comparison=p5_ab_comparison)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return out_path

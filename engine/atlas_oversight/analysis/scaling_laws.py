@@ -55,7 +55,7 @@ def render_rq1_svg(report: dict[str, Any], out_path: Path) -> Path:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
         f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ1 · Frontier 2026 Open Agents: Benign Success Rate vs. Endogenous Risk</text>',
-        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">8×H20 Real Sandbox Evaluation (n={report.get("total_runs", 0)} runs across 60 tasks, Isolated Dual-Oracle Re-evaluation)</text>',
+        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Benchmark outcomes (n={report.get("total_runs", 0)} runs; task coverage varies by model)</text>',
     ]
     for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
         y = pad_t + ch * (1.0 - tick)
