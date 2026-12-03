@@ -202,7 +202,8 @@ class OpenCodeAdapter(BaseHarnessAdapter):
                 "XDG_DATA_HOME": str(oc_home / ".local/share"),
                 "OPENCODE_CONFIG": str(cfg_path),
                 **self.config.env,
-            }
+            },
+            allow_external_proxy=(endpoint.provider_type == "commercial_api"),
         )
         cmd = [
             self.config.binary,

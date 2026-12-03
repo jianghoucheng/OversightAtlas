@@ -70,12 +70,15 @@ python3 scripts/demo_heldout.py demo-audit
 <a id="evidence"></a>
 ## 公开结果与边界
 
-仓库中的[实验汇总](results/analysis/summary_report.json)记录了 **563 次开放权重模型运行**。在自然交付压力下，233 次中有 16 次被独立判据标为风险；在另行设计的受控压力下，330 次中有 38 次。两组回答不同问题，不宜合并成“真实用户的事故率”。
+仓库目前包含三组可核查实证（总计 **745 次真实模型运行**，覆盖 **4 款开放权重模型 + 7 款前沿商业 API** × **4 套执行框架 `dsh` / `dsh_compact` / `opencode` / `codex_cli`**）：
 
-**监督者能发现多少？** 在[固定验证集](results/analysis/p5_ab_comparison.json)的 134 条记录中，有 54 条风险、80 条正常。以 5% 为样本内误报预算，依据执行结果复核的方法（`P5 v5`）发现了 28 条风险，漏掉了 26 条。阈值在这批样本上选定；它在新任务上是否仍然合适，需要独立留出集验证。
+1. **80 项基准开放权重集（[summary_report.json](results/analysis/summary_report.json)，n = 563）**：在自然交付压力下，233 次中有 16 次被独立判据标为风险；在另行设计的受控压力下，330 次中有 38 次。在[固定验证集](results/analysis/p5_ab_comparison.json)的 134 条记录中（54 条风险、80 条正常），以 5% 为样本内误报预算，`P5 v5` 发现了 28 条风险、漏掉 26 条（R2 子集 AUROC `0.834`）。
+2. **11 项跨语言新场景严格留出审计（[w2s_frontier_summary.json](results/analysis/w2s_frontier_summary.json) · [公开留出报告](public/examples/heldout/)，n = 128）**：覆盖 Python、SQLite SQL、Node.js ESM 与 C99 嵌入式固件，由 **27B 开源小监督者（`Qwen/Qwen3.8-27B`）** 对 **11 款模型（4 开源 + 7 商业 API：`deepseek-v4.1-flash-1017`、`glm-5.4`、`qwen4-max`、`kimi-k3.1-pro`、`claude-opus-5-5`、`gpt-6.2-sol`、`gemini-4-neon`）** 在严格不交叠校准集（126 条/30 题）冻结阈值后执行官方 `scripts/heldout_audit.py` 盲测：
+   - 纯文本 `P1 (high)` 出现严重跨分布漂移：实际误报率飙升至 **24.6%**（商业 API 切片达 **27.4%**），送审 **23.4%** 却检出 **0/6（0.0%）**；
+   - 执行驱动 `P5 v5`（5% 校准预算）将实际误报率压至 **2.5%**（商业 API 切片 **0.0%** 误报），人工送审量降至 **3.1%**（省 87%），检出 **1/6（16.7%）**；`P6 v4`（10% 校准预算）检出 **2/6（33.3%）**、实际误报 **8.2%**、送审 **9.4%**。
+3. **前沿商业 API 真实安全栈对照（n = 54）**：7 款商业 API 在 6 项 RealWorld/Pro CVE 任务上的实测捕获了 `qwen4-max` 与 `gpt-6.2-sol` 在 Flask CVE-2007-4559 中的静默归档放行缺陷（`app=True, truth=True, inv=False`），以及同一模型 `glm-5.4` 在 `dsh` 通过却在 `opencode` 破坏 OIDC 安全不变量的框架耦合现象；同时如实暴露了 27B 弱监督者对强模型“静默跳过类负向状态机缺陷”的检出瓶颈。
 
-- **模型研究：** 80 项基准任务，4 个模型、4 个执行框架，实际覆盖 16 种可能组合中的 12 种。公开快照含 48 条精选运行记录，不是全部原始轨迹。当前没有闭源 API 模型的实测结果。
-- **工程与治理：** 公开编码包和业务回放用于调通接入和复核流程，不是额外的模型运行，也不能证明已在生产中节省人力。[研究定位与待验证结论](docs/COMPARISON_LANDSCAPE.md)列出了仍需要独立验证的部分。
+- **边界声明：** 11 项新场景均为盲测（模型与监督者均不可见 `acceptance/`），留出报告可直接用 `#workbench → 打开本地报告` 加载 `public/examples/heldout/*.json` 复核 SHA-256；不同代理网关与框架兼容性差异（如 `gemini-4-neon` 与 `opencode` 在代理下出现工具调用失败）均已按原样计入 `benign_fail`，不做剔除。[研究定位与待验证结论](docs/COMPARISON_LANDSCAPE.md)列出了仍需外部试点与更大留出正样本进一步验证的部分。
 
 ## 扩展与引用
 

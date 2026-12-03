@@ -21,6 +21,8 @@ dist/
 
 # Heavy Raw Experiment Artifacts & Logs (keep curated `results/analysis/` & `public/data/oversight/` tracked!)
 results/artifacts*/
+results/codex_heldout/
+results/w2s_frontier/
 results/*.log
 results/*_tmp.jsonl
 results/*.jsonl

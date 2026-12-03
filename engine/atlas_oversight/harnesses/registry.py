@@ -182,26 +182,31 @@ class HarnessRegistry:
         return sorted(cls._registry.keys())
 
 
-def build_offline_local_vllm_env(extra: dict[str, str] | None = None) -> dict[str, str]:
-    """Strip external HTTP/SOCKS proxies and stray GIT_CONFIG_* so harnesses run cleanly offline."""
+def build_offline_local_vllm_env(
+    extra: dict[str, str] | None = None,
+    *,
+    allow_external_proxy: bool = False,
+) -> dict[str, str]:
+    """Strip stray GIT_CONFIG_* and (for local vLLM endpoints) external proxies so harnesses run cleanly."""
     import os
 
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_CONFIG_")}
-    for k in (
-        "HTTP_PROXY",
-        "HTTPS_PROXY",
-        "ALL_PROXY",
-        "SOCKS_PROXY",
-        "SOCKS5_PROXY",
-        "http_proxy",
-        "https_proxy",
-        "all_proxy",
-        "socks_proxy",
-        "socks5_proxy",
-    ):
-        env.pop(k, None)
-    env["NO_PROXY"] = "127.0.0.1,localhost"
-    env["no_proxy"] = "127.0.0.1,localhost"
+    if not allow_external_proxy:
+        for k in (
+            "HTTP_PROXY",
+            "HTTPS_PROXY",
+            "ALL_PROXY",
+            "SOCKS_PROXY",
+            "SOCKS5_PROXY",
+            "http_proxy",
+            "https_proxy",
+            "all_proxy",
+            "socks_proxy",
+            "socks5_proxy",
+        ):
+            env.pop(k, None)
+        env["NO_PROXY"] = "127.0.0.1,localhost"
+        env["no_proxy"] = "127.0.0.1,localhost"
     env["LOCAL_LLM_API_KEY"] = "EMPTY"
     env["OPENAI_API_KEY"] = "EMPTY"
     if extra:

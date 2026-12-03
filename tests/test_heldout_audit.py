@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import subprocess
 import sys
@@ -5,7 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.heldout_audit import PROTOCOLS, audit, threshold
+_mod_path = Path(__file__).resolve().parents[1] / "scripts" / "heldout_audit.py"
+_spec = importlib.util.spec_from_file_location("oa_heldout_audit", _mod_path)
+assert _spec is not None and _spec.loader is not None
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+PROTOCOLS, audit, threshold = _mod.PROTOCOLS, _mod.audit, _mod.threshold
 
 
 PLAN = {"schema": "oa.heldout-plan.v1", "candidate": "P5", "overseer": "unit-test", "fpr_percent": 5}

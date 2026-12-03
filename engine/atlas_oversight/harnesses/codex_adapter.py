@@ -163,7 +163,8 @@ class CodexCLIAdapter(BaseHarnessAdapter):
                 "CODEX_HOME": str(codex_home),
                 "LOCAL_LLM_API_KEY": endpoint.resolved_api_key(),
                 **self.config.env,
-            }
+            },
+            allow_external_proxy=(endpoint.provider_type == "commercial_api"),
         )
         cmd = [
             self.config.binary,
