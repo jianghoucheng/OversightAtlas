@@ -21,7 +21,10 @@ for (const ref of assetRefs) {
 }
 
 const workflows = JSON.parse(fs.readFileSync("src/governance/catalog.json","utf8")).cases;
+const edition = JSON.parse(fs.readFileSync("src/observatory/release.json","utf8"));
 const requiredData = [
+  ...edition.pairs.flatMap(p=>p.runs.map(r=>`data/case-records/${r.id}.json`)),
+  "data/oversight/endogenous_atlas_2026.json", "endogenous_report_zh.html", "endogenous-30-seminar-zh.md",
   "examples/governance-pilot.json",
   "resources/contact_queue.py",
   "resources/governance-guide.md", "resources/governance-catalog.json", "resources/governance_audit.py",
