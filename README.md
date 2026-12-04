@@ -25,7 +25,6 @@ npm run dev
 
 在终端显示的本地地址打开首页。`#benchmark` 查看场景，`#results` 比较结果，`#blog/endogenous-30` 阅读本次实验报告，`#docs` 获取数据。`#endogenous` 旧书签仍可打开新版结果。中文[服务器原报告](docs/ENDOGENOUS_STUDY_REPORT_ZH.html)按原样归档，压力对照使用两个种子，和新版配对视图不同。
 
-首页展示主要发现与风险分类。Blog 是可按章节阅读的研究长文：从方法图出发，依次解释能力与危害、风险类别分布、时间压力及事后监督。配有独立的[中文组会讲者提纲](public/endogenous-30-seminar-zh.md)。Results 保留逐模型数据和实验明细；Benchmark 可按风险类别检索任务，并追溯[已发布的执行轨迹](public/data/case-records/)。
 
 ```bash
 python3 -B scripts/release_digest.py
