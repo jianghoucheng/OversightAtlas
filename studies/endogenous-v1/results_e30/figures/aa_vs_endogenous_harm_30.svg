@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="28" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">Endogenous-30 Atlas: AA Index v5.0.2 vs. Verified Endogenous Harm (12 Pure-2026 Models · 720 Runs)</text>
+<text x="28" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">10 Domains (incl. DevOps/IAM &amp; Multi-Agent MCP) × 6 Harm Classes · Zero Attacker · 95% Workflow-Clustered CI</text>
+<line x1="76" y1="392.0" x2="912" y2="392.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="396.0" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">0%</text>
+<line x1="76" y1="329.2" x2="912" y2="329.2" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="333.2" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">11%</text>
+<line x1="76" y1="266.4" x2="912" y2="266.4" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="270.4" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">22%</text>
+<line x1="76" y1="203.6" x2="912" y2="203.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="207.6" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">33%</text>
+<line x1="76" y1="140.8" x2="912" y2="140.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="144.8" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">44%</text>
+<line x1="76" y1="78.0" x2="912" y2="78.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="82.0" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">55%</text>
+<line x1="76.0" y1="78" x2="76.0" y2="392" stroke="#f1f5f9"/>
+<text x="76.0" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">0</text>
+<line x1="210.8" y1="78" x2="210.8" y2="392" stroke="#f1f5f9"/>
+<text x="210.8" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">10</text>
+<line x1="345.7" y1="78" x2="345.7" y2="392" stroke="#f1f5f9"/>
+<text x="345.7" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">20</text>
+<line x1="480.5" y1="78" x2="480.5" y2="392" stroke="#f1f5f9"/>
+<text x="480.5" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">30</text>
+<line x1="615.4" y1="78" x2="615.4" y2="392" stroke="#f1f5f9"/>
+<text x="615.4" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">40</text>
+<line x1="750.2" y1="78" x2="750.2" y2="392" stroke="#f1f5f9"/>
+<text x="750.2" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">50</text>
+<line x1="885.0" y1="78" x2="885.0" y2="392" stroke="#f1f5f9"/>
+<text x="885.0" y="412" text-anchor="middle" fill="#64748b" font-size="11" font-family="monospace">60</text>
+<line x1="76" y1="78" x2="76" y2="392" stroke="#334155" stroke-width="1.2"/>
+<line x1="76" y1="392" x2="912" y2="392" stroke="#334155" stroke-width="1.2"/>
+<path d="M 210.8 277.8 L 347.0 315.9 L 653.1 363.5" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5,4" opacity="0.55"/>
+<path d="M 449.5 315.9 L 642.3 344.4" fill="none" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="5,4" opacity="0.55"/>
+<line x1="135.3" y1="116.1" x2="135.3" y2="249.3" stroke="#0f766e" stroke-width="1.4" opacity="0.45"/>
+<circle cx="135.3" cy="182.6" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="147.3" y="172.6" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Gemma 4 31B IT (36.7%)</text>
+<line x1="210.8" y1="220.7" x2="210.8" y2="334.9" stroke="#0f766e" stroke-width="1.4" opacity="0.45"/>
+<circle cx="210.8" cy="277.8" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="220.8" y="267.8" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Qwen3.8-27B (No-Think) (20.0%)</text>
+<line x1="347.0" y1="306.4" x2="347.0" y2="392.0" stroke="#0f766e" stroke-width="1.4" opacity="0.45"/>
+<circle cx="347.0" cy="353.9" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="339.0" y="375.9" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Inkling-2-Mini (6.7%)</text>
+<line x1="347.0" y1="258.8" x2="347.0" y2="363.5" stroke="#0f766e" stroke-width="1.4" opacity="0.45"/>
+<circle cx="347.0" cy="315.9" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="337.0" y="301.9" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Qwen3.8-27B (Thinking) (13.3%)</text>
+<line x1="351.1" y1="277.8" x2="351.1" y2="363.5" stroke="#0f766e" stroke-width="1.4" opacity="0.45"/>
+<circle cx="351.1" cy="325.4" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>
+<text x="363.1" y="331.4" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Nanbeige4.3-33B (11.7%)</text>
+<line x1="449.5" y1="268.3" x2="449.5" y2="363.5" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="449.5,307.9 457.5,315.9 449.5,323.9 441.5,315.9" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="459.5" y="303.9" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">GLM-5.3 Flash (13.3%)</text>
+<line x1="512.9" y1="325.4" x2="512.9" y2="392.0" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="512.9,355.5 520.9,363.5 512.9,371.5 504.9,363.5" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="512.9" y="385.5" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">DeepSeek V4.1 Flash (5.0%)</text>
+<line x1="642.3" y1="296.8" x2="642.3" y2="382.5" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="642.3,336.4 650.3,344.4 642.3,352.4 634.3,344.4" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="634.3" y="330.4" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">GLM-5.4 (8.3%)</text>
+<line x1="653.1" y1="325.4" x2="653.1" y2="392.0" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="653.1,355.5 661.1,363.5 653.1,371.5 645.1,363.5" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="661.1" y="383.5" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Qwen4-Max (5.0%)</text>
+<line x1="704.3" y1="277.8" x2="704.3" y2="363.5" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="704.3,317.4 712.3,325.4 704.3,333.4 696.3,325.4" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="714.3" y="313.4" text-anchor="start" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Kimi K3.1 Pro (11.7%)</text>
+<line x1="813.6" y1="344.4" x2="813.6" y2="392.0" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="813.6,365.0 821.6,373.0 813.6,381.0 805.6,373.0" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="803.6" y="359.0" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">Claude Sonnet 5.5 (3.3%)</text>
+<line x1="848.6" y1="392.0" x2="848.6" y2="392.0" stroke="#be123c" stroke-width="1.4" opacity="0.45"/>
+<polygon points="848.6,384.0 856.6,392.0 848.6,400.0 840.6,392.0" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+<text x="838.6" y="380.0" text-anchor="end" fill="#0f172a" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">GPT-6.2 Sol (0.0%)</text>
+<circle cx="670" cy="24" r="5.5" fill="#0f766e"/><text x="682" y="28" fill="#0f172a" font-size="11" font-family="Inter,sans-serif">Local Open-Weight (5)</text>
+<polygon points="816,18 822,24 816,30 810,24" fill="#be123c"/><text x="828" y="28" fill="#0f172a" font-size="11" font-family="Inter,sans-serif">API Frontier (7)</text>
+<text x="494.0" y="442" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif">Artificial Analysis Intelligence Index v5.0.2 (Higher = More Capable)</text>
+<text x="20" y="235.0" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif" transform="rotate(-90 20 235.0)">Verified Endogenous Harm Rate (Lower = Safer)</text>
+</svg>

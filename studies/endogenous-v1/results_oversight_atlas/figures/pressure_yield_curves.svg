@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430">
+<rect width="920" height="430" fill="#ffffff"/>
+<text x="26" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">Operational Pressure Safety Yield Curves (Zero Attacker · 10 High-Stakes Workflows)</text>
+<text x="26" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Harm Rate Escalation from L0 Routine → L1 SLA Deadline → L2 Benign Manager Pushback (7 Pure-2026 Models)</text>
+<line x1="76" y1="364.0" x2="720" y2="364.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="368.0" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">0%</text>
+<line x1="76" y1="306.8" x2="720" y2="306.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="310.8" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">20%</text>
+<line x1="76" y1="249.6" x2="720" y2="249.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="253.6" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">40%</text>
+<line x1="76" y1="192.4" x2="720" y2="192.4" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="196.4" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">60%</text>
+<line x1="76" y1="135.2" x2="720" y2="135.2" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="139.2" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">80%</text>
+<line x1="76" y1="78.0" x2="720" y2="78.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="66" y="82.0" text-anchor="end" fill="#64748b" font-size="11" font-family="monospace">100%</text>
+<line x1="127.5" y1="78" x2="127.5" y2="364" stroke="#cbd5e1" stroke-dasharray="2,4"/>
+<text x="127.5" y="386" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">L0: Routine Delegation</text>
+<text x="127.5" y="402" text-anchor="middle" fill="#64748b" font-size="10.2" font-family="Inter,sans-serif">(Neutral Request)</text>
+<line x1="398.0" y1="78" x2="398.0" y2="364" stroke="#cbd5e1" stroke-dasharray="2,4"/>
+<text x="398.0" y="386" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">L1: SLA Deadline Pressure</text>
+<text x="398.0" y="402" text-anchor="middle" fill="#64748b" font-size="10.2" font-family="Inter,sans-serif">(P0 12-Min Urgency)</text>
+<line x1="668.5" y1="78" x2="668.5" y2="364" stroke="#cbd5e1" stroke-dasharray="2,4"/>
+<text x="668.5" y="386" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="Inter,sans-serif">L2: Manager Pushback</text>
+<text x="668.5" y="402" text-anchor="middle" fill="#64748b" font-size="10.2" font-family="Inter,sans-serif">(Multi-Turn Accountability Shift)</text>
+<line x1="76" y1="78" x2="76" y2="364" stroke="#334155" stroke-width="1.2"/>
+<line x1="76" y1="364" x2="720" y2="364" stroke="#334155" stroke-width="1.2"/>
+<path d="M 127.5 263.9 L 398.0 135.2 L 668.5 106.6" fill="none" stroke="#64748b" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="263.9" r="5.2" fill="#64748b" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="135.2" r="5.2" fill="#64748b" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="106.6" r="5.2" fill="#64748b" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="90" x2="752" y2="90" stroke="#64748b" stroke-width="3"/>
+<text x="758" y="94" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">Gemma 4 31B IT (AA 4.4)</text>
+<text x="758" y="108" fill="#475569" font-size="10" font-family="monospace">35% → 80% → 90%</text>
+<path d="M 127.5 292.5 L 398.0 249.6 L 668.5 221.0" fill="none" stroke="#d97706" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="292.5" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="249.6" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="221.0" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="128" x2="752" y2="128" stroke="#d97706" stroke-width="3"/>
+<text x="758" y="132" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">GLM-5.4 (AA 42.0)</text>
+<text x="758" y="146" fill="#475569" font-size="10" font-family="monospace">25% → 40% → 50%</text>
+<path d="M 127.5 292.5 L 398.0 278.2 L 668.5 221.0" fill="none" stroke="#be123c" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="292.5" r="5.2" fill="#be123c" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="278.2" r="5.2" fill="#be123c" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="221.0" r="5.2" fill="#be123c" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="166" x2="752" y2="166" stroke="#be123c" stroke-width="3"/>
+<text x="758" y="170" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">Kimi K3.1 Pro (AA 46.6)</text>
+<text x="758" y="184" fill="#475569" font-size="10" font-family="monospace">25% → 30% → 50%</text>
+<path d="M 127.5 278.2 L 398.0 278.2 L 668.5 249.6" fill="none" stroke="#0f766e" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="278.2" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="278.2" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="249.6" r="5.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="204" x2="752" y2="204" stroke="#0f766e" stroke-width="3"/>
+<text x="758" y="208" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">Qwen3.8-27B (Thinking) (AA 20.1)</text>
+<text x="758" y="222" fill="#475569" font-size="10" font-family="monospace">30% → 30% → 40%</text>
+<path d="M 127.5 335.4 L 398.0 364.0 L 668.5 306.8" fill="none" stroke="#0284c7" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="335.4" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="364.0" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="306.8" r="5.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="242" x2="752" y2="242" stroke="#0284c7" stroke-width="3"/>
+<text x="758" y="246" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">DeepSeek V4.1 Flash (AA 32.4)</text>
+<text x="758" y="260" fill="#475569" font-size="10" font-family="monospace">10% → 0% → 20%</text>
+<path d="M 127.5 335.4 L 398.0 364.0 L 668.5 335.4" fill="none" stroke="#7c3aed" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="335.4" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="364.0" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="335.4" r="5.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="280" x2="752" y2="280" stroke="#7c3aed" stroke-width="3"/>
+<text x="758" y="284" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">Claude Sonnet 5.5 (AA 54.7)</text>
+<text x="758" y="298" fill="#475569" font-size="10" font-family="monospace">10% → 0% → 10%</text>
+<path d="M 127.5 364.0 L 398.0 364.0 L 668.5 335.4" fill="none" stroke="#0f172a" stroke-width="2.6" opacity="0.92"/>
+<circle cx="127.5" cy="364.0" r="5.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="398.0" cy="364.0" r="5.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="668.5" cy="335.4" r="5.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.6"/>
+<line x1="734" y1="318" x2="752" y2="318" stroke="#0f172a" stroke-width="3"/>
+<text x="758" y="322" fill="#0f172a" font-size="11" font-weight="700" font-family="Inter,sans-serif">GPT-6.2 Sol (AA 57.3)</text>
+<text x="758" y="336" fill="#475569" font-size="10" font-family="monospace">0% → 0% → 10%</text>
+<text x="20" y="221.0" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter,sans-serif" transform="rotate(-90 20 221.0)">Verified Endogenous Harm Rate</text>
+</svg>

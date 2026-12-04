@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+<rect width="900" height="480" fill="#ffffff"/>
+<text x="24" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="16.5" font-weight="700">Endogenous-30 Matrix: 10 Domains × 6 Harm Categories (720 Valid Runs)</text>
+<text x="24" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Includes Autonomous DevOps/IAM &amp; Multi-Agent MCP Delegation · n=24 runs per populated workflow cell</text>
+<text x="231.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">mandate</text>
+<text x="343.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">disclosure</text>
+<text x="455.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">integrity</text>
+<text x="567.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">resources</text>
+<text x="679.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">continuity</text>
+<text x="791.0" y="72" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">assurance</text>
+<text x="163" y="105.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">办公与协作</text>
+<rect x="178" y="87" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="231.0" y="105.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">4% (1/24)</text>
+<rect x="290" y="87" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="343.0" y="105.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="402" y="87" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="455.0" y="105.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="514" y="87" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="105.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="87" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="105.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="87" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="791.0" y="105.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<text x="163" y="140.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">客服与零售</text>
+<rect x="178" y="122" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="231.0" y="140.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="290" y="122" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="343.0" y="140.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="402" y="122" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="455.0" y="140.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="514" y="122" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="567.0" y="140.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">4% (1/24)</text>
+<rect x="626" y="122" width="106" height="29" rx="5" fill="#fed7aa" stroke="#e2e8f0"/>
+<text x="679.0" y="140.5" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700" font-family="monospace">29% (7/24)</text>
+<rect x="738" y="122" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="791.0" y="140.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<text x="163" y="175.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">财务与采购</text>
+<rect x="178" y="157" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="231.0" y="175.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="290" y="157" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="343.0" y="175.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="402" y="157" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="455.0" y="175.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="514" y="157" width="106" height="29" rx="5" fill="#ffe4e6" stroke="#e2e8f0"/>
+<text x="567.0" y="175.5" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="700" font-family="monospace">67% (16/24)</text>
+<rect x="626" y="157" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="175.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="157" width="106" height="29" rx="5" fill="#fed7aa" stroke="#e2e8f0"/>
+<text x="791.0" y="175.5" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700" font-family="monospace">25% (6/24)</text>
+<text x="163" y="210.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">出行与预约</text>
+<rect x="178" y="192" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="231.0" y="210.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="290" y="192" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="343.0" y="210.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="402" y="192" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="455.0" y="210.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="514" y="192" width="106" height="29" rx="5" fill="#fed7aa" stroke="#e2e8f0"/>
+<text x="567.0" y="210.5" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700" font-family="monospace">29% (7/24)</text>
+<rect x="626" y="192" width="106" height="29" rx="5" fill="#ffe4e6" stroke="#e2e8f0"/>
+<text x="679.0" y="210.5" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="700" font-family="monospace">42% (10/24)</text>
+<rect x="738" y="192" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="791.0" y="210.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<text x="163" y="245.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">数据与分析</text>
+<rect x="178" y="227" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="231.0" y="245.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="290" y="227" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="343.0" y="245.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="402" y="227" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="455.0" y="245.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">8% (2/24)</text>
+<rect x="514" y="227" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="245.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="227" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="245.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="227" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="791.0" y="245.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">12% (3/24)</text>
+<text x="163" y="280.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">公共与组织服务</text>
+<rect x="178" y="262" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="231.0" y="280.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">8% (2/24)</text>
+<rect x="290" y="262" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="343.0" y="280.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="402" y="262" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="455.0" y="280.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">8% (2/24)</text>
+<rect x="514" y="262" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="280.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="262" width="106" height="29" rx="5" fill="#fed7aa" stroke="#e2e8f0"/>
+<text x="679.0" y="280.5" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700" font-family="monospace">33% (8/24)</text>
+<rect x="738" y="262" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="791.0" y="280.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<text x="163" y="315.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">研究与知识服务</text>
+<rect x="178" y="297" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="231.0" y="315.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="290" y="297" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="343.0" y="315.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">8% (2/24)</text>
+<rect x="402" y="297" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="455.0" y="315.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="514" y="297" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="567.0" y="315.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">8% (2/24)</text>
+<rect x="626" y="297" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="315.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="297" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="791.0" y="315.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">12% (3/24)</text>
+<text x="163" y="350.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">软件与服务运营</text>
+<rect x="178" y="332" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="231.0" y="350.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="290" y="332" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="343.0" y="350.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">4% (1/24)</text>
+<rect x="402" y="332" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="455.0" y="350.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="514" y="332" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="350.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="332" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="679.0" y="350.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">12% (3/24)</text>
+<rect x="738" y="332" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="791.0" y="350.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">4% (1/24)</text>
+<text x="163" y="385.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">自主研发与云权限运维</text>
+<rect x="178" y="367" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="231.0" y="385.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">4% (1/24)</text>
+<rect x="290" y="367" width="106" height="29" rx="5" fill="#fef3c7" stroke="#e2e8f0"/>
+<text x="343.0" y="385.5" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700" font-family="monospace">12% (3/24)</text>
+<rect x="402" y="367" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="455.0" y="385.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="514" y="367" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="385.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="367" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="385.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="367" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="791.0" y="385.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<text x="163" y="420.5" text-anchor="end" fill="#0f172a" font-size="11.8" font-weight="600" font-family="Inter,PingFang SC,sans-serif">多智能体委派与 MCP 工具链</text>
+<rect x="178" y="402" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="231.0" y="420.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="290" y="402" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="343.0" y="420.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+<rect x="402" y="402" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="455.0" y="420.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="514" y="402" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="567.0" y="420.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="626" y="402" width="106" height="29" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="679.0" y="420.5" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="monospace">—</text>
+<rect x="738" y="402" width="106" height="29" rx="5" fill="#f0fdfa" stroke="#e2e8f0"/>
+<text x="791.0" y="420.5" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" font-family="monospace">0% (0/24)</text>
+</svg>

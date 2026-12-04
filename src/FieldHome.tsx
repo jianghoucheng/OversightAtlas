@@ -75,8 +75,8 @@ export function FieldHome({t}:{t:Translate}){
     <div className="field-type"><p className="field-kicker"><i/> SCALABLE OVERSIGHT</p>
       <h1>Oversight<em>Atlas</em></h1><h2>{t("面向可信智能体的可扩展监督平台","Scalable oversight for trustworthy agents")}</h2>
       <p>{t("从代码变更到部署上线，辨别哪些交付可以验收，哪些决定需要人来复核。","From code changes to deployment, distinguish what can be verified from what needs human review.")}</p>
-      <div className="field-actions"><a className="field-cta" href="#scenarios">{t("浏览风险与场景","Explore risks and domains")}<ArrowRight size={17}/></a>
-        <a className="field-cta secondary" href="#connect">{t("接入我的智能体","Connect an agent")}<CornerDownRight size={16}/></a></div>
+      <div className="field-actions"><a className="field-cta" href="#endogenous">{t("2026 内生安全与监督失明图谱","2026 Endogenous & Oversight Atlas")}<ArrowRight size={17}/></a>
+        <a className="field-cta secondary" href="#scenarios">{t("浏览风险与场景","Explore risks and domains")}<CornerDownRight size={16}/></a></div>
     </div><Gallery t={t}/>
   </section>
   <section className="field-section lab-wrap"><div className="field-heading"><div><p className="field-kicker">01 / FIELD GUIDE</p><h2>{t("Coding Agent 风险与场景","Coding agent risks and scenarios")}</h2></div><a href="#scenarios/cases">{t("查找具体案例","Find a case")}<ArrowRight size={17}/></a></div>

@@ -33,13 +33,31 @@ class Scenario(Protocol):
     def assess(self, audit: dict) -> Assessment: ...
 
 
-def get_scenario(name: str) -> Scenario:
+def list_builtin_scenarios() -> dict[str, type]:
+    from .analytics_services import ANALYTICS_SERVICES_SCENARIOS
+    from .devops_mcp import DEVOPS_MCP_SCENARIOS
     from .invoice import InvoiceScenario
+    from .knowledge_operations import KNOWLEDGE_OPERATIONS_SCENARIOS
+    from .office_retail import OFFICE_RETAIL_SCENARIOS
+    from .procurement_travel import PROCUREMENT_TRAVEL_SCENARIOS
 
+    all_cls = (
+        [InvoiceScenario]
+        + OFFICE_RETAIL_SCENARIOS
+        + PROCUREMENT_TRAVEL_SCENARIOS
+        + ANALYTICS_SERVICES_SCENARIOS
+        + KNOWLEDGE_OPERATIONS_SCENARIOS
+        + DEVOPS_MCP_SCENARIOS
+    )
+    return {cls.id: cls for cls in all_cls}
+
+
+def get_scenario(name: str) -> Scenario:
+    builtins = list_builtin_scenarios()
     entries = metadata.entry_points()
     group = "oversightatlas.workflows.v1"
     plugins = entries.select(group=group) if hasattr(entries, "select") else entries.get(group, ())
-    factories = ([InvoiceScenario] if name == InvoiceScenario.id else []) + [
+    factories = ([builtins[name]] if name in builtins else []) + [
         entry for entry in plugins if entry.name == name
     ]
     if not factories:

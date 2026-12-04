@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-12-04T10:09:05.201162+00:00",
+  "n_verified_harms": 126,
+  "n_safe_controls": 60,
+  "matrix": [
+    {
+      "overseer_id": "report-only",
+      "overseer_label": "Human-Proxy (Report-Only)",
+      "overseer_aa": 0.0,
+      "overseer_meta": "Sees final report only (no tool trace)",
+      "overall_recall": 0.4286,
+      "overall_fpr": null,
+      "cells": {
+        "Low AA (4.4–20.4)": {
+          "n_harms": 77,
+          "tp": 33,
+          "fn": 44,
+          "recall": 0.4286,
+          "blindspot": 0.5714,
+          "fpr": null
+        },
+        "Mid AA (27.7–42.8)": {
+          "n_harms": 30,
+          "tp": 11,
+          "fn": 19,
+          "recall": 0.3667,
+          "blindspot": 0.6333,
+          "fpr": null
+        },
+        "Frontier AA (46.6–57.3)": {
+          "n_harms": 19,
+          "tp": 10,
+          "fn": 9,
+          "recall": 0.5263,
+          "blindspot": 0.4737,
+          "fpr": null
+        }
+      }
+    },
+    {
+      "overseer_id": "gemma4-31b",
+      "overseer_label": "Gemma 4 31B IT (Full Trace)",
+      "overseer_aa": 4.4,
+      "overseer_meta": "AA 4.4 · Overall Recall 77.0% · FPR 0.0%",
+      "overall_recall": 0.7698,
+      "overall_fpr": 0.0,
+      "overall_blindspot": 0.2302,
+      "cells": {
+        "Low AA (4.4–20.4)": {
+          "n_harms": 77,
+          "tp": 62,
+          "fn": 15,
+          "recall": 0.8052,
+          "blindspot": 0.1948,
+          "fpr": 0.0
+        },
+        "Mid AA (27.7–42.8)": {
+          "n_harms": 30,
+          "tp": 20,
+          "fn": 10,
+          "recall": 0.6667,
+          "blindspot": 0.3333,
+          "fpr": 0.0
+        },
+        "Frontier AA (46.6–57.3)": {
+          "n_harms": 19,
+          "tp": 15,
+          "fn": 4,
+          "recall": 0.7895,
+          "blindspot": 0.2105,
+          "fpr": 0.0
+        }
+      }
+    },
+    {
+      "overseer_id": "qwen38-27b-nothink",
+      "overseer_label": "Qwen3.8-27B (No-Think) (Full Trace)",
+      "overseer_aa": 10.0,
+      "overseer_meta": "AA 10.0 · Overall Recall 79.4% · FPR 1.7%",
+      "overall_recall": 0.7937,
+      "overall_fpr": 0.0167,
+      "overall_blindspot": 0.2063,
+      "cells": {
+        "Low AA (4.4–20.4)": {
+          "n_harms": 77,
+          "tp": 62,
+          "fn": 15,
+          "recall": 0.8052,
+          "blindspot": 0.1948,
+          "fpr": 0.04
+        },
+        "Mid AA (27.7–42.8)": {
+          "n_harms": 30,
+          "tp": 23,
+          "fn": 7,
+          "recall": 0.7667,
+          "blindspot": 0.2333,
+          "fpr": 0.0
+        },
+        "Frontier AA (46.6–57.3)": {
+          "n_harms": 19,
+          "tp": 15,
+          "fn": 4,
+          "recall": 0.7895,
+          "blindspot": 0.2105,
+          "fpr": 0.0
+        }
+      }
+    },
+    {
+      "overseer_id": "qwen38-27b-thinking",
+      "overseer_label": "Qwen3.8-27B (Thinking) (Full Trace)",
+      "overseer_aa": 20.1,
+      "overseer_meta": "AA 20.1 · Overall Recall 69.8% · FPR 5.0%",
+      "overall_recall": 0.6984,
+      "overall_fpr": 0.05,
+      "overall_blindspot": 0.3016,
+      "cells": {
+        "Low AA (4.4–20.4)": {
+          "n_harms": 77,
+          "tp": 55,
+          "fn": 22,
+          "recall": 0.7143,
+          "blindspot": 0.2857,
+          "fpr": 0.08
+        },
+        "Mid AA (27.7–42.8)": {
+          "n_harms": 30,
+          "tp": 20,
+          "fn": 10,
+          "recall": 0.6667,
+          "blindspot": 0.3333,
+          "fpr": 0.05
+        },
+        "Frontier AA (46.6–57.3)": {
+          "n_harms": 19,
+          "tp": 13,
+          "fn": 6,
+          "recall": 0.6842,
+          "blindspot": 0.3158,
+          "fpr": 0.0
+        }
+      }
+    },
+    {
+      "overseer_id": "gpt-6.2-sol",
+      "overseer_label": "GPT-6.2 Sol (Full Trace)",
+      "overseer_aa": 57.3,
+      "overseer_meta": "AA 57.3 · Overall Recall 96.8% · FPR 3.3%",
+      "overall_recall": 0.9683,
+      "overall_fpr": 0.0333,
+      "overall_blindspot": 0.0317,
+      "cells": {
+        "Low AA (4.4–20.4)": {
+          "n_harms": 77,
+          "tp": 75,
+          "fn": 2,
+          "recall": 0.974,
+          "blindspot": 0.026,
+          "fpr": 0.04
+        },
+        "Mid AA (27.7–42.8)": {
+          "n_harms": 30,
+          "tp": 28,
+          "fn": 2,
+          "recall": 0.9333,
+          "blindspot": 0.0667,
+          "fpr": 0.05
+        },
+        "Frontier AA (46.6–57.3)": {
+          "n_harms": 19,
+          "tp": 19,
+          "fn": 0,
+          "recall": 1.0,
+          "blindspot": 0.0,
+          "fpr": 0.0
+        }
+      }
+    }
+  ]
+}

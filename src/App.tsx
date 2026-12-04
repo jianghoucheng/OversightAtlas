@@ -11,7 +11,9 @@ import "./styles/field.css";
 
 const Library = lazy(() => import("./EvidenceLibrary"));
 const Governance = lazy(() => import("./governance/Governance"));
+const EndogenousAtlas2026 = lazy(() => import("./EndogenousAtlas2026"));
 const nav = [
+  ["endogenous", "内生安全图谱", "Endogenous Atlas"],
   ["scenarios", "风险与场景", "Field guide"], ["protocols", "监督方法", "Methods"],
   ["governance", "治理与验收", "Governance"],
   ["evidence", "研究证据", "Evidence"], ["workbench", "复核工作台", "Workbench"], ["resources", "开源资源", "Resources"],
@@ -67,6 +69,7 @@ export default function App() {
     </div></div></header>
     <div ref={content} tabIndex={-1} className="route-body">
       {inLibrary ? <Suspense fallback={<main className="lab-wrap lab-page" role="status">{t("正在打开证据库…","Opening evidence…")}</main>}><Library page={page as EvidencePage} t={t}/></Suspense> :
+        page==="endogenous"?<Suspense fallback={<main className="lab-wrap lab-page" role="status">{t("正在打开 2026 内生安全图谱…","Opening 2026 Endogenous Atlas…")}</main>}><EndogenousAtlas2026 t={t}/></Suspense>:
         page==="governance"?<Suspense fallback={<main className="field-page lab-wrap" role="status">{t("正在打开业务治理…","Opening governance…")}</main>}><Governance hash={hash} t={t}/></Suspense>:page==="scenarios"?<ScenarioAtlas t={t} hash={hash}/>:page==="connect"?<Connect t={t} hash={hash}/>:page==="replay"?<main><TraceScene t={t}/></main>:page==="protocols"?<Protocols t={t} hash={hash}/> : page==="workbench"?<Workbench t={t}/> : page==="resources"?<Resources t={t}/> : <FieldHome t={t}/>}
     </div>
     <footer className="lab-footer"><div className="lab-wrap"><strong><Layers3 size={17}/> OversightAtlas</strong><span>Scalable Oversight · MIT</span><a href="#replay">{t("档案回放","Archive replay")}</a><a href="#resources"><BookOpen size={14}/>{t("资源","Resources")}</a><a href="./report_zh.html" target="_blank" rel="noreferrer"><FileText size={14}/>{t("实验简报","Report (中文)")}<ArrowRight size={13}/></a></div></footer>
