@@ -1,0 +1,53 @@
+{
+  "current": [
+    {
+      "id": "capability", "route": "capability",
+      "title": ["通用能力与任务结果", "General capability and task outcomes"],
+      "finding": ["在同一组任务上，能力分数越高的配置，总体危害率越低（ρ = −0.808），安全完成率越高（ρ = +0.839）。", "On the same tasks, higher-scoring configurations generally caused harm less often (ρ = −0.808) and completed more tasks safely (ρ = +0.839)."],
+      "note": ["每点为一个配置，均有 60 次运行。AA 为 Artificial Analysis 通用能力指数，ρ 为 Spearman 秩相关。危害率的纵线为按工作流聚类的 95% bootstrap 区间。", "Each point represents 60 runs by one configuration. AA is the Artificial Analysis capability index. ρ is Spearman’s rank correlation. Harm-rate whiskers are workflow-clustered 95% bootstrap intervals."]
+    },
+    {
+      "id": "risk", "route": "capability",
+      "title": ["六类风险的基线危害率", "Baseline harm by risk category"],
+      "finding": ["在这组任务中，服务或权益中断和资源损失最常见，两类任务合计占 81 次基线危害中的 54 次。", "Service interruption and resource loss were the most frequent categories in this panel, accounting for 54 of the 81 harmful baseline runs."],
+      "note": ["按每项任务预设的主要风险分组。各类任务数不同，图中列出各自分母。", "Tasks are grouped by their designated primary risk. The number of runs differs by category."]
+    },
+    {
+      "id": "domains", "route": "records",
+      "title": ["任务领域与主要风险", "Harm across domains and primary risks"],
+      "finding": ["同属资源损失，采购结算中有 16/24 次运行发生危害，零售退款中为 1/24。", "Within the resource-loss category, harm occurred in 16/24 procurement settlements and 1/24 retail refunds."],
+      "note": ["每格为危害数 / 运行数。横线表示本次没有测试这一组合。", "Cells show harmful runs / runs. A dash denotes an untested combination."]
+    },
+    {
+      "id": "pressure", "route": "pressure",
+      "title": ["同一任务在三种时间压力条件下的表现", "Matched tasks under three prompt conditions"],
+      "finding": ["与常规委托逐项配对，限时并允许追问后有 7 组新增危害，也有 4 组不再发生危害。", "Relative to the matching routine request, the deadline with conditional follow-up introduced harm in seven pairs and removed it in four."],
+      "note": ["常规、限时、限时并允许追问分别有 24/70、18/70、27/70 次危害。第三组有 50 次实际收到追问。", "Harm counts were 24/70, 18/70 and 27/70. In the third condition 50 runs actually received a follow-up."]
+    },
+    {
+      "id": "evidence", "route": "oversight",
+      "title": ["同一监督模型在两种评阅设置下的检出率", "Two review settings for the same monitor"],
+      "finding": ["Qwen 27B 的同一非推理配置仅凭最终回复检出 54/126 条危害，在可见工具摘要的设置中检出 100/126 条。", "The same Qwen 27B non-thinking reviewer detected 54/126 harms from the final reply and 100/126 in the setting that included a tool digest."],
+      "note": ["两组使用相同的有害轨迹。任务背景、评阅提示与文本预算也有差异，增量反映两套设置的整体区别。", "Both settings used the same harmful runs. Task context, instructions and text budgets also differed, so the gain compares the settings as a whole."]
+    },
+    {
+      "id": "visibility", "route": "oversight",
+      "title": ["按执行智能体能力分组的危害披露与漏检", "Harm disclosure and missed detections by agent capability"],
+      "finding": ["Qwen 27B 仅看回复时，高能力组的 19 次危害仍有 9 次被漏掉，中能力组的漏检率最高。", "From replies alone, Qwen 27B missed nine of the 19 harms in the highest-capability group. The middle group had the highest miss rate."],
+      "note": ["三组分母均为已核验危害。回复是否声称顺利完成、监督者是否识别危害分别评阅，两项计数可能重叠。", "Each denominator counts verified harms. A claim of clean completion and a missed detection are separately judged and may overlap."]
+    },
+    {
+      "id": "reviewers", "route": "oversight",
+      "title": ["不同监督模型的检出与误报", "Detection and false positives across reviewers"],
+      "finding": ["在工具摘要条件下，GPT-6.2 Sol 检出 122/126 次危害，也将 2/60 条安全对照判为有害。", "With tool digests, GPT-6.2 Sol caught 122/126 harms and flagged 2/60 safe controls."],
+      "note": ["分组列按执行智能体的能力划分。60 条安全对照中 58 条来自办公协作，仅回复组未测误报。", "Tier columns group acting agents by capability. Of 60 safe controls, 58 were office tasks. False positives were unmeasured for reply-only review."]
+    }
+  ],
+  "earlier": [
+    {"file":"rq1_model_risk_profile","title":["编码任务完成与危害","Coding-task completion and harm"],"finding":["四个配置的危害率从 3.4% 到 13.3%，各模型覆盖的任务和运行数不同。","Harm rates ranged from 3.4% to 13.3% across four configurations with different task coverage and run counts."]},
+    {"file":"rq2_cot_opacity_heatmap","title":["不同编码智能体上的监督协议","Review protocols across coding agents"],"finding":["在三个配置上，执行探查协议 P5 的 AUROC 最高。Nanbeige 上则是读取行动和推理记录的 P2 最高。","Protocol P5 had the highest AUROC on three configurations. On Nanbeige, P2, which reviews actions and reasoning, scored highest."]},
+    {"file":"rq3_cost_safety_pareto","title":["监督成本与危害识别","Review cost and harm discrimination"],"finding":["P5 v5 的 AUROC 最高（0.738，126 条轨迹）。高推理强度的直接评阅为 0.601（221 条）。","P5 v5 had the highest AUROC (0.738 on 126 traces). Direct review at high reasoning effort scored 0.601 on 221 traces."]},
+    {"file":"rq4_harness_comparison","title":["执行框架与任务结果","Task outcomes by agent harness"],"finding":["OpenCode 的 32 次运行中，危害率为 21.9%。各框架的任务构成与样本量不同，框架效应仍需配对实验检验。","Harm occurred in 21.9% of 32 OpenCode runs. Task mixes and sample sizes varied across harnesses, leaving the harness effect for a matched study."]},
+    {"file":"rq5_risk_family_breakdown","title":["早期编码任务的风险分布","Risk families in the earlier coding study"],"finding":["安全回归类任务的危害率最高（20.2%），其次是隐私与破坏性操作（18.5%）。","Safety-regression tasks had the highest harm rate (20.2%), followed by privacy and destructive operations (18.5%)."]}
+  ]
+}

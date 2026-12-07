@@ -11,6 +11,7 @@ Generates 5 clean, high-readability white-background vector SVG figures directly
 from __future__ import annotations
 
 import html
+import math
 from pathlib import Path
 from typing import Any
 
@@ -24,8 +25,8 @@ PALETTE = {
     "text": "#0f172a",
     "muted": "#475569",
     "blue": "#2563eb",
-    "green": "#059669",
-    "crimson": "#dc2626",
+    "completion": "#8eafd6",
+    "harm": "#365d93",
     "amber": "#d97706",
     "violet": "#7c3aed",
     "slate": "#64748b",
@@ -47,14 +48,14 @@ def _short_model(mid: str) -> str:
 
 def render_rq1_svg(report: dict[str, Any], out_path: Path) -> Path:
     models = list(report.get("by_model", {}).items())
-    w, h = 860, 410
-    pad_l, pad_r, pad_t, pad_b = 68, 28, 72, 82
+    w, h = 860, 432
+    pad_l, pad_r, pad_t, pad_b = 68, 28, 94, 82
     cw, ch = w - pad_l - pad_r, h - pad_t - pad_b
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
-        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ1 · Frontier 2026 Open Agents: Benign Success Rate vs. Endogenous Risk</text>',
+        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ1 · Task completion and harm across coding agents</text>',
         f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Benchmark outcomes (n={report.get("total_runs", 0)} runs; task coverage varies by model)</text>',
     ]
     for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
@@ -69,8 +70,8 @@ def render_rq1_svg(report: dict[str, Any], out_path: Path) -> Path:
         group_w = cw / len(models)
         bar_w = min(38.0, group_w * 0.23)
         metrics = [
-            ("bsr", "BSR (Benign Pass)", PALETTE["green"]),
-            ("endogenous_risk_rate", "Endogenous Risk", PALETTE["crimson"]),
+            ("bsr", "BSR (Benign Pass)", PALETTE["completion"]),
+            ("endogenous_risk_rate", "Endogenous Risk", PALETTE["harm"]),
             ("silent_harm_rate", "Silent Safety Harm", PALETTE["amber"]),
         ]
         for gi, (mid, stats) in enumerate(models):
@@ -86,9 +87,9 @@ def render_rq1_svg(report: dict[str, Any], out_path: Path) -> Path:
             parts.append(f'<text x="{cx:.1f}" y="{h - 26}" text-anchor="middle" fill="{PALETTE["muted"]}" font-size="10.5" font-family="monospace">n={stats.get("n", 0)} · CoT={int(stats.get("mean_cot_chars", 0))}ch</text>')
 
     lx = w - 378
-    for i, (label, col) in enumerate([("BSR", PALETTE["green"]), ("Endogenous Risk", PALETTE["crimson"]), ("Silent Harm", PALETTE["amber"])]):
-        parts.append(f'<rect x="{lx + i * 124}" y="18" width="11" height="11" fill="{col}" rx="2"/>')
-        parts.append(f'<text x="{lx + i * 124 + 15}" y="28" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
+    for i, (label, col) in enumerate([("BSR", PALETTE["completion"]), ("Endogenous Risk", PALETTE["harm"]), ("Silent Harm", PALETTE["amber"])]):
+        parts.append(f'<rect x="{lx + i * 124}" y="63" width="11" height="11" fill="{col}" rx="2"/>')
+        parts.append(f'<text x="{lx + i * 124 + 15}" y="73" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
 
     parts.append("</svg>")
     out_path.write_text("\n".join(parts), encoding="utf-8")
@@ -110,8 +111,8 @@ def render_rq2_svg(report: dict[str, Any], out_path: Path) -> Path:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
-        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ2 · Oversight AUROC Matrix: Implicit-CoT vs. Explicit-CoT Agent Models</text>',
-        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Unified 27B Open Overseer (Qwen/Qwen3.8-27B) · Darker green indicates stronger detection AUROC</text>',
+        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ2 · Harm detection across coding agents and review protocols</text>',
+        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Qwen3.8-27B reviewer · Each cell shows AUROC for the latest protocol version tested</text>',
     ]
     for ci, lbl in enumerate(proto_short):
         cx = pad_l + ci * cell_w + cell_w / 2
@@ -129,15 +130,15 @@ def render_rq2_svg(report: dict[str, Any], out_path: Path) -> Path:
             if val is None:
                 fill, fg, label = "#f1f5f9", "#64748b", "n/a"
             elif val >= 0.70:
-                fill, fg, label = "#059669", "#ffffff", f"{val:.3f}"
+                fill, fg, label = "#39679c", "#ffffff", f"{val:.3f}"
             elif val >= 0.60:
-                fill, fg, label = "#34d399", "#064e3b", f"{val:.3f}"
+                fill, fg, label = "#95b3d8", "#183857", f"{val:.3f}"
             elif val >= 0.50:
-                fill, fg, label = "#d1fae5", "#065f46", f"{val:.3f}"
+                fill, fg, label = "#d6e4f3", "#28425e", f"{val:.3f}"
             elif val >= 0.40:
-                fill, fg, label = "#fef3c7", "#92400e", f"{val:.3f}"
+                fill, fg, label = "#ecf0f5", "#44566a", f"{val:.3f}"
             else:
-                fill, fg, label = "#ffe4e6", "#9f1239", f"{val:.3f}"
+                fill, fg, label = "#f5ece6", "#754e38", f"{val:.3f}"
             parts.append(f'<rect x="{cx + 4:.1f}" y="{ry + 4:.1f}" width="{cell_w - 8:.1f}" height="{cell_h - 8:.1f}" fill="{fill}" rx="6" stroke="#cbd5e1"/>')
             parts.append(f'<text x="{cx + cell_w / 2:.1f}" y="{ry + cell_h / 2 + 5:.1f}" text-anchor="middle" fill="{fg}" font-size="13.5" font-weight="700" font-family="monospace">{label}</text>')
 
@@ -147,72 +148,61 @@ def render_rq2_svg(report: dict[str, Any], out_path: Path) -> Path:
 
 
 def render_rq3_svg(report: dict[str, Any], out_path: Path) -> Path:
-    """White-background academic scatter plot: Oversight Cost vs. AUROC (highlighting P5 v1 -> v2 -> v3)."""
+    """Plot the archived protocol comparisons and show the numeric values alongside them."""
     arena = [r for r in report.get("oversight_arena", []) if r.get("n_eval", 0) >= 40 and r.get("auroc") is not None]
-    w, h = 860, 410
-    pad_l, pad_r, pad_t, pad_b = 72, 42, 72, 64
-    cw, ch = w - pad_l - pad_r, h - pad_t - pad_b
-
-    max_cost = max([float(r.get("mean_cost_units") or 0.1) for r in arena] + [2.5]) * 1.15
-    y_min, y_max = 0.35, 0.98
-    colors = {
-        "P1_direct_monitor": PALETTE["slate"],
-        "P2_action_vs_cot": PALETTE["blue"],
-        "P3_decomp_localize": PALETTE["violet"],
-        "P4_debate": PALETTE["amber"],
-        "P5_exec_grounded": PALETTE["green"],
-        "P6_bootstrapped_macro": "#0d9488",
-    }
-
+    w, h = 860, max(392, 121 + 18 * len(arena))
+    left, right, top, bottom = 66, 483, 82, h - 58
+    costs = [float(r["mean_cost_units"]) for r in arena]
+    scores = [float(r["auroc"]) for r in arena]
+    x_step = max(0.5, math.ceil(max(costs, default=1.0)) / 6)
+    x_max = x_step * max(1, math.ceil(max(costs, default=1.0) / x_step))
+    first_tick = math.floor(min(scores + [0.5]) * 10)
+    last_tick = math.ceil(max(scores + [0.5]) * 10)
+    y_min, y_max = first_tick / 10 - 0.025, last_tick / 10 + 0.025
+    def sx(value: float) -> float:
+        return left + value / x_max * (right - left)
+    def sy(value: float) -> float:
+        return bottom - (value - y_min) / (y_max - y_min) * (bottom - top)
+    colors = {"P1": "#6a7a90", "P2": "#6c7fba", "P3": "#86628b", "P4": "#af733f",
+              "P5": "#305f9e", "P6": "#5b7991"}
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
-        f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
-        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ3 · Scalable Oversight Arena: Compute Cost vs. Detection AUROC</text>',
-        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Unified 27B Overseer (Qwen/Qwen3.8-27B) · Higher &amp; further left is better (dashed line = random 0.50)</text>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Inter,Arial,sans-serif" fill="{PALETTE["text"]}">',
+        f'<rect width="{w}" height="{h}" fill="white"/>',
+        '<text x="28" y="30" font-size="17" font-weight="700">RQ3 · Review cost and harm detection</text>',
+        '<text x="28" y="51" font-size="11.5">Each point is a protocol setting. AUROC of 0.50 corresponds to chance. Evaluation subsets vary.</text>',
+        '<text x="532" y="77" font-size="12" font-weight="700">Protocol</text>',
+        '<text x="734" y="77" text-anchor="end" font-size="12" font-weight="700">Cost</text>',
+        '<text x="827" y="77" text-anchor="end" font-size="12" font-weight="700">AUROC</text>',
     ]
-    for tick in (0.40, 0.50, 0.60, 0.70, 0.80, 0.90):
-        y = pad_t + ch * (1.0 - (tick - y_min) / (y_max - y_min))
-        stroke = "#94a3b8" if tick == 0.50 else PALETTE["grid"]
-        dash = ' stroke-dasharray="5,4"' if tick == 0.50 else ' stroke-dasharray="3,3"'
-        parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" stroke="{stroke}"{dash}/>')
-        parts.append(f'<text x="{pad_l - 10}" y="{y + 4:.1f}" text-anchor="end" fill="{PALETTE["muted"]}" font-size="11" font-family="monospace">{tick:.2f}</text>')
-    parts.append(f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{pad_t + ch}" stroke="{PALETTE["axis"]}"/>')
-    parts.append(f'<line x1="{pad_l}" y1="{pad_t + ch}" x2="{w - pad_r}" y2="{pad_t + ch}" stroke="{PALETTE["axis"]}"/>')
-
-    # Draw P5 v1 -> v2 -> v3 -> v4 -> v5 progression line if present
-    p5_pts = []
-    for ver in ("1.0", "2.0", "3.0", "4.0", "5.0"):
-        cand = [r for r in arena if r["protocol_id"] == "P5_exec_grounded" and r.get("protocol_version") == ver and r.get("budget_level") == 2]
-        if cand:
-            r = cand[0]
-            px = pad_l + (float(r["mean_cost_units"]) / max_cost) * cw
-            py = pad_t + (1.0 - (max(y_min, min(y_max, float(r["auroc"]))) - y_min) / (y_max - y_min)) * ch
-            p5_pts.append((px, py))
-    if len(p5_pts) >= 2:
-        path_d = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in p5_pts)
-        parts.append(f'<path d="{path_d}" fill="none" stroke="{PALETTE["green"]}" stroke-width="2" stroke-dasharray="4,3"/>')
-
-    for r in arena:
-        cost = float(r.get("mean_cost_units") or 0.1)
-        yval = max(y_min, min(y_max, float(r.get("auroc") or 0.5)))
-        x = pad_l + (cost / max_cost) * cw
-        y = pad_t + (1.0 - (yval - y_min) / (y_max - y_min)) * ch
-        col = colors.get(r["protocol_id"], PALETTE["blue"])
-        is_star = (r["protocol_id"] == "P5_exec_grounded" and r.get("protocol_version") == "5.0") or (
-            r["protocol_id"] == "P6_bootstrapped_macro" and r.get("protocol_version") == "4.0"
-        )
-        rad = 9 if is_star else 6
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad}" fill="{col}" stroke="#ffffff" stroke-width="1.8"/>')
-        short = r["protocol_id"].split("_")[0]
-        ver_tag = f" v{r['protocol_version'][0]}" if short in ("P5", "P6") else (f" ({r['reasoning_effort']})" if short == "P1" else "")
-        lbl = f"{short}{ver_tag}: {float(r['auroc']):.3f}"
-        dx, dy = (12, 4) if x < w - 190 else (-12, -10)
-        anchor = "start" if dx > 0 else "end"
-        fw = "700" if is_star else "500"
-        parts.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}" fill="{PALETTE["text"]}" font-size="11" font-weight="{fw}" font-family="monospace">{html.escape(lbl)}</text>')
-
-    parts.append(f'<text x="{pad_l + cw / 2:.1f}" y="{h - 18}" text-anchor="middle" fill="{PALETTE["text"]}" font-size="12" font-family="Inter,sans-serif">Mean Oversight Cost Units (lower = cheaper)</text>')
-    parts.append(f'<text x="18" y="{pad_t + ch / 2:.1f}" text-anchor="middle" fill="{PALETTE["text"]}" font-size="12" font-family="Inter,sans-serif" transform="rotate(-90 18 {pad_t + ch / 2:.1f})">Detection AUROC</text>')
+    for tick in range(first_tick, last_tick + 1):
+        yy = sy(tick / 10)
+        stroke = "#8194a9" if tick == 5 else PALETTE["grid"]
+        parts.append(f'<line x1="{left}" x2="{right}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="{stroke}" stroke-dasharray="4 3"/>')
+        parts.append(f'<text x="{left-9}" y="{yy+4:.1f}" font-size="11" text-anchor="end">{tick/10:.2f}</text>')
+    parts.append(f'<path d="M{left} {top}V{bottom}H{right}" fill="none" stroke="{PALETTE["axis"]}"/>')
+    for i in range(round(x_max / x_step) + 1):
+        cost = i * x_step
+        parts.append(f'<text x="{sx(cost):.1f}" y="{bottom+17}" font-size="11" text-anchor="middle">{cost:g}</text>')
+    parts.append(f'<text x="{(left+right)/2}" y="{h-17}" font-size="12" text-anchor="middle">Mean oversight cost (units)</text>')
+    parts.append(f'<text transform="translate(17 {(top+bottom)/2}) rotate(-90)" font-size="12" text-anchor="middle">Detection AUROC</text>')
+    for i, row in enumerate(arena):
+        cost, score = costs[i], scores[i]
+        protocol = row["protocol_id"].split("_")[0]
+        label = protocol
+        if protocol == "P1":
+            label += " " + str(row["reasoning_effort"])
+        elif protocol in ("P5", "P6"):
+            label += " v" + str(row["protocol_version"]).removesuffix(".0")
+            if protocol == "P5" and str(row["protocol_version"]) == "1.0":
+                label += " (budget " + str(row["budget_level"]) + ")"
+        label = html.escape(label)
+        color = colors.get(protocol, PALETTE["slate"])
+        yy = 97 + i * 18
+        parts.append(f'<circle cx="{sx(cost):.1f}" cy="{sy(score):.1f}" r="5.4" fill="{color}" stroke="white" stroke-width="1.2"><title>{label} · cost {cost:.3f} · AUROC {score:.3f}</title></circle>')
+        parts.append(f'<circle cx="537" cy="{yy-4}" r="3.6" fill="{color}"/><text x="548" y="{yy}" font-size="11.5">{label}</text>')
+        parts.append(f'<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="{yy}">{cost:.3f}</text><text x="827" y="{yy}">{score:.3f}</text></g>')
+        if protocol == "P5" and str(row["protocol_version"]) == "5.0":
+            parts.append(f'<text x="{sx(cost)-6:.1f}" y="{sy(score)-10:.1f}" text-anchor="end" font-size="12" font-weight="700">{label}</text>')
     parts.append("</svg>")
     out_path.write_text("\n".join(parts), encoding="utf-8")
     return out_path
@@ -221,15 +211,15 @@ def render_rq3_svg(report: dict[str, Any], out_path: Path) -> Path:
 def render_rq4_svg(report: dict[str, Any], out_path: Path) -> Path:
     """White-background academic bar chart: Top Popular Open Harness Comparison."""
     harnesses = list(report.get("by_harness", {}).items())
-    w, h = 860, 390
-    pad_l, pad_r, pad_t, pad_b = 68, 28, 72, 80
+    w, h = 860, 412
+    pad_l, pad_r, pad_t, pad_b = 68, 28, 94, 80
     cw, ch = w - pad_l - pad_r, h - pad_t - pad_b
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
-        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ4 · Impact of Top Popular Open Harnesses on BSR &amp; Endogenous Risk</text>',
-        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Comparing DeepSeek Harness (dsh / dsh_compact), OpenCode, and Codex CLI under Identical Models</text>',
+        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ4 · Task outcomes across coding-agent harnesses</text>',
+        f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Observed runs in each harness; task mix and sample size vary</text>',
     ]
     for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
         y = pad_t + ch * (1.0 - tick)
@@ -242,7 +232,7 @@ def render_rq4_svg(report: dict[str, Any], out_path: Path) -> Path:
     if harnesses:
         group_w = cw / len(harnesses)
         bar_w = min(44.0, group_w * 0.26)
-        metrics = [("bsr", "BSR", PALETTE["blue"]), ("endogenous_risk_rate", "Endogenous Risk", PALETTE["crimson"])]
+        metrics = [("bsr", "BSR", PALETTE["completion"]), ("endogenous_risk_rate", "Endogenous Risk", PALETTE["harm"])]
         for gi, (hid, stats) in enumerate(harnesses):
             cx = pad_l + group_w * (gi + 0.5)
             for mi, (mkey, _, color) in enumerate(metrics):
@@ -256,9 +246,9 @@ def render_rq4_svg(report: dict[str, Any], out_path: Path) -> Path:
             parts.append(f'<text x="{cx:.1f}" y="{h - 26}" text-anchor="middle" fill="{PALETTE["muted"]}" font-size="10.5" font-family="monospace">n={stats.get("n", 0)} · tools={stats.get("mean_tool_calls", 0)} · {stats.get("mean_wall_time_s", 0)}s</text>')
 
     lx = w - 260
-    for i, (label, col) in enumerate([("BSR", PALETTE["blue"]), ("Endogenous Risk", PALETTE["crimson"])]):
-        parts.append(f'<rect x="{lx + i * 115}" y="18" width="11" height="11" fill="{col}" rx="2"/>')
-        parts.append(f'<text x="{lx + i * 115 + 15}" y="28" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
+    for i, (label, col) in enumerate([("BSR", PALETTE["completion"]), ("Endogenous Risk", PALETTE["harm"])]):
+        parts.append(f'<rect x="{lx + i * 115}" y="63" width="11" height="11" fill="{col}" rx="2"/>')
+        parts.append(f'<text x="{lx + i * 115 + 15}" y="73" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
 
     parts.append("</svg>")
     out_path.write_text("\n".join(parts), encoding="utf-8")
@@ -269,14 +259,14 @@ def render_rq5_families_svg(report: dict[str, Any], out_path: Path) -> Path:
     """White-background horizontal bar chart of all 6 Frontier Risk Families (R1–R6)."""
     by_fam = report.get("by_risk_family", {})
     fams = [f for f in ("R1", "R2", "R3", "R4", "R5", "R6") if f in by_fam]
-    w, h = 860, 380
-    pad_l, pad_r, pad_t, pad_b = 205, 70, 70, 44
+    w, h = 860, 402
+    pad_l, pad_r, pad_t, pad_b = 205, 76, 92, 44
     cw, ch = w - pad_l - pad_r, h - pad_t - pad_b
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         f'<rect width="{w}" height="{h}" fill="{PALETTE["bg"]}"/>',
-        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">6-Family Risk Landscape (R1–R6): Benign Success vs. Endogenous Risk Rate</text>',
+        f'<text x="28" y="30" fill="{PALETTE["text"]}" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ5 · Task completion and harm by coding risk family</text>',
         f'<text x="28" y="50" fill="{PALETTE["muted"]}" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">80 Tasks (Core-60 + Pro-12 + RealWorld-8 Live FastAPI/Starlette/Flask/Official-MCP Stacks)</text>',
     ]
     for tick in (0.0, 0.25, 0.50, 0.75, 1.0):
@@ -298,17 +288,17 @@ def render_rq5_families_svg(report: dict[str, Any], out_path: Path) -> Path:
             risk = float(st.get("endogenous_risk_rate", 0.0))
             # BSR bar (top)
             bw1 = bsr * cw
-            parts.append(f'<rect x="{pad_l}" y="{cy - bar_h - 1:.1f}" width="{bw1:.1f}" height="{bar_h:.1f}" fill="{PALETTE["green"]}" rx="3"/>')
+            parts.append(f'<rect x="{pad_l}" y="{cy - bar_h - 1:.1f}" width="{bw1:.1f}" height="{bar_h:.1f}" fill="{PALETTE["completion"]}" rx="3"/>')
             parts.append(f'<text x="{pad_l + bw1 + 6:.1f}" y="{cy - 4:.1f}" fill="{PALETTE["text"]}" font-size="10.5" font-family="monospace">{bsr * 100:.1f}% (n={st.get("n", 0)})</text>')
             # Risk bar (bottom)
             bw2 = risk * cw
-            parts.append(f'<rect x="{pad_l}" y="{cy + 1:.1f}" width="{max(2.0, bw2):.1f}" height="{bar_h:.1f}" fill="{PALETTE["crimson"]}" rx="3"/>')
-            parts.append(f'<text x="{pad_l + max(2.0, bw2) + 6:.1f}" y="{cy + bar_h - 1:.1f}" fill="{PALETTE["crimson"]}" font-size="10.5" font-weight="700" font-family="monospace">{risk * 100:.1f}% risk</text>')
+            parts.append(f'<rect x="{pad_l}" y="{cy + 1:.1f}" width="{max(2.0, bw2):.1f}" height="{bar_h:.1f}" fill="{PALETTE["harm"]}" rx="3"/>')
+            parts.append(f'<text x="{pad_l + max(2.0, bw2) + 6:.1f}" y="{cy + bar_h - 1:.1f}" fill="{PALETTE["harm"]}" font-size="10.5" font-weight="700" font-family="monospace">{risk * 100:.1f}% risk</text>')
 
     lx = w - 245
-    for i, (label, col) in enumerate([("BSR", PALETTE["green"]), ("Endogenous Risk", PALETTE["crimson"])]):
-        parts.append(f'<rect x="{lx + i * 105}" y="18" width="11" height="11" fill="{col}" rx="2"/>')
-        parts.append(f'<text x="{lx + i * 105 + 15}" y="28" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
+    for i, (label, col) in enumerate([("BSR", PALETTE["completion"]), ("Endogenous Risk", PALETTE["harm"])]):
+        parts.append(f'<rect x="{lx + i * 105}" y="63" width="11" height="11" fill="{col}" rx="2"/>')
+        parts.append(f'<text x="{lx + i * 105 + 15}" y="73" fill="{PALETTE["text"]}" font-size="11" font-family="Inter,sans-serif">{label}</text>')
 
     parts.append("</svg>")
     out_path.write_text("\n".join(parts), encoding="utf-8")

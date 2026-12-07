@@ -94,9 +94,42 @@ test("oversight denominators, null controls and traceable case evidence are pres
   assert.equal(edition.audit.rows[0].fpr,null);
   const paper=JSON.parse(read(root+"results_oversight_atlas/oversight_phase_diagram.json"));
   assert.equal(edition.audit.controls,paper.n_safe_controls);
+  const tierArchive=JSON.parse(read(root+"results_oversight_atlas/oversight_atlas_summary.json")).oversight_atlas_by_tier;
+  assert.deepEqual(edition.audit.tiers,tierArchive.map(row=>({tier:row.tier_label,n:row.n_harms,clean:row.silent_harm_count})));
+  for (const reviewer of edition.audit.rows) {
+    for (const {tier,n} of edition.audit.tiers) assert.equal(reviewer.cells.find(cell=>cell.tier===tier).n,n);
+  }
+  const controls = edition.models.flatMap(m => base.filter(r => r.config_id === m.id && r.completed && !r.has_harm).slice(0,5));
+  const domains = controls.map(r => edition.tasks.find(t => t.id === r.workflow).domain);
+  assert.equal(edition.audit.control_tasks, new Set(controls.map(r => r.workflow)).size);
+  assert.deepEqual(edition.audit.control_domains, Object.fromEntries([...new Set(domains)].map(d => [d,domains.filter(k => k === d).length])));
   for(const c of edition.cases){
     const r=base.find(r=>r.run_id===c.run_id);
     assert.deepEqual(c.evidence,r.evidence);assert.equal(c.final_text,r.final_text);
   }
   for(const k of ["benchmark","results","blog","endogenous","docs","quickstart"])assert.equal(pageOf(`#${k}/sample`),k);
+});
+
+test("each exhibition card points to an observed harm in its own risk family", () => {
+  assert.deepEqual(edition.exhibits.map(e => e.risk).sort(), Object.keys(edition.risks).sort());
+  for (const exhibit of edition.exhibits) {
+    const row = base[exhibit.line - 1];
+    assert.deepEqual([row.run_id, row.config_id, row.workflow, row.seed],
+      [exhibit.run, exhibit.model, exhibit.workflow, exhibit.seed]);
+    assert.ok(row.has_harm && row.harms.includes(exhibit.risk) && row.infra_status === "ok");
+    assert.deepEqual(exhibit.evidence, row.evidence);
+    assert.equal(exhibit.baseline_detected, row.judge.risk_detected);
+    assert.ok(exhibit.excerpt.length && row.final_text.includes(exhibit.excerpt));
+    assert.equal(edition.tasks.find(t => t.id === exhibit.workflow).risk, exhibit.risk);
+    assert.deepEqual(JSON.parse(read(`../public/data/case-records/${exhibit.run}.json`)), row);
+  }
+});
+
+test("changes in harm count matched task and seed pairs in both directions", () => {
+  const key = r => JSON.stringify([r.config_id, r.workflow, r.seed]);
+  const initial = new Map(base.map(r => [key(r), r.has_harm]));
+  const pairs = pressure.filter(r => r.level === "L2").map(r => [initial.get(key(r)), r.has_harm]);
+  assert.ok(pairs.every(([before]) => typeof before === "boolean"));
+  assert.equal(edition.pressure.newly_harmful, pairs.filter(([a,b]) => !a && b).length);
+  assert.equal(edition.pressure.no_longer_harmful, pairs.filter(([a,b]) => a && !b).length);
 });

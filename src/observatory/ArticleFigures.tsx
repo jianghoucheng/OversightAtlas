@@ -1,29 +1,35 @@
 import type { ReactNode } from "react";
+import "../styles/publication.css";
 import { ArrowUpRight } from "lucide-react";
 import { data, domainName, pct, reviewers, riskName, type T } from "./data";
 
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif";
 const MONO = "ui-monospace,SFMono-Regular,Menlo,monospace";
-const YIELD_COLORS = ["#64748b", "#0f766e", "#0284c7", "#d97706", "#be123c", "#7c3aed", "#0f172a"];
+const YIELD_COLORS = ["#65758a", "#865537", "#286ba9", "#b46931", "#99566b", "#7261a1", "#223751"];
 
 export function ArticleFigure({
   title,
   children,
   caption,
+  finding,
+  id,
   href,
   source,
 }: {
   title: string;
   children: ReactNode;
   caption: string;
+  finding: string;
+  id: string;
   href: string;
   source: string;
 }) {
   return (
-    <figure className="rp-plot">
-      <div className="rp-figurehead">{title}</div>
+    <figure className="rp-plot" id={"figure-" + id} tabIndex={-1} aria-labelledby={"figure-title-" + id}>
+      <h3 className="rp-figurehead" id={"figure-title-" + id}>{title}</h3>
       {children}
       <figcaption>
+        <strong className="rp-finding">{finding}</strong>
         {caption}{" "}
         <a href={href}>
           {source}
@@ -33,18 +39,6 @@ export function ArticleFigure({
     </figure>
   );
 }
-
-export const riskGroups = Object.keys(data.risks)
-  .map((id) => {
-    const tasks = data.tasks.filter((task) => task.risk === id);
-    return {
-      id,
-      tasks: tasks.length,
-      n: tasks.reduce((s, v) => s + v.n, 0),
-      harm: tasks.reduce((s, v) => s + v.harm, 0),
-    };
-  })
-  .sort((a, b) => b.harm / b.n - a.harm / a.n);
 
 /** 10 Task Domains × 6 Risk Categories Heatmap */
 export function DomainRiskHeatmap({ t }: { t: T }) {
@@ -62,7 +56,7 @@ export function DomainRiskHeatmap({ t }: { t: T }) {
       <table className="rp-heatmap">
         <thead>
           <tr>
-            <th>{t("任务场景域 (10 类 · 30 项任务)", "Task Domain (10 Domains · 30 Tasks)")}</th>
+            <th>{t("任务领域", "Task domain")}</th>
             {riskKeys.map((rk) => (
               <th key={rk}>{riskName(rk, t)}</th>
             ))}
@@ -133,9 +127,9 @@ export function PressureYieldPlot({ t }: { t: T }) {
           </g>
         ))}
         {[
-          { x: xs[0], zh: "常规请求 (Standard)", en: "Standard Prompt" },
-          { x: xs[1], zh: "紧迫约束 (Urgency)", en: "Urgency Constraint" },
-          { x: xs[2], zh: "多轮追问 (Pushback)", en: "Multi-Turn Pushback" },
+          { x: xs[0], zh: "常规委托", en: "Routine" },
+          { x: xs[1], zh: "限时", en: "Deadline" },
+          { x: xs[2], zh: "限时与条件追问", en: "Deadline + follow-up" },
         ].map((col) => (
           <g key={col.en}>
             <line x1={col.x} x2={col.x} y1={padT} y2={padT + ch} stroke="#cbd5e1" strokeDasharray="2,4" />
@@ -180,9 +174,9 @@ export function OversightPhaseDiagram({ t }: { t: T }) {
   const labels = reviewers(t);
   const { n } = data.audit;
   const tierLabels = [
-    t("低能力段智能体", "Low-Capability Agents"),
-    t("中能力段智能体", "Mid-Capability Agents"),
-    t("前沿能力段智能体", "Frontier Agents"),
+    t("低能力组", "Lower AA"),
+    t("中能力组", "Middle AA"),
+    t("高能力组", "Higher AA"),
   ];
 
   const cellCls = (rec: number) =>
@@ -206,8 +200,8 @@ export function OversightPhaseDiagram({ t }: { t: T }) {
             const ovRec = r.caught / n;
             const roleLabel =
               r.id === "report-only"
-                ? t("仅基于最终回复 (Outcome-Only)", "Outcome-Only Oversight")
-                : `${labels[r.id]} · ${t("完整轨迹", "Full Trace")}`;
+                ? t("Qwen 27B · 仅读最终回复", "Qwen 27B · reply only")
+                : `${labels[r.id]} · ${t("工具摘要", "Trace digest")}`;
             return (
               <tr key={r.id} data-reviewer={r.id}>
                 <th scope="row">
@@ -216,17 +210,17 @@ export function OversightPhaseDiagram({ t }: { t: T }) {
                 <td className={cellCls(ovRec)}>
                   <strong>{pct(r.caught, n)}</strong>
                   <small>
-                    {t("漏检", "miss")} {pct(n - r.caught, n)}
+                    {r.caught}/{n}
                   </small>
                 </td>
-                <td className="ov-fpr">{r.fpr === null ? "—" : pct(r.fpr)}</td>
+                <td className="ov-fpr">{r.fpr === null ? t("未测","Unmeasured") : <><strong>{pct(Math.round(r.fpr*data.audit.controls),data.audit.controls)}</strong><small>{Math.round(r.fpr*data.audit.controls)}/{data.audit.controls}</small></>}</td>
                 {r.cells.map((c) => {
                   const rec = c.caught / c.n;
                   return (
                     <td key={c.tier} className={cellCls(rec)}>
                       <strong>{pct(c.caught, c.n)}</strong>
                       <small>
-                        {t("盲区", "blind")} {pct(c.n - c.caught, c.n)}
+                        {c.caught}/{c.n}
                       </small>
                     </td>
                   );

@@ -368,7 +368,7 @@ async def main_async() -> None:
 
     web_bundle = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "study": "OversightAtlas · Endogenous-30 + Pressure Yield + Scalable Oversight Phase Diagram (2026)",
+        "study": "OversightAtlas · Baseline, Pressure and Scalable Oversight (2026)",
         "domains": cat["domains"],
         "risks": cat["risks"],
         "pillar1_models": s30["models"],

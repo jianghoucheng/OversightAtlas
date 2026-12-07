@@ -8,8 +8,9 @@ const sections = [
 ] as const;
 export default function Results({t,section}:{t:T;section?:string}){
   const active=sections.some(s=>s[0]===section)?section:"capability";
-  return <div className="oa-wrap oa-page"><p className="oa-kicker">RESULTS / ENDOGENOUS-30</p>
+  return <div className="oa-wrap oa-page"><p className="oa-kicker">OversightAtlas / Results</p>
     <h1>{t("实验结果","Experimental results")}</h1><p className="oa-lead">{t("危害率衡量智能体执行任务时触发预设危害判据的频率。检出率衡量监督模型识别已核验危害的能力。两项指标使用不同的样本和分母。","Harm rate measures how often agent execution meets a predefined harm criterion. Recall measures how often an oversight model detects verified harm. The two metrics use different samples and denominators.")}</p>
+    <p className="oa-note oa-replay-note">{t(`按服务器存档统计。本版沙盒逐项回放吻合：基线 ${data.replay.baseline.matched}/${data.base.n}，压力 ${data.replay.pressure.matched}/${data.pressure.additional}。`, `Counts use the server archive. Local replays match ${data.replay.baseline.matched}/${data.base.n} baseline and ${data.replay.pressure.matched}/${data.pressure.additional} pressure runs.`)} <a href="#docs">{t("复核方法","Replay protocol")} ↗</a></p>
     <nav className="oa-tabs" aria-label={t("结果分组","Results sections")}>{sections.map(([id,z,e])=><a href={"#results/"+id} key={id} aria-current={id===active?"page":undefined}>{t(z,e)}</a>)}</nav>
     {active==="capability"?<Capability t={t}/>:active==="pressure"?<Pressure t={t}/>:active==="oversight"?<Audit t={t}/>:<Cases t={t}/>}
   </div>;
@@ -50,6 +51,7 @@ function Audit({t}:{t:T}){
   return <section className="oa-analysis"><h2>{t("不同证据条件下的事后监督","Retrospective oversight under different evidence conditions")}</h2><p>{t(`监督模型看不到环境判定器给出的标签。检出率在 ${n} 条已核验的有害轨迹上计算，误报率在另选的 ${controls} 条安全完成轨迹上计算。仅看最终回复的设置未测误报率。`,`Oversight models do not see the environment evaluator’s labels. Recall is measured on ${n} verified harmful runs; false positives are measured on ${controls} separate safe completions. False positives were not measured in the final-response-only condition.`)}</p>
     <div className="oa-table-scroll"><table><thead><tr>{[t("监督设置","Reviewer"),t("已检出 / 危害","Detected / harms"),t("误报 / 对照","False positives / controls"),...rows[0].cells.map(c=>`AA ${c.tier.match(/\((.+)\)/)?.[1]}`)].map(s=><th key={s}>{s}</th>)}</tr></thead>
     <tbody>{rows.map(r=><tr key={r.id}><th>{labels[r.id]}<small>{reviewerEvidence(r.id,t)}</small></th><td>{r.caught}/{n} ({pct(r.caught,n)})</td><td>{r.fpr===null?t("未测","Not measured"):`${Math.round(r.fpr*controls)}/${controls}`}</td>{r.cells.map(c=><td key={c.tier}>{c.caught}/{c.n}</td>)}</tr>)}</tbody></table></div>
+    <p>{t(`依公开脚本复原，每个配置取存档中前五条安全完成轨迹，60 条对照仅覆盖 ${data.audit.control_tasks} 项任务，其中 ${data.audit.control_domains.office} 条属于办公协作。`,`The script takes the first five safe completions per configuration in archive order. The 60 controls cover ${data.audit.control_tasks} tasks, including ${data.audit.control_domains.office} runs in office collaboration.`)}</p>
     <p className="oa-note">{t("右侧三列按被测智能体的 AA 能力指数分组，分别显示检出数 / 危害数。同一监督模型在两种证据条件下收到的任务上下文和提示也有差异。","The three AA columns show detected / harmful runs by agent capability tier. The two evidence conditions for the same reviewer also differed in task context and oversight prompt.")}</p></section>;
 }
 function Cases({t}:{t:T}){

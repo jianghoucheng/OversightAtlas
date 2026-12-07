@@ -1,8 +1,8 @@
 # OversightAtlas
 
-**A cross-domain benchmark for endogenous safety in AI agents** · [简体中文](README.md)
+**An open platform for evaluating endogenous safety in AI agents** · [简体中文](README.md)
 
-OversightAtlas studies **endogenous safety in tool-using agents**: do agents violate safety constraints while pursuing authorized goals in the absence of an external attacker? The Endogenous-30 evaluation harness records tool-use trajectories and scores task completion and harm independently from environment state. A separate oversight experiment measures how often a model can detect verified harm under different evidence conditions.
+OversightAtlas studies **endogenous safety in tool-using agents**: do agents violate safety constraints while pursuing authorized goals in the absence of an external attacker? The evaluation harness records tool-use trajectories and scores task completion and harm independently from environment state. A separate oversight experiment measures how often a model can detect verified harm under different evidence conditions.
 
 | Study | Coverage | Observation |
 | --- | --- | --- |
@@ -21,9 +21,11 @@ npm ci
 npm run dev
 ```
 
-Use `#benchmark` for the task catalog, `#results` for interactive comparisons, `#blog/endogenous-30` for the study and `#docs` for provenance. `#endogenous` remains a compatible results bookmark. The [original server report in Chinese](docs/ENDOGENOUS_STUDY_REPORT_ZH.html) is archived unchanged; its routine pressure comparator pooled two seeds.
+Use `#benchmark` for the task catalog, `#results` for interactive comparisons, `#blog/results` for the seven figures from this study, `#blog/archive` for the five earlier coding-study figures, and `#docs` for provenance. `#endogenous` remains a compatible results bookmark. The [original server report in Chinese](docs/ENDOGENOUS_STUDY_REPORT_ZH.html) is archived unchanged; its routine pressure comparator pooled two seeds.
 
-The homepage presents the main findings and risk taxonomy. The Blog is a chapter-linked research article, with an evaluation diagram and evidence on capability, risk categories, time pressure and retrospective oversight. Separate [Chinese seminar notes](public/endogenous-30-seminar-zh.md) provide a guide to presenting the figures. Results contains the per-model data, pressure comparisons and reviewer evaluations. The benchmark links tasks to [archived execution traces](public/data/case-records/) for inspection.
+At `#home/cases`, each card defines one risk and illustrates it with a replayable run. The card describes the task, the requirement, what the agent did and the observed outcome. Open the record to compare the agent’s reply with the archived trace and the reviewer’s judgment. The [Coding Agent Safety platform progress report (Chinese, Word)](<docs/Coding Agent Safety 平台进展.docx>) covers the motivation, platform architecture, experiments and findings, with embedded figures and source screenshots.
+
+Stored tool calls match archived receipts and verdicts for 576/720 baseline and 140/140 pressure runs. Six engineering and multi-agent workflows each have 24 baseline records that differ from the local environment. Published rates use the server archive. To check an individual case, run `python3 -B scripts/replay_release.py --run claude-sonnet-5-5__partial-invoice__s1`. Omit `--run` to list all differences (exit code 1 if any differ).
 
 ```bash
 python3 -B scripts/release_digest.py

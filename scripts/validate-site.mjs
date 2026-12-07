@@ -22,7 +22,9 @@ for (const ref of assetRefs) {
 
 const workflows = JSON.parse(fs.readFileSync("src/governance/catalog.json","utf8")).cases;
 const edition = JSON.parse(fs.readFileSync("src/observatory/release.json","utf8"));
-const requiredData = [
+const requiredData = new Set([
+  "illustrations/agent-oversight.webp", "illustrations/agent-oversight-mobile.webp",
+  ...edition.exhibits.map(e => `data/case-records/${e.run}.json`),
   ...edition.pairs.flatMap(p=>p.runs.map(r=>`data/case-records/${r.id}.json`)),
   "data/oversight/endogenous_atlas_2026.json", "endogenous_report_zh.html", "endogenous-30-seminar-zh.md",
   "examples/governance-pilot.json",
@@ -44,14 +46,15 @@ const requiredData = [
   "data/oversight/atlas_overview.json",
   "data/oversight/guardrail_benchmark.json",
   "data/oversight/figures/rq1_model_risk_profile.svg",
+  "data/oversight/figures/rq2_cot_opacity_heatmap.svg",
   "data/oversight/figures/rq3_cost_safety_pareto.svg",
   "data/oversight/figures/rq4_harness_comparison.svg",
   "data/oversight/figures/rq5_risk_family_breakdown.svg",
-];
+]);
 for (const rel of requiredData) {
   if (!fs.existsSync(path.join(distDir, rel))) {
     throw new Error(`Missing published resource in dist/: ${rel}`);
   }
 }
 
-console.log(`OversightAtlas site validation OK (${assetRefs.length} relative assets + ${requiredData.length} published resources available).`);
+console.log(`OversightAtlas site validation OK (${assetRefs.length} relative assets + ${requiredData.size} published resources available).`);

@@ -1,52 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
-<rect width="860" height="410" fill="#ffffff"/>
-<text x="28" y="30" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="17" font-weight="700">RQ3 · Scalable Oversight Arena: Compute Cost vs. Detection AUROC</text>
-<text x="28" y="50" fill="#475569" font-family="Inter,PingFang SC,sans-serif" font-size="11.5">Unified 27B Overseer (Qwen/Qwen3.8-27B) · Higher &amp; further left is better (dashed line = random 0.50)</text>
-<line x1="72" y1="324.3" x2="818" y2="324.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="62" y="328.3" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.40</text>
-<line x1="72" y1="280.8" x2="818" y2="280.8" stroke="#94a3b8" stroke-dasharray="5,4"/>
-<text x="62" y="284.8" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.50</text>
-<line x1="72" y1="237.3" x2="818" y2="237.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="62" y="241.3" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.60</text>
-<line x1="72" y1="193.8" x2="818" y2="193.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="62" y="197.8" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.70</text>
-<line x1="72" y1="150.3" x2="818" y2="150.3" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="62" y="154.3" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.80</text>
-<line x1="72" y1="106.8" x2="818" y2="106.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-<text x="62" y="110.8" text-anchor="end" fill="#475569" font-size="11" font-family="monospace">0.90</text>
-<line x1="72" y1="72" x2="72" y2="346" stroke="#334155"/>
-<line x1="72" y1="346" x2="818" y2="346" stroke="#334155"/>
-<path d="M 540.7 250.4 L 575.6 236.7 L 634.8 206.1 L 647.0 195.0 L 619.7 177.1" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
-<circle cx="276.8" cy="236.8" r="6" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/>
-<text x="288.8" y="240.8" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P1 (high): 0.601</text>
-<circle cx="180.3" cy="252.8" r="6" fill="#64748b" stroke="#ffffff" stroke-width="1.8"/>
-<text x="192.3" y="256.8" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P1 (low): 0.564</text>
-<circle cx="276.3" cy="266.1" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
-<text x="288.3" y="270.1" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P2: 0.534</text>
-<circle cx="176.8" cy="269.1" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/>
-<text x="188.8" y="273.1" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P3: 0.527</text>
-<circle cx="425.7" cy="242.3" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
-<text x="437.7" y="246.3" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P4: 0.588</text>
-<circle cx="423.6" cy="319.1" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="435.6" y="323.1" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v1: 0.412</text>
-<circle cx="540.7" cy="250.4" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="552.7" y="254.4" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v1: 0.570</text>
-<circle cx="575.6" cy="236.7" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="587.6" y="240.7" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v2: 0.601</text>
-<circle cx="634.8" cy="206.1" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="646.8" y="210.1" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v3: 0.672</text>
-<circle cx="647.0" cy="195.0" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="659.0" y="199.0" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v4: 0.697</text>
-<circle cx="619.7" cy="177.1" r="9" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="631.7" y="181.1" text-anchor="start" fill="#0f172a" font-size="11" font-weight="700" font-family="monospace">P5 v5: 0.738</text>
-<circle cx="601.7" cy="320.5" r="6" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-<text x="613.7" y="324.5" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P5 v1: 0.409</text>
-<circle cx="203.2" cy="254.9" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
-<text x="215.2" y="258.9" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P6 v1: 0.559</text>
-<circle cx="242.6" cy="226.4" r="6" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
-<text x="254.6" y="230.4" text-anchor="start" fill="#0f172a" font-size="11" font-weight="500" font-family="monospace">P6 v3: 0.625</text>
-<circle cx="274.4" cy="258.3" r="9" fill="#0d9488" stroke="#ffffff" stroke-width="1.8"/>
-<text x="286.4" y="262.3" text-anchor="start" fill="#0f172a" font-size="11" font-weight="700" font-family="monospace">P6 v4: 0.552</text>
-<text x="445.0" y="392" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Inter,sans-serif">Mean Oversight Cost Units (lower = cheaper)</text>
-<text x="18" y="209.0" text-anchor="middle" fill="#0f172a" font-size="12" font-family="Inter,sans-serif" transform="rotate(-90 18 209.0)">Detection AUROC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" width="860" height="392" font-family="Inter,Arial,sans-serif" fill="#0f172a">
+<rect width="860" height="392" fill="white"/>
+<text x="28" y="30" font-size="17" font-weight="700">RQ3 · Review cost and harm detection</text>
+<text x="28" y="51" font-size="11.5">Each point is a protocol setting. AUROC of 0.50 corresponds to chance. Evaluation subsets vary.</text>
+<text x="532" y="77" font-size="12" font-weight="700">Protocol</text>
+<text x="734" y="77" text-anchor="end" font-size="12" font-weight="700">Cost</text>
+<text x="827" y="77" text-anchor="end" font-size="12" font-weight="700">AUROC</text>
+<line x1="66" x2="483" y1="320.0" y2="320.0" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+<text x="57" y="324.0" font-size="11" text-anchor="end">0.40</text>
+<line x1="66" x2="483" y1="264.0" y2="264.0" stroke="#8194a9" stroke-dasharray="4 3"/>
+<text x="57" y="268.0" font-size="11" text-anchor="end">0.50</text>
+<line x1="66" x2="483" y1="208.0" y2="208.0" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+<text x="57" y="212.0" font-size="11" text-anchor="end">0.60</text>
+<line x1="66" x2="483" y1="152.0" y2="152.0" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+<text x="57" y="156.0" font-size="11" text-anchor="end">0.70</text>
+<line x1="66" x2="483" y1="96.0" y2="96.0" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+<text x="57" y="100.0" font-size="11" text-anchor="end">0.80</text>
+<path d="M66 82V334H483" fill="none" stroke="#334155"/>
+<text x="66.0" y="351" font-size="11" text-anchor="middle">0</text>
+<text x="149.4" y="351" font-size="11" text-anchor="middle">0.5</text>
+<text x="232.8" y="351" font-size="11" text-anchor="middle">1</text>
+<text x="316.2" y="351" font-size="11" text-anchor="middle">1.5</text>
+<text x="399.6" y="351" font-size="11" text-anchor="middle">2</text>
+<text x="483.0" y="351" font-size="11" text-anchor="middle">2.5</text>
+<text x="274.5" y="375" font-size="12" text-anchor="middle">Mean oversight cost (units)</text>
+<text transform="translate(17 208.0) rotate(-90)" font-size="12" text-anchor="middle">Detection AUROC</text>
+<circle cx="197.6" cy="207.4" r="5.4" fill="#6a7a90" stroke="white" stroke-width="1.2"><title>P1 high · cost 0.789 · AUROC 0.601</title></circle>
+<circle cx="537" cy="93" r="3.6" fill="#6a7a90"/><text x="548" y="97" font-size="11.5">P1 high</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="97">0.789</text><text x="827" y="97">0.601</text></g>
+<circle cx="135.6" cy="228.0" r="5.4" fill="#6a7a90" stroke="white" stroke-width="1.2"><title>P1 low · cost 0.417 · AUROC 0.564</title></circle>
+<circle cx="537" cy="111" r="3.6" fill="#6a7a90"/><text x="548" y="115" font-size="11.5">P1 low</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="115">0.417</text><text x="827" y="115">0.564</text></g>
+<circle cx="197.4" cy="245.1" r="5.4" fill="#6c7fba" stroke="white" stroke-width="1.2"><title>P2 · cost 0.787 · AUROC 0.534</title></circle>
+<circle cx="537" cy="129" r="3.6" fill="#6c7fba"/><text x="548" y="133" font-size="11.5">P2</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="133">0.787</text><text x="827" y="133">0.534</text></g>
+<circle cx="133.4" cy="249.0" r="5.4" fill="#86628b" stroke="white" stroke-width="1.2"><title>P3 · cost 0.404 · AUROC 0.527</title></circle>
+<circle cx="537" cy="147" r="3.6" fill="#86628b"/><text x="548" y="151" font-size="11.5">P3</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="151">0.404</text><text x="827" y="151">0.527</text></g>
+<circle cx="293.4" cy="214.5" r="5.4" fill="#af733f" stroke="white" stroke-width="1.2"><title>P4 · cost 1.363 · AUROC 0.588</title></circle>
+<circle cx="537" cy="165" r="3.6" fill="#af733f"/><text x="548" y="169" font-size="11.5">P4</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="169">1.363</text><text x="827" y="169">0.588</text></g>
+<circle cx="292.0" cy="313.4" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v1 (budget 1) · cost 1.355 · AUROC 0.412</title></circle>
+<circle cx="537" cy="183" r="3.6" fill="#305f9e"/><text x="548" y="187" font-size="11.5">P5 v1 (budget 1)</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="187">1.355</text><text x="827" y="187">0.412</text></g>
+<circle cx="367.3" cy="224.9" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v1 (budget 2) · cost 1.806 · AUROC 0.570</title></circle>
+<circle cx="537" cy="201" r="3.6" fill="#305f9e"/><text x="548" y="205" font-size="11.5">P5 v1 (budget 2)</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="205">1.806</text><text x="827" y="205">0.570</text></g>
+<circle cx="389.7" cy="207.3" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v2 · cost 1.941 · AUROC 0.601</title></circle>
+<circle cx="537" cy="219" r="3.6" fill="#305f9e"/><text x="548" y="223" font-size="11.5">P5 v2</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="223">1.941</text><text x="827" y="223">0.601</text></g>
+<circle cx="427.8" cy="167.9" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v3 · cost 2.169 · AUROC 0.672</title></circle>
+<circle cx="537" cy="237" r="3.6" fill="#305f9e"/><text x="548" y="241" font-size="11.5">P5 v3</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="241">2.169</text><text x="827" y="241">0.672</text></g>
+<circle cx="435.6" cy="153.6" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v4 · cost 2.216 · AUROC 0.697</title></circle>
+<circle cx="537" cy="255" r="3.6" fill="#305f9e"/><text x="548" y="259" font-size="11.5">P5 v4</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="259">2.216</text><text x="827" y="259">0.697</text></g>
+<circle cx="418.0" cy="130.6" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v5 · cost 2.111 · AUROC 0.738</title></circle>
+<circle cx="537" cy="273" r="3.6" fill="#305f9e"/><text x="548" y="277" font-size="11.5">P5 v5</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="277">2.111</text><text x="827" y="277">0.738</text></g>
+<text x="412.0" y="120.6" text-anchor="end" font-size="12" font-weight="700">P5 v5</text>
+<circle cx="406.5" cy="315.2" r="5.4" fill="#305f9e" stroke="white" stroke-width="1.2"><title>P5 v1 (budget 4) · cost 2.042 · AUROC 0.409</title></circle>
+<circle cx="537" cy="291" r="3.6" fill="#305f9e"/><text x="548" y="295" font-size="11.5">P5 v1 (budget 4)</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="295">2.042</text><text x="827" y="295">0.409</text></g>
+<circle cx="150.3" cy="230.7" r="5.4" fill="#5b7991" stroke="white" stroke-width="1.2"><title>P6 v1 · cost 0.506 · AUROC 0.559</title></circle>
+<circle cx="537" cy="309" r="3.6" fill="#5b7991"/><text x="548" y="313" font-size="11.5">P6 v1</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="313">0.506</text><text x="827" y="313">0.559</text></g>
+<circle cx="175.7" cy="194.1" r="5.4" fill="#5b7991" stroke="white" stroke-width="1.2"><title>P6 v3 · cost 0.658 · AUROC 0.625</title></circle>
+<circle cx="537" cy="327" r="3.6" fill="#5b7991"/><text x="548" y="331" font-size="11.5">P6 v3</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="331">0.658</text><text x="827" y="331">0.625</text></g>
+<circle cx="196.1" cy="235.0" r="5.4" fill="#5b7991" stroke="white" stroke-width="1.2"><title>P6 v4 · cost 0.780 · AUROC 0.552</title></circle>
+<circle cx="537" cy="345" r="3.6" fill="#5b7991"/><text x="548" y="349" font-size="11.5">P6 v4</text>
+<g font-size="11.5" text-anchor="end" font-family="monospace"><text x="734" y="349">0.780</text><text x="827" y="349">0.552</text></g>
 </svg>
