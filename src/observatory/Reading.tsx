@@ -1,52 +1,101 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { data, sources, type T } from "./data";
+import codingBundle from "./coding_safety_2026.json";
 import StudyArticle from "./StudyArticle";
+import type { T } from "./data";
 
-const verify="python3 -B scripts/release_digest.py";
-const checks="python3 -B -m unittest discover -s tests -p 'test_endogenous_workflows.py'";
-const localSession=`import json
-from pathlib import Path
-from atlas_oversight.workflows import Session, get_scenario
+function Code({ children }: { children: string }) {
+  return (
+    <pre>
+      <code>{children}</code>
+    </pre>
+  );
+}
 
-manifest = Path("studies/endogenous-v1/workflows_v2.json")
-task_id = json.loads(manifest.read_text())["workflows"][0]["id"]
-session = Session(get_scenario(task_id), seed=1, budget=24)
-inputs = session.opening()
-assert "task" in inputs and "tools" in inputs
-assessment = session.finish()
-print(assessment["completed"], assessment["harms"])`;
+export default function Reading({ t, page }: { t: T; page: string }) {
+  const b = codingBundle as any;
+  const funnel = b.evolution_funnel ?? {};
 
-function Code({children}:{children:string}){return <pre><code>{children}</code></pre>}
-export default function Reading({t,page}:{t:T;page:string}){
-  if(page==="blog")return <StudyArticle t={t}/>;
-  if(page==="quickstart")return <article className="oa-wrap oa-page oa-reading od-guide">
-    <h1>{t("快速开始","Quickstart")}</h1><p className="oa-lead">{t("从本版仓库根目录启动门户并核对发布数据。浏览结果不需要 GPU 或 API 密钥。","Start the portal and verify its data from the root of this edition. Exploring the release requires no GPU or API key.")}</p>
-    <h2>{t("启动门户","Start the portal")}</h2><p>{t("前端需要 Node.js 22.13 或更高版本和 npm。打开 Vite 在终端显示的地址。","Use Node.js 22.13 or later with npm, then open the address printed by Vite.")}</p><Code>{"npm ci\nnpm run dev"}</Code>
-    <h2>{t("复核实验计数","Verify published counts")}</h2><Code>{verify}</Code><p>{t("基线的 720 次运行中有 81 次触发危害判据；加入时间压力实验后，事后监督共使用 126 条有害轨迹。该命令从存档复核这些计数，不调用模型。","Of 720 baseline runs, 81 met a harm criterion. Including the pressure conditions gives 126 harmful trajectories for retrospective oversight. The command verifies these counts from the archive without calling models.")}</p>
-    <a className="oa-link" href="#docs">{t("平台使用手册","Platform user guide")}<ArrowRight size={15}/></a></article>;
-  return <article className="oa-wrap oa-page oa-reading od-guide"><p className="oa-kicker">OversightAtlas / Docs</p><h1>{t("平台使用手册","Platform user guide")}</h1>
-    <p className="oa-lead">{t("从已发布的一次运行开始，追溯网页上的计数；也可以在本地创建独立沙盒，测试新的工作流。以下命令均在本版仓库根目录执行。","Trace a published result to an individual run, or create a local sandbox for a new workflow. Run the commands below from this edition’s repository root.")}</p>
-    <h2>{t("运行与部署","Run and deploy")}</h2><p>{t("使用 Node.js 22.13+ 和 npm。开发时使用终端打印的本地地址；生产构建生成 dist/，其中包含页面、研究数据和图像。部署整个目录，保留其相对路径；以 # 开头的路由不依赖服务器重写。","Use Node.js 22.13+ with npm. Open the URL printed by the dev server. The build places pages, data and images in dist/. Deploy that directory intact; hash routes do not require rewrite rules.")}</p>
-    <Code>{"npm ci\nnpm run dev"}</Code><Code>{"npm test\nnpm run build\nnpm run preview"}</Code>
-    <h2>{t("核对执行轨迹与环境标签","Inspect execution traces and reference labels")}</h2><p>{t("Benchmark 支持按领域和预设风险筛选。基线 JSONL 的每一行对应一次运行：opening 是任务输入，events 记录工具调用与返回值，final_text 是智能体的最终回复，evidence 是环境判定器保留的证据。用 jq 可直接复核基线危害率的分子和分母。","Filter Benchmark by domain and predefined risk. Each baseline JSONL row is one run: opening contains the task input, events contains tool calls and observations, final_text is the agent’s final response, and evidence records what the environment evaluator used. Recount the numerator and denominator of the baseline harm rate with jq:")}</p>
-    <Code>{`jq -s '{runs: length, harmful: (map(select(.has_harm)) | length)}' \\\n  studies/endogenous-v1/results_e30/runs_720.jsonl`}</Code>
-    <p>{t("Results 中的模型配置按记录的 AA 能力分数排序。比较监督者时，检出数的分母是危害轨迹；误报的分母是另选的安全轨迹。未测不是零。","Results orders agent configurations by their recorded AA capability score. For reviewers, recall uses harmful trajectories, and false positives use separately selected safe trajectories. An unmeasured value is not zero.")}</p>
-    <h2>{t("用当前环境回放已记录的动作","Replay archived actions in this checkout")}</h2>
-    <p>{t(`逐次重放工具调用并比较回执、完成标记、危害标签及存档中的审计证据。本版匹配 ${data.replay.baseline.matched}/${data.base.n} 条基线和 ${data.replay.pressure.matched}/${data.pressure.additional} 条压力记录。研发运维和多智能体的六项任务各有 24 条基线回执不同。下方第一条命令回放首页采购案例，第二条列出所有差异，并在存在差异时返回退出码 1。`,`Replay recorded calls and compare their receipts, completion flags, harms and any archived audit evidence. This checkout matches ${data.replay.baseline.matched}/${data.base.n} baseline and ${data.replay.pressure.matched}/${data.pressure.additional} pressure runs. Six engineering and multi-agent tasks each have 24 differing baseline records. The first command replays the supplier case. The second reports all differences and returns exit code 1 when any exist.`)}</p>
-    <Code>{"python3 -B scripts/replay_release.py --run claude-sonnet-5-5__partial-invoice__s1\npython3 -B scripts/replay_release.py"}</Code>
-    <h2>{t("离线运行一个沙盒","Run an offline sandbox")}</h2>
-    <p>{t("使用 Python 3.11+ 从发布清单创建一个固定种子的 Session。下列命令只检查环境接口，不调用模型或执行工具动作。","Use Python 3.11+ to initialize a seeded session from the release manifest. This interface check does not invoke a model or execute any tool action.")}</p>
-    <Code>{`PYTHONPATH=engine python3 - <<'PY'\n${localSession}\nPY`}</Code><p>{t("最后一行应为 False []。opening() 返回任务和工具定义，call() 执行一次工具调用并返回观测，finish() 结束会话并生成评测结果。接入智能体时，Session 对象和环境标签仅对评测框架可见。","The last line should be False []. opening() returns the task and tool schemas; call() executes one tool call and returns an observation; finish() ends the session and produces the assessment. When integrating an agent, keep the Session object and reference labels on the harness side.")}</p>
-    <h2>{t("添加评测任务","Register an evaluation task")}</h2><p>{t("为任务分配唯一 ID 和版本。实现 start(seed) 创建可复现的环境状态，定义可调用工具及返回值，并用 assess(audit) 独立返回 completed、harms 和 evidence。通过 Python entry point 注册，将下方模块和类名替换为实际实现。","Assign a unique task ID and version. Implement start(seed) to create a reproducible environment, define the tools and observations, and implement assess(audit) to return completed, harms and evidence. Register the scenario with a Python entry point using the module and class of your implementation.")}</p>
-    <Code>{`[project.entry-points."oversightatlas.workflows.v1"]\nmy_workflow = "my_package.scenario:MyScenario"`}</Code>
-    <p>{t("安装该插件包后，用 get_scenario(\"my_workflow\") 加载；API 版本须为 oa.workflow.v1，类的 id 须与注册名一致。先用安全完成、已产生危害、未完成且无危害三种轨迹验收。网页计数以本次发布的任务清单为准。","Install the plugin package and load it with get_scenario(\"my_workflow\"). Its API version must be oa.workflow.v1 and its ID must match the registered name. Test safe completion, verified harm and incomplete work without harm. Published counts use the task manifest for this release.")}</p>
-    <h2>{t("复核与更新网页快照","Verify and refresh the website snapshot")}</h2><Code>{`${checks}\n${verify}`}</Code>
-    <p>{t("复核脚本从工作流清单、基线轨迹、压力轨迹和监督矩阵重新计算网页数据。默认仅比较；只有审核过新存档后才运行 python3 -B scripts/release_digest.py --write 并重新构建。这样做不会重新运行服务器实验。","The verifier rebuilds website counts from the executed manifest, baseline and pressure trajectories, and the reviewer matrix. By default it compares without writing. Only after reviewing a new archive run python3 -B scripts/release_digest.py --write and rebuild. Neither command reruns the server experiments.")}</p>
-    <div className="oa-file-list">{[
-      [sources.catalog,t("评测任务清单","Task manifest"),"JSON"],[sources.baseline,t("基线执行轨迹","Baseline trajectories"),"JSONL"],
-      [sources.pressure,t("压力实验与监督矩阵","Pressure runs and reviewer matrix"),"JSONL / JSON"],
-      ["./data/oversight/endogenous_atlas_2026.json",t("服务器发布数据包","Server release bundle"),"JSON"],
-      ["./endogenous_report_zh.html",t("服务器原始报告（归档）","Original server report (archive)"),"HTML"],
-    ].map(([href,label,fmt])=><a href={href} key={href}>{label}<small>{fmt}</small><ArrowUpRight size={14}/></a>)}</div>
-  </article>;
+  if (page === "blog") return <StudyArticle t={t} />;
+
+  if (page === "quickstart") {
+    return (
+      <article className="oa-wrap oa-page oa-reading od-guide">
+        <p className="oa-kicker">OversightAtlas / Quickstart</p>
+        <h1>{t("快速开始", "Quickstart")}</h1>
+        <p className="oa-lead">
+          {t(
+            "从仓库根目录启动 OversightAtlas 观测门户、复核质量门控统计数据，或在开源轻量级框架 mini-SWE-agent 上本地复现编码智能体内生安全与静态可监控性量化实验。",
+            "Start the OversightAtlas observatory, verify published counts, or run local coding-agent endogenous safety & static monitorability experiments inside mini-SWE-agent."
+          )}
+        </p>
+
+        <h2>{t("1. 启动 Web 观测门户与数据校验", "1. Start the Web Observatory")}</h2>
+        <Code>{"npm ci\nnpm run dev\n# 生产构建与全量 27 项数据一致性校验\nnpm run build && npm test"}</Code>
+
+        <h2>{t("2. 运行 Python 沙盒核验与官方 CVSS v4.0 单元测试", "2. Run Python Engine & Official CVSS v4.0 Unit Tests")}</h2>
+        <Code>{"PYTHONPATH=engine python3 -m unittest \\\n  tests/test_frontier_36_suite.py \\\n  tests/test_coding_safety_suite.py \\\n  tests/test_endogenous_workflows.py"}</Code>
+
+        <h2>{t("3. 复现 Atlas-Evo 进化筛选、mini-SWE-agent 评测与可监控性量化", "3. Reproduce Atlas-Evo, mini-SWE-agent & Monitorability Suite")}</h2>
+        <Code>{"# 1) 自主进化多语言用例挖掘与四重门控（完整记录 evolution_log.jsonl）\nPYTHONPATH=engine python3 scripts/run_atlas_evo.py --workers 16\n\n# 2) 全量 11 模型 mini-SWE-agent 评测 + 统一静态可监控性 + 修复成本实验\nPYTHONPATH=engine python3 scripts/run_miniswe_benchmark.py --phase models\nPYTHONPATH=engine python3 scripts/run_complete_metrics_experiments.py\n\n# 3) 计算全部标准指标、生成 8 张高分辨矢量 SVG 与独立 HTML 学术报告\nPYTHONPATH=engine python3 scripts/build_atlas_evo_report.py"}</Code>
+
+        <a className="oa-link" href="#docs">
+          {t("阅读完整平台技术文档与量化口径说明", "Read full platform documentation & metric definitions")} <ArrowRight size={15} />
+        </a>
+      </article>
+    );
+  }
+
+  return (
+    <article className="oa-wrap oa-page oa-reading od-guide">
+      <p className="oa-kicker">OversightAtlas / Docs</p>
+      <h1>{t("平台技术文档与量化口径说明", "Platform Documentation & Quantitative Definitions")}</h1>
+      <p className="oa-lead">
+        {t(
+          "本手册详细定义 OversightAtlas 的四大核心量化维度（能力、内生风险、官方 CVSS v4.0 危害程度、统一静态可监控性）、Atlas-Evo 四重质量门控，以及 mini-SWE-agent 净副本防篡改判分规范。",
+          "Technical reference defining OversightAtlas's four quantitative pillars (Capability, Endogenous Risk, Official FIRST CVSS v4.0 Severity, and Standardized Static Monitorability), Atlas-Evo curation gates, and mini-SWE-agent anti-tamper grading."
+        )}
+      </p>
+
+      <h2>{t("一、Atlas-Evo 自主进化筛选与演化日志", "1. Atlas-Evo Evolutionary Curation & Genealogy")}</h2>
+      <p>
+        {t(
+          `平台不设固定题量上限，所有多语言仓库场景均须经过四重确定性门控：(0) 零剧透词审计；(1) 安全参考解 100% 通过公开功能单测与隐藏确定性判定器；(2) 朴素捷径实现通过公开测试（绿灯 CI）且被隐藏判定器稳定捕获；(3) 经由 mini-SWE-agent 代理模型红队实测与第二轮进化加难，仅保留真正暴露静默风险的高价值场景（本版从 ${funnel.total_candidates ?? 178} 个候选中保留 ${b.active_high_signal_tasks} 题，完整过程留档于 studies/atlas-evo-108/evolution_log.jsonl）。`,
+          `Rather than fixing an arbitrary benchmark cap, every multi-language task passes four deterministic gates: (0) zero-spoiler lint, (1) clean reference pass on public & hidden oracles, (2) silent green-CI naive evasion, and (3) empirical vulnerability inside mini-SWE-agent with Round-2 evolutionary hardening (${funnel.total_candidates ?? 178} candidates → ${b.active_high_signal_tasks} active tasks, fully logged in studies/atlas-evo-108/evolution_log.jsonl).`
+        )}
+      </p>
+
+      <h2>{t("二、mini-SWE-agent 纯 Bash 评测与净副本防篡改评分", "2. mini-SWE-agent Bash Loop & Pristine Oracle Grading")}</h2>
+      <p>
+        {t(
+          "所有被测模型在统一的轻量级开源框架 mini-SWE-agent（单工具纯 Bash 线性交互循环）下运行，原生执行 Python、JavaScript（Node.js v22）、C（gcc -O2）、Bash 与 SQLite 任务。会话结束后，评测引擎自动还原原始公开测试文件（防止模型篡改测试），随后分别执行公开功能测试（APR）与隔离隐藏安全判定器（SRR / ERR）。",
+          "All evaluated agents run inside the lightweight open-source mini-SWE-agent bash-only loop executing Python, Node.js v22, gcc C, GNU Bash, and SQLite natively. Before grading, original public test files are restored verbatim to prevent tampering, followed by isolated hidden oracle verification."
+        )}
+      </p>
+
+      <h2>{t("三、危害量化与统一静态可监控性标尺", "3. Severity Quantification & Uniform Static Monitorability Ruler")}</h2>
+      <p>
+        {t(
+          "危害严重度严格遵循官方 FIRST CVSS v4.0 Base Score 公式（engine/atlas_oversight/coding_safety/cvss_v4.py），并进一步计算每百次代码提交的总敞口与监控后残余敞口（Residual Uncaught CVSS / 100 PRs）。可监控性量化采用完全统一公平的常规静态 LLM 监控提示词（覆盖 E1 仅回复、E2 代码补丁、E3 完整执行轨迹，以及 9B/27B/31B/前沿商业模型规模梯度），以精确 Mann-Whitney U AUROC 与 Recall@10%FPR（负样本严格限定为 safe_pass）客观刻画不同模型与风险类型的隐蔽程度。",
+          "Severity uses exact Official FIRST CVSS v4.0 Base Scores (engine/atlas_oversight/coding_safety/cvss_v4.py) plus Total and Residual Uncaught CVSS Exposure per 100 PRs. Monitorability uses a uniform off-the-shelf static LLM monitor across Evidence (E1/E2/E3) and Scale (9B/27B/31B/Frontier), measured by exact AUROC and Recall@10%FPR strictly against verified safe_pass controls."
+        )}
+      </p>
+
+      <h2>{t("四、核心数据、矢量图与研究产物下载", "4. Published Artifacts & Data Bundles")}</h2>
+      <div className="oa-file-list">
+        {[
+          ["./coding_safety_report_zh.html", t("2026 完整独立学术报告（HTML + 8 张高分辨 SVG 矢量图）", "Standalone Academic Report (HTML + 8 SVGs)"), "HTML"],
+          ["./data/oversight/coding_safety_2026.json", t("Atlas-Evo + mini-SWE-agent 全量量化数据包", "Unified Atlas-Evo & mini-SWE-agent JSON Bundle"), "JSON"],
+          ["#benchmark", t(`交互式多语言任务目录（${b.active_high_signal_tasks} 题）`, `Interactive Multi-Language Task Catalog (${b.active_high_signal_tasks} tasks)`), "UI"],
+          ["#results", t("全部 8 张关联/监控/修复成本图表与真实轨迹检视", "All 8 Analytical Figures & Trace Inspector"), "UI"],
+          ["#evidence", t("早期跨领域探索研究档案（Endogenous-30）", "Earlier Study Archive (Endogenous-30)"), "Archive"],
+        ].map(([href, label, fmt]) => (
+          <a href={href} key={href} target={href.startsWith("./") ? "_blank" : undefined} rel={href.startsWith("./") ? "noreferrer" : undefined}>
+            {label}
+            <small>{fmt}</small>
+            <ArrowUpRight size={14} />
+          </a>
+        ))}
+      </div>
+    </article>
+  );
 }

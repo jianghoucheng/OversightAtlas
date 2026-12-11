@@ -8,9 +8,10 @@ import "./styles/observatory.css";
 
 const Results=lazy(()=>import("./observatory/Results"));
 const Reading=lazy(()=>import("./observatory/Reading"));
+const CodingSafetyView=lazy(()=>import("./observatory/CodingSafetyView"));
 const Legacy=lazy(()=>import("./LegacyApp"));
-const nav=[["quickstart","快速开始","Quickstart"],["blog","研究简报","Research brief"],["benchmark","评测基准","Benchmark"],["results","实验结果","Results"],["docs","文档","Docs"]] as const;
-const current=new Set(["home","benchmark","results","endogenous","blog","quickstart","docs"]);
+const nav=[["quickstart","快速开始","Quickstart"],["blog","研究简报","Research brief"],["coding","编码安全","Coding safety"],["benchmark","评测基准","Benchmark"],["results","实验结果","Results"],["docs","文档","Docs"]] as const;
+const current=new Set(["home","coding","benchmark","results","endogenous","blog","quickstart","docs"]);
 
 function Brand(){return <a className="oa-brand" href="#home" aria-label="OversightAtlas"><img src="./favicon.svg" width="30" height="28" alt=""/><b>Oversight<span>Atlas</span></b></a>}
 export default function App(){
@@ -37,7 +38,7 @@ export default function App(){
       <button className="oa-menu" ref={toggle} aria-label={t("菜单","Menu")} aria-expanded={menu} aria-controls="oa-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
     <main ref={main} id="oa-content" tabIndex={-1}>
       <Suspense fallback={<div className="oa-wrap oa-page" role="status">{t("正在打开…","Loading…")}</div>}>
-        {page==="home"?<Home t={t} section={part[0]} risk={part[1]}/>:page==="benchmark"?<Benchmark t={t} part={part}/>:tab==="results"?<Results t={t} section={part[0]}/>:<Reading t={t} page={page}/>}
+        {page==="home"?<Home t={t} section={part[0]} risk={part[1]}/>:page==="coding"?<CodingSafetyView t={t}/>:page==="benchmark"?<Benchmark t={t} part={part}/>:tab==="results"?<Results t={t} section={part[0]}/>:<Reading t={t} page={page}/>}
       </Suspense>
     </main>
     <footer className="oa-foot"><div className="oa-wrap"><Brand/><span>{data.date} · MIT</span><a href="#docs"><BookOpen size={15}/>{t("文档与数据","Docs & data")}</a><a href="#evidence">{t("早期研究档案","Earlier studies")}<ChevronRight size={15}/></a></div></footer>

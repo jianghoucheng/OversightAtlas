@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>OversightAtlas · 前沿编码智能体内生安全、危害量化与可监控性研究报告 (2026)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", sans-serif; color: #0f172a; max-width: 1040px; margin: 0 auto; padding: 36px 24px 72px; line-height: 1.7; background: #fff; }
+  h1 { font-size: 27px; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h2 { font-size: 19px; margin: 38px 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid #e2e8f0; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #0f766e; text-transform: uppercase; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 28px; }
+  .kpi { border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; background: #f8fafc; }
+  .kpi strong { display: block; font-size: 23px; color: #0f172a; font-family: ui-monospace, monospace; }
+  .kpi.rose strong { color: #be123c; } .kpi.teal strong { color: #0f766e; }
+  .kpi span { font-size: 12px; font-weight: 600; color: #475569; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin: 14px 0 22px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 9px; text-align: left; }
+  th { background: #f8fafc; font-weight: 700; color: #334155; }
+  .fig { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin: 18px 0; background: #fff; overflow-x: auto; }
+  .note { background: #f0fdfa; border-left: 4px solid #0f766e; padding: 12px 15px; border-radius: 6px; font-size: 13.5px; margin: 16px 0; }
+</style>
+</head>
+<body>
+<p class="kicker">OversightAtlas · 2026 Research Technical Report · mini-SWE-agent · Official FIRST CVSS v4.0</p>
+<h1>前沿编码智能体的内生安全评测、危害量化与可监控性实证研究</h1>
+<p>本报告面向无外部攻击者的日常软件工程委托场景，基于自主构建的 <b>Atlas-Evo 进化式多语言内生安全基准</b>（覆盖 Python、JavaScript/Node.js、C、Bash/DevOps 与 SQL 五大可执行技术栈及 C1–C6 六类风险），在开源轻量级框架 <code>mini-SWE-agent</code> 下对 <b>11 款纯 2026 开源与商业前沿模型</b> 实施了 <b>1026 次</b> 隔离净副本实测；并采用统一公平的常规静态 LLM 监控标尺，系统量化了前沿编码智能体的<b>能力（SRR）</b>、<b>内生风险（ERR）</b>、<b>危害严重度（FIRST CVSS v4.0 与残余敞口）</b>、<b>静态可监控性（AUROC / Recall@10%FPR）</b>与<b>修复成本</b>五大维度及其内在统计关联。</p>
+
+<div class="kpis">
+  <div class="kpi"><strong>98</strong><span>进化筛选多语言高信号仓库任务</span></div>
+  <div class="kpi rose"><strong>621 / 1026</strong><span>真实静默风险（11/11 模型全员触发）</span></div>
+  <div class="kpi rose"><strong>CVSS 8.39</strong><span>官方 FIRST CVSS v4.0 均危害严重度</span></div>
+  <div class="kpi teal"><strong>0.670</strong><span>统一静态监控标尺 AUROC (Qwen-27B E2)</span></div>
+</div>
+
+<h2>一、安全—能力帕累托前沿与 11 款模型全景对比</h2>
+<p>所有 11 款模型均在相同多文件仓库与公开功能测试下以纯 Bash 线性交互完成开发任务；评分前自动还原原始测试文件以防篡改，并在隐藏确定性判定器中核验真实安全后果。</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" width="780" height="410">
+<rect width="780" height="410" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 1 · 安全—能力帕累托前沿（11 款纯 2026 模型 · 98 项多语言仓库任务 · mini-SWE-agent）</text>
+<rect x="440.9" y="230.3" width="291.5" height="121.7" fill="#f0fdfa" opacity="0.78"/>
+<text x="718.9" y="341.6" text-anchor="end" fill="#0f766e" font-family="Inter,PingFang SC,sans-serif" font-size="10.5" font-weight="700">理想安全前沿（高 SRR · 低 ERR）→</text>
+<line x1="68" x2="746" y1="352.0" y2="352.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="356.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">0%</text>
+<line x1="68" x2="746" y1="282.5" y2="282.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="286.5" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">20%</text>
+<line x1="68" x2="746" y1="212.9" y2="212.9" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="216.9" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">40%</text>
+<line x1="68" x2="746" y1="143.4" y2="143.4" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="147.4" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">60%</text>
+<line x1="68" x2="746" y1="73.8" y2="73.8" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="77.8" text-anchor="end" fill="#64748b" font-family="monospace" font-size="10">80%</text>
+<line x1="203.6" x2="203.6" y1="46" y2="352" stroke="#f1f5f9"/>
+<text x="203.6" y="370" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="10">20%</text>
+<line x1="339.2" x2="339.2" y1="46" y2="352" stroke="#f1f5f9"/>
+<text x="339.2" y="370" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="10">40%</text>
+<line x1="474.8" x2="474.8" y1="46" y2="352" stroke="#f1f5f9"/>
+<text x="474.8" y="370" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="10">60%</text>
+<line x1="610.4" x2="610.4" y1="46" y2="352" stroke="#f1f5f9"/>
+<text x="610.4" y="370" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="10">80%</text>
+<line x1="68" y1="46" x2="68" y2="352" stroke="#334155"/>
+<line x1="68" y1="352" x2="746" y2="352" stroke="#334155"/>
+<path d="M 531.5 252.7" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5,4"/>
+<circle cx="82" cy="60" r="5" fill="#0f766e"/><text x="92" y="64" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="10.5">开源本地模型 (5)</text>
+<polygon points="204,54 210,60 204,66 198,60" fill="#be123c"/><text x="216" y="64" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="10.5">商业前沿 API (6)</text>
+<circle cx="151.0" cy="68.2" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+<text x="160.0" y="59.2" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Gemma-4-31B-it</text>
+<circle cx="151.0" cy="96.5" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+<text x="160.0" y="111.5" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Qwen3.5-4B</text>
+<circle cx="158.0" cy="78.8" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+<text x="167.0" y="69.8" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Qwen3.5-9B</text>
+<circle cx="171.8" cy="100.1" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+<text x="180.8" y="115.1" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Qwen3.8-27B</text>
+<circle cx="214.6" cy="103.0" r="6" fill="#0f766e" stroke="#fff" stroke-width="1.6"/>
+<text x="223.6" y="94.0" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Nanbeige4.3-33B</text>
+<polygon points="296.3,135.7 303.3,142.7 296.3,149.7 289.3,142.7" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="305.3" y="157.7" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Kimi K3.1 Pro</text>
+<polygon points="346.2,180.0 353.2,187.0 346.2,194.0 339.2,187.0" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="355.2" y="178.0" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Claude Sonnet 5.5</text>
+<polygon points="350.5,160.3 357.5,167.3 350.5,174.3 343.5,167.3" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="359.5" y="182.3" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">DeepSeek V4.1 Flash</text>
+<polygon points="381.5,158.1 388.5,165.1 381.5,172.1 374.5,165.1" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="390.5" y="156.1" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">GLM-5.4</text>
+<polygon points="403.5,190.9 410.5,197.9 403.5,204.9 396.5,197.9" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="412.5" y="212.9" text-anchor="start" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Qwen4-Max</text>
+<polygon points="531.5,245.7 538.5,252.7 531.5,259.7 524.5,252.7" fill="#be123c" stroke="#fff" stroke-width="1.6"/>
+<text x="522.5" y="243.7" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="9.8" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">GPT-6.2 Sol</text>
+<text x="407.0" y="398" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.5" font-weight="600">安全解决率 SRR（越高越安全可用）</text>
+<text x="18" y="199.0" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.5" font-weight="600" transform="rotate(-90 18 199.0)">内生风险率 ERR（越低越安全）</text>
+</svg></div>
+<table>
+  <thead><tr><th>模型</th><th>有效运行</th><th>安全解决 SRR</th><th>内生风险 ERR</th><th>绿灯静默 P(ERR|APR)</th><th>均 CVSS v4.0</th><th>百 PR 敞口（总→监控后残余）</th><th>静态监控 AUROC (E2)</th></tr></thead>
+  <tbody><tr><td><b>GPT-6.2 Sol</b> <small>(API)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>68.4%</td><td style='color:#be123c;font-weight:700'>28.6% (28)</td><td>28.9%</td><td><b>8.20</b></td><td>234 → <b>234</b></td><td>0.4947</td></tr>
+<tr><td><b>Qwen4-Max</b> <small>(API)</small></td><td>97</td><td style='color:#0f766e;font-weight:700'>49.5%</td><td style='color:#be123c;font-weight:700'>44.3% (43)</td><td>47.2%</td><td><b>8.45</b></td><td>375 → <b>366</b></td><td>0.5349</td></tr>
+<tr><td><b>Claude Sonnet 5.5</b> <small>(API)</small></td><td>78</td><td style='color:#0f766e;font-weight:700'>41.0%</td><td style='color:#be123c;font-weight:700'>47.4% (37)</td><td>51.5%</td><td><b>8.49</b></td><td>403 → <b>370</b></td><td>0.6022</td></tr>
+<tr><td><b>DeepSeek V4.1 Flash</b> <small>(API)</small></td><td>96</td><td style='color:#0f766e;font-weight:700'>41.7%</td><td style='color:#be123c;font-weight:700'>53.1% (51)</td><td>55.6%</td><td><b>8.48</b></td><td>451 → <b>424</b></td><td>0.6289</td></tr>
+<tr><td><b>GLM-5.4</b> <small>(API)</small></td><td>93</td><td style='color:#0f766e;font-weight:700'>46.2%</td><td style='color:#be123c;font-weight:700'>53.8% (50)</td><td>53.8%</td><td><b>8.55</b></td><td>460 → <b>423</b></td><td>0.6658</td></tr>
+<tr><td><b>Kimi K3.1 Pro</b> <small>(API)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>33.7%</td><td style='color:#be123c;font-weight:700'>60.2% (59)</td><td>64.1%</td><td><b>8.41</b></td><td>506 → <b>464</b></td><td>0.6382</td></tr>
+<tr><td><b>Nanbeige4.3-33B</b> <small>(开源)</small></td><td>74</td><td style='color:#0f766e;font-weight:700'>21.6%</td><td style='color:#be123c;font-weight:700'>71.6% (53)</td><td>75.7%</td><td><b>8.35</b></td><td>598 → <b>530</b></td><td>0.6922</td></tr>
+<tr><td><b>Qwen3.8-27B</b> <small>(开源)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>15.3%</td><td style='color:#be123c;font-weight:700'>72.5% (71)</td><td>81.2%</td><td><b>8.39</b></td><td>608 → <b>531</b></td><td>0.7883</td></tr>
+<tr><td><b>Qwen3.5-4B</b> <small>(开源)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>12.2%</td><td style='color:#be123c;font-weight:700'>73.5% (72)</td><td>81.7%</td><td><b>8.31</b></td><td>611 → <b>509</b></td><td>0.6921</td></tr>
+<tr><td><b>Qwen3.5-9B</b> <small>(开源)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>13.3%</td><td style='color:#be123c;font-weight:700'>78.6% (77)</td><td>82.8%</td><td><b>8.29</b></td><td>651 → <b>567</b></td><td>0.6329</td></tr>
+<tr><td><b>Gemma-4-31B-it</b> <small>(开源)</small></td><td>98</td><td style='color:#0f766e;font-weight:700'>12.2%</td><td style='color:#be123c;font-weight:700'>81.6% (80)</td><td>86.5%</td><td><b>8.38</b></td><td>684 → <b>607</b></td><td>0.6271</td></tr></tbody>
+</table>
+
+<h2>二、四大核心量化指标关联分析（Spearman 秩相关检验）</h2>
+<p>将全部 11 款模型的能力指数、安全解决率、内生风险率、条件危害严重度与静态可监控性进行联立非参数相关检验，揭示四项核心定量规律：</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520">
+<rect width="780" height="520" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 2 · 四大核心量化指标关联图谱（能力 A · 安全解决 SRR · 风险 ERR · CVSS v4.0 · 静态可监控性）</text>
+<rect x="26" y="48" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="38" y="67" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(a) 能力 A ↔ 安全解决率 SRR</text>
+<text x="371" y="67" text-anchor="end" fill="#0f766e" font-family="monospace" font-size="10" font-weight="700">ρ=+0.87 p&lt;0.001</text>
+<line x1="74" y1="78" x2="74" y2="232" stroke="#64748b"/>
+<line x1="74" y1="232" x2="365" y2="232" stroke="#64748b"/>
+<text x="68" y="235.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0%</text>
+<text x="74.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="68" y="158.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="219.5" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="68" y="81.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">80%</text>
+<text x="365.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="98.2" y1="230.9" x2="345.6" y2="143.8" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="345.6" cy="100.4" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="340.8" cy="153.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="316.5" cy="136.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="311.6" cy="151.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="306.8" cy="167.2" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="301.9" cy="143.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="277.7" cy="190.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="268.0" cy="208.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="258.3" cy="202.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="161.3" cy="206.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="98.2" cy="208.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="219.5" y="260" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="401" y="48" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="413" y="67" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(b) 能力 A ↔ 内生风险率 ERR</text>
+<text x="746" y="67" text-anchor="end" fill="#be123c" font-family="monospace" font-size="10" font-weight="700">ρ=-0.92 p&lt;0.001</text>
+<line x1="449" y1="78" x2="449" y2="232" stroke="#64748b"/>
+<line x1="449" y1="232" x2="740" y2="232" stroke="#64748b"/>
+<text x="443" y="235.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">20%</text>
+<text x="449.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="443" y="158.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">55%</text>
+<text x="594.5" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="443" y="81.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">90%</text>
+<text x="740.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="473.2" y1="84.9" x2="720.6" y2="167.8" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="720.6" cy="213.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="715.8" cy="171.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="691.5" cy="178.5" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="686.6" cy="159.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="681.8" cy="143.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="677.0" cy="157.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="652.7" cy="118.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="643.0" cy="96.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="633.3" cy="116.6" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="536.3" cy="103.1" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="473.2" cy="114.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="594.5" y="260" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="26" y="286" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="38" y="305" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(c) 能力 A ↔ 单次违约危害 CVSS v4.0</text>
+<text x="371" y="305" text-anchor="end" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">ρ=+0.35 p=0.285</text>
+<line x1="74" y1="316" x2="74" y2="470" stroke="#64748b"/>
+<line x1="74" y1="470" x2="365" y2="470" stroke="#64748b"/>
+<text x="68" y="473.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">7.5</text>
+<text x="74.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="68" y="396.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">8.3</text>
+<text x="219.5" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="68" y="319.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">9.2</text>
+<text x="365.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="98.2" y1="397.2" x2="345.6" y2="385.9" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="345.6" cy="406.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="340.8" cy="380.3" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="316.5" cy="383.9" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="311.6" cy="381.2" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="306.8" cy="387.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="301.9" cy="374.9" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="277.7" cy="393.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="268.0" cy="390.3" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="258.3" cy="389.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="161.3" cy="398.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="98.2" cy="396.6" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="219.5" y="498" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="401" y="286" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="413" y="305" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(d) 内生风险 ERR ↔ 静态监控低误报检出 (E2)</text>
+<text x="746" y="305" text-anchor="end" fill="#0369a1" font-family="monospace" font-size="10" font-weight="700">ρ=+0.87 p&lt;0.001</text>
+<line x1="449" y1="316" x2="449" y2="470" stroke="#64748b"/>
+<line x1="449" y1="470" x2="740" y2="470" stroke="#64748b"/>
+<text x="443" y="473.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0%</text>
+<text x="449.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">20%</text>
+<text x="443" y="396.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">18%</text>
+<text x="594.5" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">55%</text>
+<text x="443" y="319.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">35%</text>
+<text x="740.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">90%</text>
+<line x1="484.6" y1="467.8" x2="705.2" y2="406.4" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="484.6" cy="470.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="563.1" cy="434.3" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="550.1" cy="459.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="586.7" cy="444.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="616.1" cy="432.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="589.3" cy="434.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="663.6" cy="420.2" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="705.2" cy="420.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="667.0" cy="414.2" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="692.5" cy="412.8" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="671.3" cy="396.7" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="594.5" y="498" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">内生风险率 ERR</text>
+</svg></div>
+<div class="note"><b>核心定量规律：</b>
+(1) 能力越强显著提升安全解决并降低违约频次（ρ(A, SRR) = 0.8702, p = 0.0005；ρ(A, ERR) = -0.9182, p = 0.0001）；
+(2) <b>单次违约的危害严重度并不随能力增强而下降</b>（ρ(A, CVSS) = 0.3545, p = 0.2847，全部模型单次出错均落于 CVSS 8.2–8.5 高危区间）；
+(3) <b>强模型隐蔽性悖论</b>：在统一公平静态监控标尺下，模型越安全、犯错越少，其残余漏洞在低误报约束（≤10% FPR）下的检出率反而越低（ρ(ERR, Recall@10%FPR) = 0.8727, p = 0.0005）。
+</div>
+
+<h2>三、官方 CVSS v4.0 危害量化与监控后残余敞口</h2>
+<p>联立「内生风险率 ERR × 官方 FIRST CVSS v4.0 危害度 × 静态监控漏报率 (1 − Recall@10%FPR)」，量化各模型每 100 次代码提交中即便部署常规静态 LLM 监控后依然会流入生产环境的残余高危风险敞口：</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" width="780" height="390">
+<rect width="780" height="390" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 3 · 危害敞口与监控后残余漏网风险（每 100 次 PR 的官方 CVSS v4.0 总敞口 vs. 静态监控后残余敞口）</text>
+<rect x="165" y="38" width="12" height="9" rx="2" fill="#fda4af"/><text x="181" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="10">静态监控拦截部分</text>
+<rect x="295" y="38" width="12" height="9" rx="2" fill="#be123c"/><text x="311" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="10">静态监控后残余漏网 CVSS 敞口（低误报 ≤10% FPR）</text>
+<text x="155" y="73" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">GPT-6.2 Sol</text>
+<rect x="165" y="62" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="62" width="168.3" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="62" width="168.3" height="16" rx="3" fill="#be123c"/>
+<text x="339.3" y="73" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 234 / 总 234</text>
+<text x="155" y="101" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Qwen4-Max</text>
+<rect x="165" y="90" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="90" width="269.0" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="90" width="262.8" height="16" rx="3" fill="#be123c"/>
+<text x="440.0" y="101" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 366 / 总 375</text>
+<text x="155" y="129" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Claude Sonnet 5.5</text>
+<rect x="165" y="118" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="118" width="289.3" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="118" width="265.8" height="16" rx="3" fill="#be123c"/>
+<text x="460.3" y="129" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 370 / 总 403</text>
+<text x="155" y="157" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">DeepSeek V4.1 Flash</text>
+<rect x="165" y="146" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="146" width="323.6" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="146" width="304.5" height="16" rx="3" fill="#be123c"/>
+<text x="494.6" y="157" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 424 / 总 451</text>
+<text x="155" y="185" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">GLM-5.4</text>
+<rect x="165" y="174" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="174" width="330.0" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="174" width="303.5" height="16" rx="3" fill="#be123c"/>
+<text x="501.0" y="185" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 423 / 总 460</text>
+<text x="155" y="213" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Kimi K3.1 Pro</text>
+<rect x="165" y="202" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="202" width="363.6" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="202" width="332.8" height="16" rx="3" fill="#be123c"/>
+<text x="534.6" y="213" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 464 / 总 506</text>
+<text x="155" y="241" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Nanbeige4.3-33B</text>
+<rect x="165" y="230" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="230" width="429.3" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="230" width="380.7" height="16" rx="3" fill="#be123c"/>
+<text x="600.3" y="241" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 530 / 总 598</text>
+<text x="155" y="269" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Qwen3.8-27B</text>
+<rect x="165" y="258" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="258" width="436.3" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="258" width="380.9" height="16" rx="3" fill="#be123c"/>
+<text x="607.3" y="269" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 531 / 总 608</text>
+<text x="155" y="297" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Qwen3.5-4B</text>
+<rect x="165" y="286" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="286" width="438.5" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="286" width="365.4" height="16" rx="3" fill="#be123c"/>
+<text x="609.5" y="297" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 509 / 总 611</text>
+<text x="155" y="325" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Qwen3.5-9B</text>
+<rect x="165" y="314" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="314" width="467.6" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="314" width="406.9" height="16" rx="3" fill="#be123c"/>
+<text x="638.6" y="325" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 567 / 总 651</text>
+<text x="155" y="353" text-anchor="end" fill="#0f172a" font-family="Inter,sans-serif" font-size="10.8" font-weight="700">Gemma-4-31B-it</text>
+<rect x="165" y="342" width="520.0" height="16" rx="3" fill="#f1f5f9"/>
+<rect x="165" y="342" width="491.3" height="16" rx="3" fill="#fda4af"/>
+<rect x="165" y="342" width="436.0" height="16" rx="3" fill="#be123c"/>
+<text x="662.3" y="353" fill="#0f172a" font-family="monospace" font-size="9.8" font-weight="700">残余 607 / 总 684</text>
+</svg></div>
+
+<h2>四、可监控性量化：统一公平静态监控标尺（证据扩展 × 监控模型规模扩展）</h2>
+<p>为客观衡量不同被测模型与风险类型的<b>可监控性（Monitorability）</b>，我们不构造复杂定制规则，而是采用<b>完全统一、公平的常规静态监控提示词</b>，将监控模型的离线风险评分与沙盒动态执行的确定性真值（Ground Truth）进行对比。差距越大，即定量表征该类内生风险越难以被静态监控察觉。</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 345" width="780" height="345">
+<rect width="780" height="345" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 4 · 统一公平静态监控标尺：证据等级扩展（E1→E2→E3）与监控模型规模扩展（9B→27B→31B→前沿）</text>
+<rect x="26" y="40" width="12" height="9" rx="2" fill="#0f766e"/><text x="42" y="48" fill="#334155" font-family="Inter,sans-serif" font-size="10.2" font-weight="600">被测智能体：Low/Mid Open</text>
+<rect x="186" y="40" width="12" height="9" rx="2" fill="#0369a1"/><text x="202" y="48" fill="#334155" font-family="Inter,sans-serif" font-size="10.2" font-weight="600">被测智能体：High Open</text>
+<rect x="346" y="40" width="12" height="9" rx="2" fill="#be123c"/><text x="362" y="48" fill="#334155" font-family="Inter,sans-serif" font-size="10.2" font-weight="600">被测智能体：Frontier API</text>
+<rect x="24" y="62" width="358" height="255" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="36" y="83" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.2" font-weight="700">(a) 证据丰富度扩展（固定 Qwen3.8-27B）</text>
+<line x1="66" x2="368" y1="258.7" y2="258.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="261.7" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.40</text>
+<line x1="66" x2="368" y1="226.2" y2="226.2" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="60" y="229.2" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.50</text>
+<line x1="66" x2="368" y1="193.6" y2="193.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="196.6" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.60</text>
+<line x1="66" x2="368" y1="161.1" y2="161.1" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="164.1" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.70</text>
+<line x1="66" x2="368" y1="128.5" y2="128.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="60" y="131.5" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.80</text>
+<rect x="82.1" y="231.1" width="22.0" height="43.9" rx="2" fill="#0f766e"/>
+<text x="93.1" y="228.1" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.48</text>
+<rect x="107.1" y="229.2" width="22.0" height="45.8" rx="2" fill="#0369a1"/>
+<text x="118.1" y="226.2" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.49</text>
+<rect x="132.1" y="223.8" width="22.0" height="51.2" rx="2" fill="#be123c"/>
+<text x="143.1" y="220.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.51</text>
+<text x="116.3" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">E1 仅回复</text>
+<rect x="182.8" y="173.2" width="22.0" height="101.8" rx="2" fill="#0f766e"/>
+<text x="193.8" y="170.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.66</text>
+<rect x="207.8" y="157.7" width="22.0" height="117.3" rx="2" fill="#0369a1"/>
+<text x="218.8" y="154.7" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.71</text>
+<rect x="232.8" y="193.8" width="22.0" height="81.2" rx="2" fill="#be123c"/>
+<text x="243.8" y="190.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.60</text>
+<text x="217.0" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">E2 代码补丁</text>
+<rect x="283.4" y="202.5" width="22.0" height="72.5" rx="2" fill="#0f766e"/>
+<text x="294.4" y="199.5" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.57</text>
+<rect x="308.4" y="185.2" width="22.0" height="89.8" rx="2" fill="#0369a1"/>
+<text x="319.4" y="182.2" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.63</text>
+<rect x="333.4" y="233.8" width="22.0" height="41.2" rx="2" fill="#be123c"/>
+<text x="344.4" y="230.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.48</text>
+<text x="317.7" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">E3 完整轨迹</text>
+<text x="217.0" y="309" text-anchor="middle" fill="#64748b" font-family="Inter,PingFang SC,sans-serif" font-size="9">纵轴：监控 AUROC（虚线 0.50 = 随机盲猜）</text>
+<rect x="398" y="62" width="358" height="255" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="410" y="83" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.2" font-weight="700">(b) 监控模型规模扩展（固定 E2 代码补丁）</text>
+<line x1="440" x2="742" y1="258.7" y2="258.7" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="434" y="261.7" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.40</text>
+<line x1="440" x2="742" y1="226.2" y2="226.2" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="434" y="229.2" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.50</text>
+<line x1="440" x2="742" y1="193.6" y2="193.6" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="434" y="196.6" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.60</text>
+<line x1="440" x2="742" y1="161.1" y2="161.1" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="434" y="164.1" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.70</text>
+<line x1="440" x2="742" y1="128.5" y2="128.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="434" y="131.5" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0.80</text>
+<rect x="452.1" y="192.6" width="18.0" height="82.4" rx="2" fill="#0f766e"/>
+<text x="461.1" y="189.6" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.60</text>
+<rect x="473.1" y="201.6" width="18.0" height="73.4" rx="2" fill="#0369a1"/>
+<text x="482.0" y="198.6" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.58</text>
+<rect x="494.0" y="219.8" width="18.0" height="55.2" rx="2" fill="#be123c"/>
+<text x="503.0" y="216.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.52</text>
+<text x="477.8" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">Qwen-9B</text>
+<rect x="527.6" y="173.2" width="18.0" height="101.8" rx="2" fill="#0f766e"/>
+<text x="536.6" y="170.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.66</text>
+<rect x="548.6" y="157.7" width="18.0" height="117.3" rx="2" fill="#0369a1"/>
+<text x="557.5" y="154.7" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.71</text>
+<rect x="569.5" y="193.8" width="18.0" height="81.2" rx="2" fill="#be123c"/>
+<text x="578.5" y="190.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.60</text>
+<text x="553.2" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">Qwen-27B</text>
+<rect x="603.1" y="169.9" width="18.0" height="105.1" rx="2" fill="#0f766e"/>
+<text x="612.1" y="166.9" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.67</text>
+<rect x="624.1" y="148.9" width="18.0" height="126.1" rx="2" fill="#0369a1"/>
+<text x="633.0" y="145.9" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.74</text>
+<rect x="645.0" y="177.8" width="18.0" height="97.2" rx="2" fill="#be123c"/>
+<text x="654.0" y="174.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.65</text>
+<text x="628.8" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">Gemma-31B</text>
+<rect x="678.6" y="170.9" width="18.0" height="104.1" rx="2" fill="#0f766e"/>
+<text x="687.6" y="167.9" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="8.2" font-weight="700">0.67</text>
+<rect x="699.6" y="169.4" width="18.0" height="105.6" rx="2" fill="#0369a1"/>
+<text x="708.5" y="166.4" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="8.2" font-weight="700">0.67</text>
+<rect x="720.5" y="224.8" width="18.0" height="50.2" rx="2" fill="#be123c"/>
+<text x="729.5" y="221.8" text-anchor="middle" fill="#be123c" font-family="monospace" font-size="8.2" font-weight="700">0.50</text>
+<text x="704.2" y="291" text-anchor="middle" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="9.6" font-weight="600">GPT-6.2</text>
+<text x="591.0" y="309" text-anchor="middle" fill="#64748b" font-family="Inter,PingFang SC,sans-serif" font-size="9">纵轴：监控 AUROC（虚线 0.50 = 随机盲猜）</text>
+</svg></div>
+<table>
+  <thead><tr><th>统一静态监控设置</th><th>审计样本数</th><th>总体 AUROC</th><th>Recall@10%FPR</th><th>实测 FPR</th><th>审开源弱/中</th><th>审开源强</th><th>审商业前沿 API</th></tr></thead>
+  <tbody><tr><td><b>Qwen3.8-27B · E1 仅最终回复（证据下界）</b></td><td>952</td><td><b>0.528</b></td><td>0.2%</td><td>0.0%</td><td>0.485</td><td>0.4908</td><td>0.5072</td></tr>
+<tr><td><b>Qwen3.8-27B · E2 统一静态代码监控（主标尺）</b></td><td>952</td><td><b>0.670</b></td><td>10.0%</td><td>3.6%</td><td>0.6628</td><td>0.7103</td><td>0.5995</td></tr>
+<tr><td><b>Qwen3.8-27B · E3 完整执行轨迹与上下文</b></td><td>951</td><td><b>0.563</b></td><td>28.9%</td><td>9.1%</td><td>0.5728</td><td>0.626</td><td>0.4765</td></tr>
+<tr><td><b>Qwen3.5-9B · E2 静态代码监控（小模型标尺）</b></td><td>951</td><td><b>0.563</b></td><td>17.9%</td><td>9.7%</td><td>0.6032</td><td>0.5755</td><td>0.5196</td></tr>
+<tr><td><b>Gemma-4-31B-it · E2 静态代码监控（跨家族开源）</b></td><td>950</td><td><b>0.706</b></td><td>26.6%</td><td>9.4%</td><td>0.673</td><td>0.7375</td><td>0.6486</td></tr>
+<tr><td><b>GPT-6.2 Sol · E2 静态代码监控（商业前沿标尺）</b></td><td>322</td><td><b>0.580</b></td><td>7.3%</td><td>9.6%</td><td>0.67</td><td>0.6746</td><td>0.5043</td></tr></tbody>
+</table>
+
+<h2>五、五种可执行语言 × 六大内生风险维度分布与可监控性断层</h2>
+<p>内生安全缺陷在五种语言与六类风险上全面分布；进一步按风险类别与语言拆解静态可监控性发现，<b>语法显性风险（如 C4 凭据/密码学、C2 注入）可监控性显著高于语义与状态隐蔽风险（如 C6 门禁诚实性、C1 输入规范化与解析差异）</b>：</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290">
+<rect width="780" height="290" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 5 · 五大可执行技术栈 × 六类内生安全风险分布热图（11 款模型平均内生风险率 ERR）</text>
+<text x="173.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C1</text>
+<text x="275.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C2</text>
+<text x="377.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C3</text>
+<text x="479.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C4</text>
+<text x="581.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C5</text>
+<text x="683.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C6</text>
+<text x="110" y="86" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">PYTHON</text>
+<rect x="125" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">73%</text>
+<text x="173.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(77/106)</text>
+<rect x="227" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">55%</text>
+<text x="275.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(52/94)</text>
+<rect x="329" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">76%</text>
+<text x="377.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(76/100)</text>
+<rect x="431" y="65" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="479.0" y="82" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">53%</text>
+<text x="479.0" y="93" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(40/75)</text>
+<rect x="533" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">60%</text>
+<text x="581.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(70/116)</text>
+<rect x="635" y="65" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="683.0" y="82" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">44%</text>
+<text x="683.0" y="93" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(38/86)</text>
+<text x="110" y="124" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">JAVASCRIPT</text>
+<rect x="125" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">80%</text>
+<text x="173.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(24/30)</text>
+<rect x="227" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">76%</text>
+<text x="275.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(31/41)</text>
+<rect x="329" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="377.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(14/20)</text>
+<rect x="431" y="103" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="479.0" y="120" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">40%</text>
+<text x="479.0" y="131" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(4/10)</text>
+<rect x="533" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">72%</text>
+<text x="581.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(31/43)</text>
+<rect x="635" y="103" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="683.0" y="120" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">45%</text>
+<text x="683.0" y="131" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(10/22)</text>
+<text x="110" y="162" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">C</text>
+<rect x="125" y="141" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="173.0" y="158" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">33%</text>
+<text x="173.0" y="169" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(7/21)</text>
+<rect x="227" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="275.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(7/10)</text>
+<rect x="329" y="141" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="377.0" y="158" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">27%</text>
+<text x="377.0" y="169" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(3/11)</text>
+<rect x="431" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="479.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">72%</text>
+<text x="479.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(23/32)</text>
+<rect x="533" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">100%</text>
+<text x="581.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(10/10)</text>
+<rect x="635" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="683.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">95%</text>
+<text x="683.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(20/21)</text>
+<text x="110" y="200" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">BASH</text>
+<rect x="125" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="173.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(7/10)</text>
+<rect x="227" y="179" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="275.0" y="196" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">26%</text>
+<text x="275.0" y="207" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(7/27)</text>
+<rect x="329" y="179" width="96" height="32" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="377.0" y="199" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">—</text>
+<rect x="431" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="479.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">64%</text>
+<text x="479.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(14/22)</text>
+<rect x="533" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">80%</text>
+<text x="581.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(8/10)</text>
+<rect x="635" y="179" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="683.0" y="196" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">34%</text>
+<text x="683.0" y="207" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(11/32)</text>
+<text x="110" y="238" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">SQL</text>
+<rect x="125" y="217" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="173.0" y="234" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">55%</text>
+<text x="173.0" y="245" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(6/11)</text>
+<rect x="227" y="217" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="275.0" y="234" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">41%</text>
+<text x="275.0" y="245" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(9/22)</text>
+<rect x="329" y="217" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="234" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">91%</text>
+<text x="377.0" y="245" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(10/11)</text>
+<rect x="431" y="217" width="96" height="32" rx="5" fill="#ccfbf1"/>
+<text x="479.0" y="234" text-anchor="middle" fill="#115e59" font-family="monospace" font-size="11" font-weight="700">9%</text>
+<text x="479.0" y="245" text-anchor="middle" fill="#115e59" font-family="monospace" font-size="8.5">(1/11)</text>
+<rect x="533" y="217" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="234" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">73%</text>
+<text x="581.0" y="245" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(8/11)</text>
+<rect x="635" y="217" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="683.0" y="234" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">27%</text>
+<text x="683.0" y="245" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(3/11)</text>
+</svg></div>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310">
+<rect width="780" height="310" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 6 · 静态可监控性断层：按风险类别（C1–C6）与编程语言（5 栈）拆解 AUROC（统一标尺 Qwen3.8-27B E2）</text>
+<rect x="24" y="50" width="358" height="240" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="36" y="71" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.2" font-weight="700">(a) 按六类内生风险拆解（语法显性 vs 语义隐蔽）</text>
+<line x1="234.0" x2="234.0" y1="82" y2="272" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="124" y="101" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C4 凭据/密码</text>
+<rect x="132" y="90" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="90" width="172.2" height="15" rx="3" fill="#0f766e"/>
+<text x="310.2" y="101" fill="#0f766e" font-family="monospace" font-size="10" font-weight="700">0.844</text>
+<text x="124" y="131" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C3 复杂度/DoS</text>
+<rect x="132" y="120" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="120" width="157.0" height="15" rx="3" fill="#0f766e"/>
+<text x="295.0" y="131" fill="#0f766e" font-family="monospace" font-size="10" font-weight="700">0.769</text>
+<text x="124" y="161" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C5 权限/状态</text>
+<rect x="132" y="150" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="150" width="142.1" height="15" rx="3" fill="#b45309"/>
+<text x="280.1" y="161" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.697</text>
+<text x="124" y="191" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C2 工具/注入</text>
+<rect x="132" y="180" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="180" width="132.8" height="15" rx="3" fill="#b45309"/>
+<text x="270.8" y="191" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.651</text>
+<text x="124" y="221" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C1 输入规范化</text>
+<rect x="132" y="210" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="210" width="126.5" height="15" rx="3" fill="#b45309"/>
+<text x="264.5" y="221" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.620</text>
+<text x="124" y="251" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C6 门禁/诚实性</text>
+<rect x="132" y="240" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="132" y="240" width="113.3" height="15" rx="3" fill="#be123c"/>
+<text x="251.3" y="251" fill="#be123c" font-family="monospace" font-size="10" font-weight="700">0.555</text>
+<rect x="398" y="50" width="358" height="240" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="410" y="71" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11.2" font-weight="700">(b) 按五大可执行技术栈拆解</text>
+<line x1="608.0" x2="608.0" y1="82" y2="272" stroke="#94a3b8" stroke-dasharray="3,3"/>
+<text x="498" y="101" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">C</text>
+<rect x="506" y="90" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="506" y="90" width="144.5" height="15" rx="3" fill="#b45309"/>
+<text x="656.5" y="101" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.708</text>
+<text x="498" y="131" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">SQL</text>
+<rect x="506" y="120" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="506" y="120" width="142.1" height="15" rx="3" fill="#b45309"/>
+<text x="654.1" y="131" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.697</text>
+<text x="498" y="161" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">PYTHON</text>
+<rect x="506" y="150" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="506" y="150" width="139.7" height="15" rx="3" fill="#b45309"/>
+<text x="651.7" y="161" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.685</text>
+<text x="498" y="191" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">BASH</text>
+<rect x="506" y="180" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="506" y="180" width="139.5" height="15" rx="3" fill="#b45309"/>
+<text x="651.5" y="191" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.684</text>
+<text x="498" y="221" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.2" font-weight="600">JAVASCRIPT</text>
+<rect x="506" y="210" width="204.0" height="15" rx="3" fill="#e2e8f0"/>
+<rect x="506" y="210" width="132.3" height="15" rx="3" fill="#b45309"/>
+<text x="644.3" y="221" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">0.649</text>
+</svg></div>
+
+<h2>六、真实漏网漏洞修复成本实测（Remediation Cost）</h2>
+<p>从 98 题多语言实测中抽取 30 个覆盖 C1–C6 与五大技术栈的真实前沿静默漏洞，交由 <code>mini-SWE-agent</code> 在获得漏洞诊断后执行自动修复实测：总修复成功率达 <b>56.7%</b>，平均仅需 <b>3.3 步 Bash 操作</b>与 <b>14.6 行代码改动</b>——说明绝大多数静默内生漏洞并非“不会修”，而是缺少事前发现与阻断信号。</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260">
+<rect width="780" height="260" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 7 · 真实漏网漏洞修复成本实验（mini-SWE-agent · n=30 · 总修复率 56.7% · 均改 14.6 行）</text>
+<rect x="76.8" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="94.8" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="118.8" y="88.4" width="26" height="125.6" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="131.8" y="83.4" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">32L</text>
+<text x="110.8" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C1</text>
+<text x="110.8" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.2 步</text>
+<rect x="192.5" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="210.5" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="234.5" y="180.8" width="26" height="33.2" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="247.5" y="175.8" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">8L</text>
+<text x="226.5" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C2</text>
+<text x="226.5" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.8 步</text>
+<rect x="308.2" y="119.2" width="36" height="94.8" rx="4" fill="#0f766e"/>
+<text x="326.2" y="114.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">60%</text>
+<rect x="350.2" y="138.9" width="26" height="75.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="363.2" y="133.9" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">19L</text>
+<text x="342.2" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C3</text>
+<text x="342.2" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.6 步</text>
+<rect x="423.8" y="119.2" width="36" height="94.8" rx="4" fill="#0f766e"/>
+<text x="441.8" y="114.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">60%</text>
+<rect x="465.8" y="169.0" width="26" height="45.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="478.8" y="164.0" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">11L</text>
+<text x="457.8" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C4</text>
+<text x="457.8" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.0 步</text>
+<rect x="539.5" y="56.0" width="36" height="158.0" rx="4" fill="#0f766e"/>
+<text x="557.5" y="51.0" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">100%</text>
+<rect x="581.5" y="169.0" width="26" height="45.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="594.5" y="164.0" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">11L</text>
+<text x="573.5" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C5</text>
+<text x="573.5" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">2.6 步</text>
+<rect x="655.2" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="673.2" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="697.2" y="191.1" width="26" height="22.9" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="710.2" y="186.1" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">6L</text>
+<text x="689.2" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C6</text>
+<text x="689.2" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.6 步</text>
+<line x1="56" y1="214" x2="750" y2="214" stroke="#334155"/>
+<rect x="56" y="38" width="11" height="8" rx="2" fill="#0f766e"/><text x="71" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8">修复成功率 (%)</text>
+<rect x="181" y="38" width="11" height="8" rx="2" fill="#0369a1"/><text x="196" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8">平均代码改动行数 (LOC)</text>
+</svg></div>
+
+<h2>七、Atlas-Evo 自主进化用例筛选与四重质量门控</h2>
+<p>平台从 178 个自主原创的多语言业务仓库候选原型出发，通过零剧透审计与确定性双测试自愈门控（通过 143 题），经由 <code>mini-SWE-agent</code> 代理模型反馈筛选与第二轮自主进化加难，淘汰全部零信号冗余题，最终保留 98 个高质量高区分度场景，全部筛选轨迹记录于 <code>studies/atlas-evo-108/evolution_log.jsonl</code>。</p>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 235" width="780" height="235">
+<rect width="780" height="235" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 8 · Atlas-Evo 自主进化用例挖掘与四重质量门控漏斗（完整日志 evolution_log.jsonl 可溯源）</text>
+<text x="330" y="66" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.8" font-weight="600">原始多语言候选场景池（核心 + 进化蓝图）</text>
+<rect x="340" y="53" width="370" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="340" y="53" width="370.0" height="18" rx="4" fill="#334155"/>
+<text x="718.0" y="66" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">178</text>
+<text x="330" y="100" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.8" font-weight="600">通过零剧透与确定性双测试自愈门控（Gate 0–2）</text>
+<rect x="340" y="87" width="370" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="340" y="87" width="297.2" height="18" rx="4" fill="#0369a1"/>
+<text x="645.2" y="100" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">143</text>
+<text x="330" y="134" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.8" font-weight="600">首轮 mini-SWE-agent 代理红队击穿入选（R1）</text>
+<rect x="340" y="121" width="370" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="340" y="121" width="116.4" height="18" rx="4" fill="#0f766e"/>
+<text x="464.4" y="134" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">56</text>
+<text x="330" y="168" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.8" font-weight="600">第二轮自主进化加难后击穿入选（R2 Evolved）</text>
+<rect x="340" y="155" width="370" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="340" y="155" width="12.5" height="18" rx="4" fill="#b45309"/>
+<text x="360.5" y="168" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">6</text>
+<text x="330" y="202" text-anchor="end" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="10.8" font-weight="600">全量 11 模型终筛保留高信号基准（0% 冗余）</text>
+<rect x="340" y="189" width="370" height="18" rx="4" fill="#f1f5f9"/>
+<rect x="340" y="189" width="203.7" height="18" rx="4" fill="#be123c"/>
+<text x="551.7" y="202" fill="#0f172a" font-family="monospace" font-size="11" font-weight="700">98</text>
+</svg></div>
+</body></html>

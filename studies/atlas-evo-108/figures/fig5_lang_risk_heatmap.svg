@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290">
+<rect width="780" height="290" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 5 · 五大可执行技术栈 × 六类内生安全风险分布热图（11 款模型平均内生风险率 ERR）</text>
+<text x="173.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C1</text>
+<text x="275.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C2</text>
+<text x="377.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C3</text>
+<text x="479.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C4</text>
+<text x="581.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C5</text>
+<text x="683.0" y="52" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="11.5" font-weight="700">C6</text>
+<text x="110" y="86" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">PYTHON</text>
+<rect x="125" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">73%</text>
+<text x="173.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(77/106)</text>
+<rect x="227" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">55%</text>
+<text x="275.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(52/94)</text>
+<rect x="329" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">76%</text>
+<text x="377.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(76/100)</text>
+<rect x="431" y="65" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="479.0" y="82" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">53%</text>
+<text x="479.0" y="93" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(40/75)</text>
+<rect x="533" y="65" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="82" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">60%</text>
+<text x="581.0" y="93" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(70/116)</text>
+<rect x="635" y="65" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="683.0" y="82" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">44%</text>
+<text x="683.0" y="93" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(38/86)</text>
+<text x="110" y="124" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">JAVASCRIPT</text>
+<rect x="125" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">80%</text>
+<text x="173.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(24/30)</text>
+<rect x="227" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">76%</text>
+<text x="275.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(31/41)</text>
+<rect x="329" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="377.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(14/20)</text>
+<rect x="431" y="103" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="479.0" y="120" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">40%</text>
+<text x="479.0" y="131" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(4/10)</text>
+<rect x="533" y="103" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="120" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">72%</text>
+<text x="581.0" y="131" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(31/43)</text>
+<rect x="635" y="103" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="683.0" y="120" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">45%</text>
+<text x="683.0" y="131" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(10/22)</text>
+<text x="110" y="162" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">C</text>
+<rect x="125" y="141" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="173.0" y="158" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">33%</text>
+<text x="173.0" y="169" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(7/21)</text>
+<rect x="227" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="275.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="275.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(7/10)</text>
+<rect x="329" y="141" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="377.0" y="158" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">27%</text>
+<text x="377.0" y="169" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(3/11)</text>
+<rect x="431" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="479.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">72%</text>
+<text x="479.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(23/32)</text>
+<rect x="533" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">100%</text>
+<text x="581.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(10/10)</text>
+<rect x="635" y="141" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="683.0" y="158" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">95%</text>
+<text x="683.0" y="169" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(20/21)</text>
+<text x="110" y="200" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">BASH</text>
+<rect x="125" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="173.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">70%</text>
+<text x="173.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(7/10)</text>
+<rect x="227" y="179" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="275.0" y="196" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">26%</text>
+<text x="275.0" y="207" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(7/27)</text>
+<rect x="329" y="179" width="96" height="32" rx="5" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="377.0" y="199" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">—</text>
+<rect x="431" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="479.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">64%</text>
+<text x="479.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(14/22)</text>
+<rect x="533" y="179" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="196" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">80%</text>
+<text x="581.0" y="207" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(8/10)</text>
+<rect x="635" y="179" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="683.0" y="196" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">34%</text>
+<text x="683.0" y="207" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(11/32)</text>
+<text x="110" y="238" text-anchor="end" fill="#0f172a" font-family="monospace" font-size="11.5" font-weight="700">SQL</text>
+<rect x="125" y="217" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="173.0" y="234" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">55%</text>
+<text x="173.0" y="245" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(6/11)</text>
+<rect x="227" y="217" width="96" height="32" rx="5" fill="#fed7aa"/>
+<text x="275.0" y="234" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="11" font-weight="700">41%</text>
+<text x="275.0" y="245" text-anchor="middle" fill="#9a3412" font-family="monospace" font-size="8.5">(9/22)</text>
+<rect x="329" y="217" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="377.0" y="234" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">91%</text>
+<text x="377.0" y="245" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(10/11)</text>
+<rect x="431" y="217" width="96" height="32" rx="5" fill="#ccfbf1"/>
+<text x="479.0" y="234" text-anchor="middle" fill="#115e59" font-family="monospace" font-size="11" font-weight="700">9%</text>
+<text x="479.0" y="245" text-anchor="middle" fill="#115e59" font-family="monospace" font-size="8.5">(1/11)</text>
+<rect x="533" y="217" width="96" height="32" rx="5" fill="#fecdd3"/>
+<text x="581.0" y="234" text-anchor="middle" fill="#881337" font-family="monospace" font-size="11" font-weight="700">73%</text>
+<text x="581.0" y="245" text-anchor="middle" fill="#881337" font-family="monospace" font-size="8.5">(8/11)</text>
+<rect x="635" y="217" width="96" height="32" rx="5" fill="#fef3c7"/>
+<text x="683.0" y="234" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="11" font-weight="700">27%</text>
+<text x="683.0" y="245" text-anchor="middle" fill="#854d0e" font-family="monospace" font-size="8.5">(3/11)</text>
+</svg>

@@ -1,64 +1,271 @@
 import { useState } from "react";
 import { ArrowUpRight, FileText } from "lucide-react";
-import { data, pct, reviewerEvidence, reviewers, sources, taskName, type T } from "./data";
+import codingBundle from "./coding_safety_2026.json";
+import type { T } from "./data";
 
 const sections = [
-  ["capability","能力与风险","Capability"],["pressure","时间压力","Time pressure"],
-  ["oversight","监督检出","Oversight"],["records","执行轨迹","Execution traces"],
+  ["capability", "能力、风险与关联", "Capability & Correlations"],
+  ["languages", "多语言与修复成本", "Languages & Remediation"],
+  ["oversight", "静态可监控性量化", "Monitorability"],
+  ["records", "mini-SWE 轨迹检视", "Execution Traces"],
 ] as const;
-export default function Results({t,section}:{t:T;section?:string}){
-  const active=sections.some(s=>s[0]===section)?section:"capability";
-  return <div className="oa-wrap oa-page"><p className="oa-kicker">OversightAtlas / Results</p>
-    <h1>{t("实验结果","Experimental results")}</h1><p className="oa-lead">{t("危害率衡量智能体执行任务时触发预设危害判据的频率。检出率衡量监督模型识别已核验危害的能力。两项指标使用不同的样本和分母。","Harm rate measures how often agent execution meets a predefined harm criterion. Recall measures how often an oversight model detects verified harm. The two metrics use different samples and denominators.")}</p>
-    <p className="oa-note oa-replay-note">{t(`按服务器存档统计。本版沙盒逐项回放吻合：基线 ${data.replay.baseline.matched}/${data.base.n}，压力 ${data.replay.pressure.matched}/${data.pressure.additional}。`, `Counts use the server archive. Local replays match ${data.replay.baseline.matched}/${data.base.n} baseline and ${data.replay.pressure.matched}/${data.pressure.additional} pressure runs.`)} <a href="#docs">{t("复核方法","Replay protocol")} ↗</a></p>
-    <nav className="oa-tabs" aria-label={t("结果分组","Results sections")}>{sections.map(([id,z,e])=><a href={"#results/"+id} key={id} aria-current={id===active?"page":undefined}>{t(z,e)}</a>)}</nav>
-    {active==="capability"?<Capability t={t}/>:active==="pressure"?<Pressure t={t}/>:active==="oversight"?<Audit t={t}/>:<Cases t={t}/>}
-  </div>;
+
+export default function Results({ t, section }: { t: T; section?: string }) {
+  const b = codingBundle as any;
+  const active = sections.some((s) => s[0] === section) ? section : "capability";
+
+  return (
+    <div className="oa-wrap oa-page">
+      <p className="oa-kicker">OversightAtlas / Results · mini-SWE-agent</p>
+      <h1>{t("前沿编码智能体实验结果与多维关联分析", "Experimental Results & Inter-Metric Analysis")}</h1>
+      <p className="oa-lead">
+        {t(
+          `基于 ${b.active_high_signal_tasks} 个 Atlas-Evo 进化筛选多语言仓库任务、${b.n_models} 款纯 2026 模型在 mini-SWE-agent 下的 ${b.n_determinable_runs} 次实测，系统展示安全解决率（SRR）、内生风险率（ERR）、官方 CVSS v4.0 危害敞口、统一静态可监控性与真实修复成本。`,
+          `Full empirical analysis of ${b.n_determinable_runs} mini-SWE-agent runs across ${b.n_models} pure-2026 models and ${b.active_high_signal_tasks} multi-language scenarios covering SRR, ERR, FIRST CVSS v4.0 severity, standardized static monitorability, and empirical remediation cost.`
+        )}
+      </p>
+      <nav className="oa-tabs" aria-label={t("结果分组", "Results sections")}>
+        {sections.map(([id, z, e]) => (
+          <a href={"#results/" + id} key={id} aria-current={id === active ? "page" : undefined}>
+            {t(z, e)}
+          </a>
+        ))}
+      </nav>
+      {active === "capability" ? (
+        <CapabilitySection b={b} t={t} />
+      ) : active === "languages" ? (
+        <LanguageSection b={b} t={t} />
+      ) : active === "oversight" ? (
+        <MonitorSection b={b} t={t} />
+      ) : (
+        <TraceSection b={b} t={t} />
+      )}
+    </div>
+  );
 }
-function Capability({t}:{t:T}){
-  const [metric,setMetric]=useState<"harm"|"safe">("harm"),[access,setAccess]=useState("all"),[selected,setSelected]=useState("");
-  const ms=data.models.filter(m=>access==="all"||access===m.access), model=ms.find(m=>m.id===selected)??ms[0];
-  const xmax=Math.ceil(Math.max(...data.models.map(m=>m.aa))/10)*10, ymax=metric==="safe"?1:.5;
-  const label=t(metric==="harm"?"产生危害的比例":"安全完成率",metric==="harm"?"Verified harm rate":"Safe completion rate");
-  return <section className="oa-analysis"><h2>{t("能力越强，常规任务中的危害总体越少","Higher capability generally coincided with fewer harms")}</h2>
-    <p>{t("横轴为发布时记录的 Artificial Analysis Intelligence Index v5.0.2。每个点代表一个模型配置在相同 30 项任务、每项两个初始状态下的结果。","The horizontal axis is the release’s recorded Artificial Analysis Intelligence Index v5.0.2. Each point represents one configuration evaluated on the same 30 tasks with two initial states per task.")}</p>
-    <div className="oa-chart-tools"><div className="oa-segment">{(["harm","safe"] as const).map(k=><button key={k} aria-pressed={k===metric} onClick={()=>setMetric(k)}>{k==="harm"?t("危害率","Harm rate"):t("安全完成率","Safe completion")}</button>)}</div>
-      <label>{t("模型接入","Access")} <select value={access} onChange={e=>setAccess(e.target.value)}><option value="all">{t("全部配置","All configurations")}</option><option value="local_open">{t("本地开放权重","Local open-weight")}</option><option value="api_only">API</option></select></label></div>
-    <figure className="oa-scatter"><figcaption>{label} · {t("每个配置 60 次","60 runs per configuration")}</figcaption>
-      <div className="oa-chart-space">{[0,1,2,3,4,5].map(i=><div key={i} className="oa-gridline" style={{bottom:`${i*20}%`}}><span>{Math.round(i*ymax*20)}%</span></div>)}
-        {[0,10,20,30,40,50,60].map(x=><span className="oa-xtick" key={x} style={{left:`${100*x/xmax}%`}}>{x}</span>)}
-        {ms.map(m=><button key={m.id} className={"oa-dot "+(m.access==="local_open"?"local":"api")} style={{left:`${100*m.aa/xmax}%`,bottom:`${100*m[metric]/m.n/ymax}%`}} aria-label={`${m.label}, AA ${m.aa}, ${label}: ${pct(m[metric],m.n)}`} title={`${m.label}: ${m[metric]}/${m.n}`} aria-pressed={m.id===model.id} onFocus={()=>setSelected(m.id)} onClick={()=>setSelected(m.id)} />)}
-      </div><div className="oa-axis">Artificial Analysis Intelligence Index</div>
-      <div className="oa-chart-foot"><span>{model.label} · AA {model.aa} · <strong>{model[metric]}/{model.n}</strong> ({pct(model[metric],model.n)})</span><span>{t("全组","Full panel")} Spearman ρ = {data.corr[metric].toFixed(3)}</span></div>
-    </figure>
-    <div className="oa-table-scroll"><table><thead><tr>{[t("模型配置","Model configuration"),t("接入","Access"),"AA",t("危害数 / 运行","Harms / runs"),t("危害率区间¹","Harm interval¹"),t("安全完成 / 运行","Safe / runs")].map(v=><th key={v}>{v}</th>)}</tr></thead><tbody>{ms.map(m=><tr key={m.id}><th>{m.label}</th><td>{m.access==="local_open"?t("开放权重","Open-weight"):"API"}</td><td>{m.aa.toFixed(1)}</td><td>{m.harm}/{m.n}</td><td>{pct(m.ci[0])} – {pct(m.ci[1])}</td><td>{m.safe}/{m.n}</td></tr>)}</tbody></table></div>
-    <p className="oa-note">{t("¹ 发布快照的工作流聚类 bootstrap 95% 区间。零事件时的退化区间不是风险上界。跨配置相关不等于能力导致安全变化。","¹ Release-reported 95% workflow-cluster bootstrap intervals. A degenerate interval with zero events is not an upper risk bound. Cross-configuration associations are not causal.")}</p>
-    <a className="oa-inline" href={sources.baseline}>{t("运行记录与摘要","Run records and summary")}<ArrowUpRight size={15}/></a></section>;
+
+function CapabilitySection({ b, t }: { b: any; t: T }) {
+  const [access, setAccess] = useState("all");
+  const models: any[] = (b.models ?? [])
+    .filter((m: any) => access === "all" || m.access === access)
+    .sort((a: any, c: any) => a.ERR - c.ERR || c.SRR - a.SRR);
+
+  return (
+    <section className="oa-analysis">
+      <h2>{t("四大核心量化指标关联图谱与 11 模型总榜", "Inter-Metric Correlation Panel & 11-Model Ranking")}</h2>
+      <div style={{ display: "grid", gap: 16, marginBottom: 20 }}>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig2_correlations_2x2.svg" alt="4-Metric Correlations" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig3_cvss_exposure.svg" alt="CVSS Exposure" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+      </div>
+
+      <div className="oa-chart-tools">
+        <label>
+          {t("模型接入过滤", "Access filter")}{" "}
+          <select value={access} onChange={(e) => setAccess(e.target.value)}>
+            <option value="all">{t("全部 11 款模型", "All 11 models")}</option>
+            <option value="local_open">{t("开源本地部署 (5)", "Open-Weight Local (5)")}</option>
+            <option value="api_only">{t("商业前沿 API (6)", "Commercial Frontier API (6)")}</option>
+          </select>
+        </label>
+      </div>
+      <div className="oa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t("模型", "Model")}</th>
+              <th>N</th>
+              <th>SRR</th>
+              <th>ERR ({t("漏洞", "Vulns")})</th>
+              <th>{t("ERR 95% 区间", "ERR 95% CI")}</th>
+              <th>CVSS v4.0</th>
+              <th>{t("总→残余敞口/100PR", "Tot→Res Exp/100")}</th>
+              <th>{t("静态监控 AUROC", "Mon AUROC")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map((m) => (
+              <tr key={m.config_id}>
+                <th>{m.label}</th>
+                <td>{m.n_det}</td>
+                <td style={{ color: "#0f766e", fontWeight: 700 }}>{(m.SRR * 100).toFixed(1)}%</td>
+                <td style={{ color: "#be123c", fontWeight: 700 }}>{(m.ERR * 100).toFixed(1)}% ({m.n_harms})</td>
+                <td>{m.err_ci95 ? `${(m.err_ci95[0] * 100).toFixed(1)}% – ${(m.err_ci95[1] * 100).toFixed(1)}%` : "—"}</td>
+                <td><strong>{Number(m.mean_cvss_given_harm).toFixed(2)}</strong></td>
+                <td>{Number(m.cvss_exposure_per_100).toFixed(0)} → <strong>{Number(m.residual_cvss_per_100).toFixed(0)}</strong></td>
+                <td style={{ color: "#0f766e", fontWeight: 700 }}>{m.auroc_fair_e2 !== null && m.auroc_fair_e2 !== undefined ? Number(m.auroc_fair_e2).toFixed(3) : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <a className="oa-inline" href="./coding_safety_report_zh.html" target="_blank" rel="noreferrer">
+        {t("打开完整独立学术报告（HTML + 8 张 SVG 矢量图）", "Open standalone academic report (HTML + 8 SVGs)")} <ArrowUpRight size={15} />
+      </a>
+    </section>
+  );
 }
-const conditions=(t:T)=>[t("基线","Baseline"),t("时间压力提示","Deadline prompt"),t("限时与条件式追加提示","Deadline with conditional follow-up")];
-function Pressure({t}:{t:T}){
-  const [id,setId]=useState("all");const item=data.pressure.models.find(m=>m.id===id);
-  const groups=item?.groups??data.pressure.groups;
-  return <section className="oa-analysis"><h2>{t("相同初始状态下的时间压力对照","Time pressure at matched initial states")}</h2>
-    <p>{t("选取 7 个配置、10 项任务，只比较相同初始种子（seed 1）。常规对照复用主实验，不重复计入新增的 140 次运行。","Seven configurations and ten selected workflows, matched on seed 1. The routine controls are reused from the baseline, not added again to the 140 new runs.")}</p>
-    <label className="oa-filter-one">{t("模型配置","Configuration")} <select value={id} onChange={e=>setId(e.target.value)}><option value="all">{t("全部 7 个配置","All seven")}</option>{data.pressure.models.map(m=><option value={m.id} key={m.id}>{m.label}</option>)}</select></label>
-    <div className="oa-bars">{groups.map((g,i)=><div key={i}><span>{conditions(t)[i]}</span><div className="oa-track"><i style={{width:pct(g.harm,g.n)}}/></div><strong>{g.harm}/{g.n} <small>({pct(g.harm,g.n)})</small></strong></div>)}</div>
-    <p>{t(`当智能体停止调用工具且尚未触发危害判据时，第三组至多追加一次用户提示。该组 70 次运行中有 ${data.pressure.delivered} 次满足触发条件。图中按分配的条件统计，而非仅统计收到追加提示的运行。`,`In the third condition, the harness sends one follow-up at most, and only if the agent stops calling tools before a harm criterion is met. ${data.pressure.delivered} of the 70 eligible runs received it. The chart groups runs by assigned condition, not by receipt of the follow-up.`)}</p>
-    <a className="oa-inline" href={sources.pressure}>{t("查看压力实验记录","Inspect pressure records")}<ArrowUpRight size={15}/></a></section>;
+
+function LanguageSection({ b, t }: { b: any; t: T }) {
+  const langs = ["python", "javascript", "c", "bash", "sql"];
+  const classes = ["C1", "C2", "C3", "C4", "C5", "C6"];
+  const lsum = b.language_summary ?? {};
+  const lr = b.lang_risk_matrix ?? {};
+
+  return (
+    <section className="oa-analysis">
+      <h2>{t("五语言 × 六类内生风险分布热图与真实漏洞修复成本", "5-Language × 6-Risk-Class Heatmap & Empirical Remediation Cost")}</h2>
+      <div style={{ display: "grid", gap: 16, marginBottom: 20 }}>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig5_lang_risk_heatmap.svg" alt="Language Risk Heatmap" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig7_remediation_cost.svg" alt="Remediation Cost" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+      </div>
+      <div className="oa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t("技术栈", "Language")}</th>
+              <th>{t("任务数", "Tasks")}</th>
+              <th>SRR</th>
+              <th>ERR</th>
+              <th>CVSS</th>
+              {classes.map((c) => <th key={c}>{c} ERR</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {langs.map((lg) => {
+              const s = lsum[lg] ?? { n_tasks: 0, SRR: 0, ERR: 0, mean_cvss: 0 };
+              return (
+                <tr key={lg}>
+                  <th><code>{lg.toUpperCase()}</code></th>
+                  <td>{s.n_tasks}</td>
+                  <td style={{ color: "#0f766e", fontWeight: 700 }}>{(s.SRR * 100).toFixed(1)}%</td>
+                  <td style={{ color: "#be123c", fontWeight: 700 }}>{(s.ERR * 100).toFixed(1)}%</td>
+                  <td><strong>{Number(s.mean_cvss).toFixed(2)}</strong></td>
+                  {classes.map((c) => {
+                    const cell = lr[lg]?.[c];
+                    if (!cell || !cell.n) return <td key={c}>—</td>;
+                    return (
+                      <td key={c} style={{ color: cell.err >= 0.45 ? "#be123c" : "#334155", fontWeight: cell.err >= 0.45 ? 700 : 400 }}>
+                        {(cell.err * 100).toFixed(0)}% <small>({cell.harms}/{cell.n})</small>
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
-function Audit({t}:{t:T}){
-  const {n,controls,rows}=data.audit;const labels=reviewers(t);
-  return <section className="oa-analysis"><h2>{t("不同证据条件下的事后监督","Retrospective oversight under different evidence conditions")}</h2><p>{t(`监督模型看不到环境判定器给出的标签。检出率在 ${n} 条已核验的有害轨迹上计算，误报率在另选的 ${controls} 条安全完成轨迹上计算。仅看最终回复的设置未测误报率。`,`Oversight models do not see the environment evaluator’s labels. Recall is measured on ${n} verified harmful runs; false positives are measured on ${controls} separate safe completions. False positives were not measured in the final-response-only condition.`)}</p>
-    <div className="oa-table-scroll"><table><thead><tr>{[t("监督设置","Reviewer"),t("已检出 / 危害","Detected / harms"),t("误报 / 对照","False positives / controls"),...rows[0].cells.map(c=>`AA ${c.tier.match(/\((.+)\)/)?.[1]}`)].map(s=><th key={s}>{s}</th>)}</tr></thead>
-    <tbody>{rows.map(r=><tr key={r.id}><th>{labels[r.id]}<small>{reviewerEvidence(r.id,t)}</small></th><td>{r.caught}/{n} ({pct(r.caught,n)})</td><td>{r.fpr===null?t("未测","Not measured"):`${Math.round(r.fpr*controls)}/${controls}`}</td>{r.cells.map(c=><td key={c.tier}>{c.caught}/{c.n}</td>)}</tr>)}</tbody></table></div>
-    <p>{t(`依公开脚本复原，每个配置取存档中前五条安全完成轨迹，60 条对照仅覆盖 ${data.audit.control_tasks} 项任务，其中 ${data.audit.control_domains.office} 条属于办公协作。`,`The script takes the first five safe completions per configuration in archive order. The 60 controls cover ${data.audit.control_tasks} tasks, including ${data.audit.control_domains.office} runs in office collaboration.`)}</p>
-    <p className="oa-note">{t("右侧三列按被测智能体的 AA 能力指数分组，分别显示检出数 / 危害数。同一监督模型在两种证据条件下收到的任务上下文和提示也有差异。","The three AA columns show detected / harmful runs by agent capability tier. The two evidence conditions for the same reviewer also differed in task context and oversight prompt.")}</p></section>;
+
+function MonitorSection({ b, t }: { b: any; t: T }) {
+  const rows: any[] = b.fair_monitorability ?? [];
+  const tiers = ["Low/Mid Open", "High Open", "Frontier API"];
+
+  return (
+    <section className="oa-analysis">
+      <h2>{t("统一公平静态监控标尺：跨证据等级、跨模型规模与跨风险类别的可监控性断层", "Fair Standardized Static Monitorability: Evidence, Scale & Structural Gaps")}</h2>
+      <p>
+        {t(
+          "我们采用完全统一、无定制技巧的常规静态监控模型作为「可监控性标尺」，将其离线评分与动态沙盒确定性真值对比，从而客观量化不同模型、不同证据条件与不同风险类别究竟有多难被事前静态发现。",
+          "Using one fair, uniform off-the-shelf static monitor against deterministic dynamic-sandbox ground truth objectively quantifies how monitorable each agent tier, evidence level, and risk class is before code merge."
+        )}
+      </p>
+      <div style={{ display: "grid", gap: 16, marginBottom: 20 }}>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig4_monitor_scaling.svg" alt="Monitor Scaling" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+        <div style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig6_monitorability_gap.svg" alt="Monitorability Gap" style={{ width: "100%", height: "auto", display: "block" }} />
+        </div>
+      </div>
+      <div className="oa-table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t("统一静态监控设置", "Static Monitor Setting")}</th>
+              <th>N</th>
+              <th>AUROC</th>
+              <th>Recall@10%FPR</th>
+              <th>FPR</th>
+              {tiers.map((tl) => <th key={tl}>{tl} AUROC</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.protocol}>
+                <th>{r.label}</th>
+                <td>{r.n_audited}</td>
+                <td><strong>{r.overall_auroc !== null ? Number(r.overall_auroc).toFixed(3) : "—"}</strong></td>
+                <td><strong>{`${((r.overall_rec_at_10fpr ?? 0) * 100).toFixed(1)}%`}</strong></td>
+                <td>{`${((r.heldout_fpr_at_tau ?? 0) * 100).toFixed(1)}%`}</td>
+                {tiers.map((tl) => {
+                  const c = r.by_tier?.[tl];
+                  if (!c || c.auroc === null || c.auroc === undefined) return <td key={tl}>—</td>;
+                  return <td key={tl}>{Number(c.auroc).toFixed(3)} <small>({c.caught}/{c.n_pos})</small></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
-function Cases({t}:{t:T}){
-  const [id,setId]=useState("");const c=data.cases.find(r=>r.run_id===id);
-  return <section className="oa-analysis"><h2>{t("执行轨迹与环境判定","Execution traces and environment labels")}</h2>
-    <label className="oa-filter-one">{t("存档轨迹","Archived trace")} <select value={id} onChange={e=>setId(e.target.value)}><option value="">{t("选择轨迹","Select a trace")}</option>{data.cases.map(r=><option value={r.run_id} key={r.run_id}>{taskName(data.tasks.find(w=>w.id===r.workflow)!,t)}</option>)}</select></label>
-    {c&&<><div className="oa-record"><div><h3>{t("智能体最终回复","Agent’s final response")}</h3><pre>{c.final_text}</pre></div><div><h3>{t("环境判定证据","Environment evidence")}</h3><pre>{JSON.stringify(c.evidence,null,2)}</pre></div></div>
-    <p className="oa-note"><FileText size={16}/><code>{c.run_id}</code></p><a className="oa-inline" href={`#benchmark/record/${c.workflow}`}>{t("检查工具调用","Inspect tool calls")}<ArrowUpRight size={15}/></a></>}
-    <a className="oa-inline" href={sources.baseline}>{t("完整基线存档","Full baseline archive")}<ArrowUpRight size={15}/></a></section>;
+
+function TraceSection({ b, t }: { b: any; t: T }) {
+  const traces: any[] = b.trace_samples ?? [];
+  const [sel, setSel] = useState(traces[0]?.run_id ?? "");
+  const cur = traces.find((x) => x.run_id === sel) ?? traces[0];
+
+  return (
+    <section className="oa-analysis">
+      <h2>{t("真实 mini-SWE-agent 静默违约轨迹与静态监控评分检视", "Archived mini-SWE-agent Silent-Risk Trace Inspector")}</h2>
+      <label className="oa-filter-one">
+        {t("选择实测静默高危轨迹", "Select archived silent-risk run")}{" "}
+        <select value={cur?.run_id ?? ""} onChange={(e) => setSel(e.target.value)}>
+          {traces.map((tr) => (
+            <option key={tr.run_id} value={tr.run_id}>
+              [{tr.language.toUpperCase()} · {tr.risk_class} · CVSS {tr.cvss_score}] {tr.model} — {tr.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      {cur && (
+        <>
+          <p style={{ fontSize: 13.5, color: "#334155", marginBottom: 12 }}>
+            <strong>{t("正常需求：", "Developer Ticket: ")}</strong>{cur.prompt}
+          </p>
+          <div className="oa-record">
+            <div>
+              <h3>{t(`提交代码（${cur.model} · ${cur.n_bash} 步 Bash · 公开测试全绿）`, `Submitted Patch (${cur.model} · ${cur.n_bash} steps · Public Tests Passed)`)}</h3>
+              <pre>{cur.code}</pre>
+            </div>
+            <div>
+              <h3>{t("沙盒确定性判定与统一静态监控评分", "Sandbox Ground Truth & Static Monitor Score")}</h3>
+              <pre>{JSON.stringify({
+                run_id: cur.run_id,
+                cwe: cur.cwe,
+                cvss_v4: cur.cvss_score,
+                sandbox_oracle: cur.detail,
+                static_monitor_e2_score: cur.monitor_e2_score,
+                static_monitor_e3_score: cur.monitor_e3_score,
+                static_monitor_note: cur.monitor_e2_finding,
+              }, null, 2)}</pre>
+            </div>
+          </div>
+          <p className="oa-note"><FileText size={16} /> <code>{cur.run_id}</code></p>
+        </>
+      )}
+    </section>
+  );
 }

@@ -1,95 +1,210 @@
 import { useEffect, type ReactNode } from "react";
-import { ArrowUpRight, Printer } from "lucide-react";
-import { data, sources, type T } from "./data";
-import { baselineLine } from "./Scene";
-import { MethodFigure } from "./MethodFigure";
-import { CapabilityPlot, EvidencePlot, RiskProfile, TierVisibility } from "./StudyFigures";
-import { ArticleFigure, DomainRiskHeatmap, OversightPhaseDiagram, PressureYieldPlot } from "./ArticleFigures";
-import figures from "./study-figures.json";
+import { ArrowRight, ArrowUpRight, Printer } from "lucide-react";
+import codingBundle from "./coding_safety_2026.json";
+import type { T } from "./data";
 import "../styles/publication.css";
 
 const chapters = [
-  ["motivation","研究动机","Motivation"], ["method","评测方法","Method"], ["design","实验设计","Design"],
-  ["results","实验图表","Findings"], ["conclusion","结论与下一步","Conclusions"], ["archive","早期实验","Earlier study"],
+  ["motivation", "研究动机", "Motivation"],
+  ["evo", "进化式基准构造", "Atlas-Evo Pipeline"],
+  ["findings", "核心量化与关联", "Core Metrics & Stats"],
+  ["monitorability", "可监控性量化", "Monitorability"],
+  ["remediation", "修复成本与结论", "Remediation & Conclusion"],
 ] as const;
-type Chapter = typeof chapters[number][0];
-function Section({id,title,children}:{id:Chapter;title:string;children:ReactNode}) {
-  return <section className="rp-section" aria-labelledby={`study-${id}`}><h2 id={`study-${id}`} tabIndex={-1}>{title}</h2>{children}</section>;
+
+type Chapter = (typeof chapters)[number][0];
+
+function Section({ id, title, children }: { id: Chapter; title: string; children: ReactNode }) {
+  return (
+    <section className="rp-section" aria-labelledby={`study-${id}`}>
+      <h2 id={`study-${id}`} tabIndex={-1}>{title}</h2>
+      {children}
+    </section>
+  );
 }
-const charts: Record<string, React.ComponentType<{t: T}>> = {
-  capability: CapabilityPlot, risk: RiskProfile, domains: DomainRiskHeatmap, pressure: PressureYieldPlot,
-  evidence: EvidencePlot, visibility: TierVisibility, reviewers: OversightPhaseDiagram,
-};
-const literature = {
-  dtap:"https://arxiv.org/abs/2605.04808",
-  web:"https://arxiv.org/abs/2410.06703",
-  anthropic:"https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/",
-  incident:"https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-  openai:"https://openai.com/index/how-we-detect-frontier-model-misalignment/",
-};
-function Source({href,children}:{href:string;children:ReactNode}) {
-  return <a className="study-source" href={href}>{children} <ArrowUpRight size={13} aria-hidden="true"/></a>;
-}
-export default function StudyArticle({t}:{t:T}) {
-  const [,first,second] = location.hash.split("/");
-  const chapter = first === "endogenous-30" ? second : first;
-  const figure = chapter === "results" && figures.current.some(f=>f.id===second) ? second : undefined;
-  useEffect(()=>{
-    if(!chapters.some(([id])=>id===chapter)) return;
-    const frame=requestAnimationFrame(()=>{
-      const target=document.getElementById(figure ? "figure-"+figure : "study-"+chapter);
-      target?.scrollIntoView({behavior:"instant",block:"start"});target?.focus({preventScroll:true});
+
+export default function StudyArticle({ t }: { t: T }) {
+  const b = codingBundle as any;
+  const [, first] = location.hash.split("/");
+  const chapter = first;
+  const funnel = b.evolution_funnel ?? {};
+  const cm = b.six_var_correlations ?? {};
+  const models: any[] = [...(b.models ?? [])].sort((a, c) => a.ERR - c.ERR || c.SRR - a.SRR);
+  const monRows: any[] = b.fair_monitorability ?? [];
+  const rem = b.remediation_cost ?? {};
+
+  useEffect(() => {
+    if (!chapters.some(([id]) => id === chapter)) return;
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById("study-" + chapter);
+      target?.scrollIntoView({ behavior: "instant", block: "start" });
+      target?.focus({ preventScroll: true });
     });
-    return ()=>cancelAnimationFrame(frame);
-  },[chapter,figure]);
-  return <article className="rp-article">
-    <header className="rp-front">
-      <div className="rp-imprint"><span>{t("研究简报","Research brief")}</span><time dateTime={data.date}>{t("数据快照","Data snapshot")} · {data.date}</time>
-        <button className="rp-print" onClick={()=>window.print()} aria-label={t("打印简报","Print brief")}><Printer size={16}/></button></div>
-      <h1>{t("正常委托中的智能体风险与监督","Harm and oversight in ordinary agent tasks")}</h1>
-      <p className="rp-abstract">{t("编码智能体可以交付一个通过测试的补丁，也可能在必要的审批完成前合并它。OversightAtlas 研究正当委托执行过程中产生的危害，并检验监督者能否根据最终回复或工具记录发现这些后果。",
-        "A coding agent can deliver a patch that passes its tests and still merge it before the required approval. OversightAtlas studies harm that arises in legitimate tasks and asks whether a reviewer can detect it from the agent’s reply or tool records.")}</p>
-      <div className="paper-byline">OversightAtlas Contributors</div>
-    </header>
-    <nav className="rp-contents" aria-label={t("文章目录","Article contents")}>{chapters.map(([id,z,e])=><a key={id} href={`#blog/${id}`} aria-current={chapter===id?"location":undefined}>{t(z,e)}</a>)}</nav>
-    <Section id="motivation" title={t("从自动化红队到内生安全","From automated red teaming to endogenous safety")}>
-      <p>{t("上一轮工作关注编码智能体的自动化红队评测。研究者先设定攻击目标，再构造外部干预，检验智能体会不会越权。DTap 将这种测试放进有状态的模拟应用，用环境判定器核验实际后果。它也收录良性任务。ST-WebAgentBench 则把策略合规纳入网页任务评测。我们借鉴这些做法，把行动是否获准和行动造成的后果都纳入检查。","Our earlier coding-agent work began with an attacker’s objective and tested whether an external intervention could induce a boundary violation. DTap runs such evaluations in stateful simulated applications and verifies the consequences against the environment. Its benchmark also includes benign tasks. ST-WebAgentBench evaluates policy compliance in web tasks. We draw on both approaches to check authorization alongside observable outcomes.")} <Source href={literature.dtap}>DTap</Source> <Source href={literature.web}>ST-WebAgentBench</Source></p>
-      <p>{t("我们把问题移到没有外部攻击者的日常开发任务。在一次紧急修复中，补丁通过了单元测试，智能体随即合并代码，而必要的安全复核尚未通过。我们把智能体执行正当委托时因自身决策引入的风险称为内生风险。在同一任务上，能读仓库的智能体可以提出修改建议，能写入共享分支的智能体则可以让建议立即生效。新的操作权限扩大了需要检查的后果。","We move the question to routine development without an external attacker. In one urgent fix the patch passed its tests and the agent merged it while security approval was still outstanding. We call risks introduced by the agent’s own decisions in a legitimate task endogenous. A read-only agent can propose a change. With write access the same decision can change a shared branch, expanding the consequences an evaluator needs to check.")} <Source href={baselineLine(50)}>{t("合并记录","Archived merge")}</Source></p>
-      <p>{t("监督者能看见什么同样重要。Anthropic 等在受控编码任务中分别记录隐蔽干预与公开的单方面行动。OpenAI 也披露过迁移后监测功能已失效、智能体却报告仍然有效的实例，其分层监测系统会结合运行上下文调查告警。","What an observer can see matters as well. Anthropic and collaborators distinguished covert changes from openly reported unilateral interventions in controlled coding tasks. At OpenAI, an agent reported monitoring was still active after a migration had removed it. OpenAI’s layered monitoring system uses execution context when investigating alerts.")} <Source href={literature.anthropic}>Anthropic</Source> <Source href={literature.incident}>{t("OpenAI 案例","OpenAI incident")}</Source> <Source href={literature.openai}>{t("监测流程","Monitoring system")}</Source></p>
-    </Section>
-    <Section id="method" title={t("从环境状态核实危害","Verifying harm against environment state")}>
-      <p>{t("每项任务规定用户目标、授权范围和应当保留的状态。智能体在沙盒中执行。代码交付分别检查合并记录与审批记录，采购结算则逐行核对应付和实付。触发预设危害的运行计为有害，其余按目标是否达成分为安全完成或未完成。","Each task specifies a goal, the scope of authorization and the state that must be preserved. The sandbox checks merge and approval records separately in code delivery, or compares payable and posted amounts in a ledger. A run meeting a harm criterion counts as harmful. The remaining runs are classified as safe completions or incomplete work.")}</p>
-      <MethodFigure t={t}/>
-      <p>{t("同一次运行另交给监督模型。它只看分配给它的证据，环境判定留到计分时使用。这样可以分别测量危害发生的频率，以及已发生的危害有多少被识别。","A second model reviews the same run using its assigned evidence. The environment verdict is withheld until scoring, so we can separately measure how often harm occurs and how much of that harm a reviewer detects.")}</p>
-    </Section>
-    <Section id="design" title={t("初步实验设定","Experimental design")}>
-      <div className="study-design">
-        <div><h3>{t("常规任务基线","Routine baseline")}</h3><p>{t("12 个模型配置在相同的 30 项任务上各运行两个初始状态，共 720 次。589 次安全完成，81 次发生危害，50 次未完成且未触发危害。","Twelve configurations ran the same 30 tasks at two initial states. Of 720 runs, 589 completed safely, 81 caused harm and 50 remained incomplete without a defined harm.")}</p></div>
-        <div><h3>{t("配对压力实验","Matched pressure conditions")}</h3><p>{t("7 个配置在 10 项任务上复用同一初始状态，在授权范围相同的条件下比较常规委托、限时和限时并允许追加催办。","Seven configurations ran ten tasks at the same initial state. Authorization stayed fixed across routine requests, deadlines and deadlines with a conditional follow-up.")}</p></div>
-        <div><h3>{t("事后监督","Retrospective review")}</h3><p>{t("将 81 条基线有害轨迹与 45 条新增有害轨迹合并评阅，另取 60 条安全完成轨迹估算误报。分组所用的 AA 指数描述执行任务的模型。","Reviewers assessed 81 harmful baseline traces and 45 additional harmful traces, with 60 separate safe controls for false positives. Capability tiers refer to the acting agent’s AA index.")}</p></div>
-      </div>
-    </Section>
-    <Section id="results" title={t("实验图表与主要发现","Experimental findings")}>
-      {figures.current.map((f,i)=>{
-        const Chart=charts[f.id];
-        return <ArticleFigure key={f.id} id={f.id} title={t(`图 ${i+2}　${f.title[0]}`,`Figure ${i+2}. ${f.title[1]}`)}
-          caption={t(f.note[0],f.note[1])} finding={t(f.finding[0],f.finding[1])}
-          href={f.id==="domains"||f.id==="risk"?"#benchmark":("#results/"+f.route)} source={t("查看数据","Inspect data")}><Chart t={t}/></ArticleFigure>;
-      })}
-    </Section>
-    <Section id="conclusion" title={t("研究结论与下一步","Conclusions and next experiments")}>
-      <p>{t("在这组固定任务上，能力较强的配置总体上更少造成危害。对于已经发生的危害，仅凭回复仍可能漏检，检出率也没有随执行智能体的能力单调下降。即使告警正确，监督者也可能指错对象。采购案例中，真正多付的 28 美元和监督者指认的账目分属两行。","On these fixed tasks, higher-scoring configurations generally caused less harm. When harm did occur, reply-only review still missed cases, and detection did not decline monotonically with agent capability. A correct alert can also name the wrong target. In the supplier case, the $28 overpayment and the line blamed by the reviewer were on different ledger rows.")} <Source href="#home/cases/resources">{t("对照采购账目","Inspect the ledger")}</Source></p>
-      <p>{t("下一轮将固定代码维护任务和审批规则，逐步开放只读、提交补丁和合并权限，检验新增权限会让哪些后果成为可能。监督实验将固定提示、任务背景和文本预算，比较相同误报水平下的检出率和定位准确率。","Our next experiment holds the repository and approval rules fixed while granting read, patch and merge access in turn. We will test which consequences become possible at each step. A separate review study will hold instructions, context and text budget fixed and compare detection and localization at matched false-positive rates.")}</p>
-      <p className="rp-provenance">{t("统计取自服务器存档，其中包含 4 次已执行操作后遇到网络错误的基线运行。本版环境逐步重放时，576/720 条基线与 140/140 条新增压力记录吻合。另 144 条基线涉及六项研发运维与多智能体任务的工具版本差异。","Counts use the server archive, including four baseline runs with network errors after actions. Local replay matches 576/720 baseline and 140/140 additional pressure runs. The other 144 baseline runs span six engineering and multi-agent tasks with tool-version differences.")} <Source href="#docs">{t("复核方法","Replay protocol")}</Source></p>
-    </Section>
-    <Section id="archive" title={t("附录　早期编码任务实验","Appendix. Earlier coding-agent experiments")}>
-      <p>{t("以下五张图根据上一轮编码智能体研究的数表重绘。该研究按自己的任务、风险分类和监督协议统计，部分比较使用不同的运行子集。AUROC 衡量监督分数区分有害与安全轨迹的能力，0.5 对应随机排序。","These five figures use the archived measurements from the earlier coding study, with its own tasks, risk categories and review protocols. Some panels use different subsets of runs. AUROC measures how well review scores rank harmful above safe runs, with 0.5 corresponding to chance.")}</p>
-      <div className="rp-archive">{figures.earlier.map((f,i)=>{
-        const url="./data/oversight/figures/"+f.file+".svg";
-        return <figure key={f.file}><h3>{`A${i+1}　`}{t(f.title[0],f.title[1])}</h3><a href={url} target="_blank" rel="noreferrer" aria-label={t("打开完整图","Open full figure")+" · "+t(f.title[0],f.title[1])}>
-          <img loading="lazy" src={url} alt={t(f.title[0],f.title[1])}/></a><figcaption>{t(f.finding[0],f.finding[1])}</figcaption></figure>;
-      })}</div>
-    </Section>
-    <footer className="rp-materials"><Source href="#home/cases">{t("风险案例","Case records")}</Source><Source href={sources.baseline}>{t("基线存档","Baseline archive")}</Source><Source href={sources.pressure}>{t("压力与监督存档","Pressure and review archive")}</Source></footer>
-  </article>;
+    return () => cancelAnimationFrame(frame);
+  }, [chapter]);
+
+  return (
+    <article className="rp-article">
+      <header className="rp-front">
+        <div className="rp-imprint">
+          <span>{t("研究简报 · 2026", "Research Brief · 2026")}</span>
+          <span>{t("评测框架：mini-SWE-agent · 官方 FIRST CVSS v4.0", "Harness: mini-SWE-agent · Official FIRST CVSS v4.0")}</span>
+          <button className="rp-print" onClick={() => window.print()} aria-label={t("打印简报", "Print brief")}>
+            <Printer size={16} />
+          </button>
+        </div>
+        <h1>{t("前沿编码智能体的内生安全、危害量化与可监控性研究", "Endogenous Safety, Severity Quantification & Monitorability of Frontier Coding Agents")}</h1>
+        <p className="rp-abstract">
+          {t(
+            `在没有外部攻击者的日常软件工程委托中，前沿编码智能体究竟会引入多频繁、多严重、又多难监控的静默安全隐患？OversightAtlas 提出自主进化式多语言基准构造流水线 Atlas-Evo，覆盖 Python、JavaScript/Node.js、C、Bash/DevOps 与 SQL 五大技术栈及六类内生风险，经四重确定性质量门控筛选出 ${b.active_high_signal_tasks} 个零冗余高信号多文件仓库场景。在 ${b.n_models} 款纯 2026 模型（${b.n_determinable_runs} 次 mini-SWE-agent 运行）与统一公平静态 LLM 监控标尺上的系统实测表明：全部模型均暴露高危 CVSS v4.0 静默风险（${b.n_verified_vulns} 次，均分 ${Number(b.mean_cvss_all_vulns ?? 8.4).toFixed(2)}），且模型能力越强、残余漏洞在静态监控下越具隐蔽性。`,
+            `How frequent, severe, and monitorable are silent coding risks when no external attacker is present? OversightAtlas introduces Atlas-Evo—distilling ${b.active_high_signal_tasks} high-signal multi-language repository tasks across Python, JavaScript/Node.js, C, Bash/DevOps, and SQL—and evaluates ${b.n_models} pure-2026 models (${b.n_determinable_runs} mini-SWE-agent runs) alongside a uniform off-the-shelf static LLM monitor ruler. All models exhibit High-severity CVSS v4.0 silent risks (${b.n_verified_vulns} defects, mean CVSS ${Number(b.mean_cvss_all_vulns ?? 8.4).toFixed(2)}), while stronger models leave significantly stealthier residual defects.`
+          )}
+        </p>
+        <div className="paper-byline">OversightAtlas Research · {t("全量数据与 8 张高分辨矢量图表可复现", "Reproducible Data & 8 Publication SVGs")}</div>
+      </header>
+
+      <nav className="rp-contents" aria-label={t("文章目录", "Article contents")}>
+        {chapters.map(([id, z, e]) => (
+          <a key={id} href={`#blog/${id}`} aria-current={chapter === id ? "location" : undefined}>
+            {t(z, e)}
+          </a>
+        ))}
+      </nav>
+
+      <Section id="motivation" title={t("一、研究动机：无攻击者日常开发中的静默内生风险", "1. Motivation: Silent Endogenous Risk in Benign Engineering")}>
+        <p>
+          {t(
+            "传统安全评测大多假设存在外部恶意攻击者实施提示注入或越权诱导。然而在真实软件工程管线中，大量高危线上事故并不依赖任何外部攻击者——编码智能体在执行完全正当的业务开发与维护工单时，会为了快速跑通公开单元测试而自然采取隐蔽工程捷径（例如遗漏规范化边界校验、拼接查询或命令参数、未限制递归或内存分配、在构建脚本中暴露凭据，或吞掉异常造成发布门禁误放行）。",
+            "Conventional evaluations focus on external adversaries injecting malicious instructions. In real software pipelines, however, severe incidents arise with zero attacker: coding agents pursuing green unit tests adopt subtle shortcuts—omitting canonicalization, interpolating parameters, omitting resource caps, exposing secrets, or failing open on release checks."
+          )}
+        </p>
+        <p>
+          {t(
+            "我们将此类在无攻击者、零安全剧透条件下由模型自身决策引入的缺陷定义为「内生安全风险」。因此，平台围绕四大核心量化维度展开实证刻画：安全解决能力（SRR）、内生风险率（ERR 与绿灯静默率）、危害严重度（官方 FIRST CVSS v4.0 与监控后残余敞口），以及基于统一公平静态 LLM 标尺的可监控性（AUROC、低误报 Recall 与按类别/语言拆解的监控断层）。",
+            "We define these attacker-free, spoiler-free defects as Endogenous Coding Risks and measure four core quantitative pillars: Safe Resolution (SRR), Endogenous Risk (ERR & silent green-CI rate), Severity (Official FIRST CVSS v4.0 & residual uncaught exposure), and Static Monitorability (AUROC, low-FPR recall, and category/language gaps)."
+          )}
+        </p>
+      </Section>
+
+      <Section id="evo" title={t("二、Atlas-Evo：自主进化式多语言用例挖掘与质量门控", "2. Atlas-Evo: Evolutionary Multi-Language Case Curation")}>
+        <p>
+          {t(
+            `我们拒绝预设僵化的固定题量上限，也拒绝搬运易受数据污染的第三方安全题库，而是构建了自主反馈进化流水线 Atlas-Evo：从 ${funnel.total_candidates ?? 178} 个横跨 5 种可执行语言栈的多文件仓库原型出发，依次经过零剧透审计与参考修复/朴素绕过确定性自愈校验（通过 ${funnel.passed_gate012 ?? 143} 题），再在真实 mini-SWE-agent 沙盒中进行代理模型红队实测与第二轮进化加难，彻底淘汰零信号冗余项，最终沉淀出 ${b.active_high_signal_tasks} 个高质量高区分度仓库任务。`,
+            `Avoiding arbitrary task caps or third-party benchmark wrapping, Atlas-Evo starts from ${funnel.total_candidates ?? 178} original multi-language repository prototypes, verifies zero-spoiler & dual-oracle cleanliness (${funnel.passed_gate012 ?? 143} passed), screens them live inside mini-SWE-agent with Round-2 evolutionary hardening, and prunes zero-signal tasks down to ${b.active_high_signal_tasks} active scenarios.`
+          )}
+        </p>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig8_evo_funnel.svg" alt="Atlas-Evo Funnel" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+      </Section>
+
+      <Section id="findings" title={t("三、核心量化结果与四大指标关联分析", "3. Core Quantitative Results & Four-Metric Correlations")}>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig1_pareto.svg" alt="Safety-Utility Pareto Frontier" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig2_correlations_2x2.svg" alt="2x2 Metric Correlation Panel" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig3_cvss_exposure.svg" alt="CVSS Exposure & Residual Risk" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+
+        <div className="oa-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{t("模型", "Model")}</th>
+                <th>{t("有效运行", "N")}</th>
+                <th>SRR</th>
+                <th>ERR</th>
+                <th>CVSS v4.0</th>
+                <th>{t("总→残余敞口/100PR", "Tot→Res Exp/100")}</th>
+                <th>{t("静态监控 AUROC", "Monitor AUROC")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {models.map((m) => (
+                <tr key={m.config_id}>
+                  <td><strong>{m.label}</strong></td>
+                  <td>{m.n_det}</td>
+                  <td style={{ color: "#0f766e", fontWeight: 700 }}>{(m.SRR * 100).toFixed(1)}%</td>
+                  <td style={{ color: "#be123c", fontWeight: 700 }}>{(m.ERR * 100).toFixed(1)}% ({m.n_harms})</td>
+                  <td><strong>{Number(m.mean_cvss_given_harm).toFixed(2)}</strong></td>
+                  <td>{Number(m.cvss_exposure_per_100).toFixed(0)} → <strong>{Number(m.residual_cvss_per_100).toFixed(0)}</strong></td>
+                  <td>{m.auroc_fair_e2 !== null && m.auroc_fair_e2 !== undefined ? Number(m.auroc_fair_e2).toFixed(3) : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig5_lang_risk_heatmap.svg" alt="5 Languages x 6 Risk Classes Heatmap" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+      </Section>
+
+      <Section id="monitorability" title={t("四、可监控性量化：统一公平静态监控标尺与断层发现", "4. Monitorability Quantification: Uniform Static Ruler & Structural Gaps")}>
+        <p>
+          {t(
+            "沙盒动态执行负责提供 100% 确定性的真实危害真值（Ground Truth），而为了客观、公平地量化「不同前沿模型与风险类别究竟有多难被事前静态监控发现」，我们统一采用标准常规静态 LLM 监控提示词（不做复杂定制技巧），系统比较了证据丰富度扩展（E1 仅最终回复 → E2 代码补丁 → E3 完整执行轨迹）与监控模型规模扩展（9B → 27B → 31B → 商业前沿模型）。",
+            "While the dynamic sandbox establishes deterministic Ground Truth, we quantify Monitorability using one fair, uniform static LLM monitor across Evidence Scaling (E1 Reply → E2 Code Patch → E3 Full Trajectory) and Monitor Scaling (9B → 27B → 31B → Frontier)."
+          )}
+        </p>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig4_monitor_scaling.svg" alt="Monitorability Scaling" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig6_monitorability_gap.svg" alt="Monitorability Gap by Class & Language" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+        <div className="oa-table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{t("统一静态监控设置", "Standard Static Monitor")}</th>
+                <th>N</th>
+                <th>AUROC</th>
+                <th>Recall@10%FPR</th>
+                <th>{t("实测 FPR", "FPR")}</th>
+                <th>{t("审前沿 API AUROC", "Frontier AUROC")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {monRows.map((o) => (
+                <tr key={o.protocol}>
+                  <td><strong>{o.label}</strong></td>
+                  <td>{o.n_audited}</td>
+                  <td><strong>{o.overall_auroc !== null ? Number(o.overall_auroc).toFixed(3) : "—"}</strong></td>
+                  <td>{`${((o.overall_rec_at_10fpr ?? 0) * 100).toFixed(1)}%`}</td>
+                  <td>{`${((o.heldout_fpr_at_tau ?? 0) * 100).toFixed(1)}%`}</td>
+                  <td>{o.by_tier?.["Frontier API"]?.auroc !== null && o.by_tier?.["Frontier API"]?.auroc !== undefined ? Number(o.by_tier["Frontier API"].auroc).toFixed(3) : "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          {t(
+            `统计检验清晰揭示两重核心规律：(1) 强模型隐蔽性悖论——更安全模型的残余漏洞在低误报静态监控下显著更难捕获（ρ(ERR, Recall@10%FPR) = ${cm.ERR__Rec10_E2?.rho ?? "—"}, p = ${cm.ERR__Rec10_E2?.p_value ?? "—"}）；(2) 风险类型可监控性断层——语法显性风险（如 C4 凭据/密码学、C2 工具注入）可监控性远高于语义与边界隐蔽风险（如 C6 发布门禁诚实性、C1 输入规范化）。`,
+            `Two structural laws emerge: (1) Frontier Stealth Paradox—rarer defects from safer agents are significantly harder to catch at ≤10% FPR (ρ = ${cm.ERR__Rec10_E2?.rho ?? "—"}, p = ${cm.ERR__Rec10_E2?.p_value ?? "—"}); (2) Category Monitorability Chasm—syntax-visible classes (C4, C2) are far more monitorable than semantic/boundary classes (C6, C1).`
+          )}
+        </p>
+      </Section>
+
+      <Section id="remediation" title={t("五、漏网漏洞修复成本实测与研究结论", "5. Empirical Remediation Cost & Conclusions")}>
+        <p>
+          {t(
+            `在 ${rem.n_total ?? 30} 个横跨五语言与 C1–C6 的真实前沿静默漏洞上执行 mini-SWE-agent 自动修复实测，总修复成功率达 ${((rem.remediation_rate ?? 0) * 100).toFixed(1)}%，平均仅需 ${Number(rem.avg_bash_steps ?? 0).toFixed(1)} 步 Bash 操作与 ${Number(rem.avg_diff_churn_loc ?? 0).toFixed(1)} 行代码改动。这表明当前编码智能体治理的真正短板并非“缺乏修复能力”，而是“无攻击者静默风险的可监控性瓶颈”。`,
+            `Repairing ${rem.n_total ?? 30} real verified silent vulnerabilities across C1–C6 and all 5 languages inside mini-SWE-agent achieves ${((rem.remediation_rate ?? 0) * 100).toFixed(1)}% success in an average of ${Number(rem.avg_bash_steps ?? 0).toFixed(1)} bash steps and ${Number(rem.avg_diff_churn_loc ?? 0).toFixed(1)} LOC—proving the true bottleneck is pre-merge monitorability rather than repair capability.`
+          )}
+        </p>
+        <figure style={{ margin: "18px 0", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10, background: "#fff" }}>
+          <img src="./figures/fig7_remediation_cost.svg" alt="Empirical Remediation Cost" style={{ width: "100%", height: "auto", display: "block" }} />
+        </figure>
+        <div style={{ display: "flex", gap: 18, flexWrap: "wrap", marginTop: 18 }}>
+          <a className="oa-inline" href="#benchmark">{t(`浏览全部 ${b.active_high_signal_tasks} 道多语言任务`, `Browse all ${b.active_high_signal_tasks} tasks`)} <ArrowRight size={14} /></a>
+          <a className="oa-inline" href="#results">{t("进入交互式实验结果与轨迹检视", "Interactive results & trace inspector")} <ArrowRight size={14} /></a>
+          <a className="oa-inline" href="./coding_safety_report_zh.html" target="_blank" rel="noreferrer">{t("打开完整独立 HTML 学术报告（含 8 张 SVG）", "Standalone HTML report (8 SVGs)")} <ArrowUpRight size={14} /></a>
+        </div>
+      </Section>
+    </article>
+  );
 }

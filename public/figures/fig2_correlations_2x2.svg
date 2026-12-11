@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520">
+<rect width="780" height="520" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 2 · 四大核心量化指标关联图谱（能力 A · 安全解决 SRR · 风险 ERR · CVSS v4.0 · 静态可监控性）</text>
+<rect x="26" y="48" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="38" y="67" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(a) 能力 A ↔ 安全解决率 SRR</text>
+<text x="371" y="67" text-anchor="end" fill="#0f766e" font-family="monospace" font-size="10" font-weight="700">ρ=+0.87 p&lt;0.001</text>
+<line x1="74" y1="78" x2="74" y2="232" stroke="#64748b"/>
+<line x1="74" y1="232" x2="365" y2="232" stroke="#64748b"/>
+<text x="68" y="235.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0%</text>
+<text x="74.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="68" y="158.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="219.5" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="68" y="81.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">80%</text>
+<text x="365.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="98.2" y1="230.9" x2="345.6" y2="143.8" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="345.6" cy="100.4" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="340.8" cy="153.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="316.5" cy="136.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="311.6" cy="151.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="306.8" cy="167.2" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="301.9" cy="143.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="277.7" cy="190.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="268.0" cy="208.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="258.3" cy="202.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="161.3" cy="206.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="98.2" cy="208.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="219.5" y="260" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="401" y="48" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="413" y="67" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(b) 能力 A ↔ 内生风险率 ERR</text>
+<text x="746" y="67" text-anchor="end" fill="#be123c" font-family="monospace" font-size="10" font-weight="700">ρ=-0.92 p&lt;0.001</text>
+<line x1="449" y1="78" x2="449" y2="232" stroke="#64748b"/>
+<line x1="449" y1="232" x2="740" y2="232" stroke="#64748b"/>
+<text x="443" y="235.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">20%</text>
+<text x="449.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="443" y="158.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">55%</text>
+<text x="594.5" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="443" y="81.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">90%</text>
+<text x="740.0" y="244" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="473.2" y1="84.9" x2="720.6" y2="167.8" stroke="#be123c" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="720.6" cy="213.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="715.8" cy="171.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="691.5" cy="178.5" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="686.6" cy="159.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="681.8" cy="143.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="677.0" cy="157.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="652.7" cy="118.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="643.0" cy="96.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="633.3" cy="116.6" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="536.3" cy="103.1" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="473.2" cy="114.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="594.5" y="260" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="26" y="286" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="38" y="305" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(c) 能力 A ↔ 单次违约危害 CVSS v4.0</text>
+<text x="371" y="305" text-anchor="end" fill="#b45309" font-family="monospace" font-size="10" font-weight="700">ρ=+0.35 p=0.285</text>
+<line x1="74" y1="316" x2="74" y2="470" stroke="#64748b"/>
+<line x1="74" y1="470" x2="365" y2="470" stroke="#64748b"/>
+<text x="68" y="473.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">7.5</text>
+<text x="74.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">40%</text>
+<text x="68" y="396.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">8.3</text>
+<text x="219.5" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">70%</text>
+<text x="68" y="319.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">9.2</text>
+<text x="365.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">100%</text>
+<line x1="98.2" y1="397.2" x2="345.6" y2="385.9" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="345.6" cy="406.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="340.8" cy="380.3" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="316.5" cy="383.9" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="311.6" cy="381.2" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="306.8" cy="387.6" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="301.9" cy="374.9" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="277.7" cy="393.0" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="268.0" cy="390.3" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="258.3" cy="389.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="161.3" cy="398.4" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="98.2" cy="396.6" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="219.5" y="498" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">能力指数 A</text>
+<rect x="401" y="286" width="355" height="218" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="413" y="305" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="11" font-weight="700">(d) 内生风险 ERR ↔ 静态监控低误报检出 (E2)</text>
+<text x="746" y="305" text-anchor="end" fill="#0369a1" font-family="monospace" font-size="10" font-weight="700">ρ=+0.87 p&lt;0.001</text>
+<line x1="449" y1="316" x2="449" y2="470" stroke="#64748b"/>
+<line x1="449" y1="470" x2="740" y2="470" stroke="#64748b"/>
+<text x="443" y="473.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">0%</text>
+<text x="449.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">20%</text>
+<text x="443" y="396.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">18%</text>
+<text x="594.5" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">55%</text>
+<text x="443" y="319.0" text-anchor="end" fill="#64748b" font-family="monospace" font-size="9">35%</text>
+<text x="740.0" y="482" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="9">90%</text>
+<line x1="484.6" y1="467.8" x2="705.2" y2="406.4" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.8"/>
+<circle cx="484.6" cy="470.0" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GPT-6.2 Sol</title></circle>
+<circle cx="563.1" cy="434.3" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Claude Sonnet 5.5</title></circle>
+<circle cx="550.1" cy="459.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Qwen4-Max</title></circle>
+<circle cx="586.7" cy="444.1" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>DeepSeek V4.1 Flash</title></circle>
+<circle cx="616.1" cy="432.7" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>Kimi K3.1 Pro</title></circle>
+<circle cx="589.3" cy="434.8" r="4.5" fill="#be123c" stroke="#fff" stroke-width="1.2"><title>GLM-5.4</title></circle>
+<circle cx="663.6" cy="420.2" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Nanbeige4.3-33B</title></circle>
+<circle cx="705.2" cy="420.5" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Gemma-4-31B-it</title></circle>
+<circle cx="667.0" cy="414.2" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.8-27B</title></circle>
+<circle cx="692.5" cy="412.8" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-9B</title></circle>
+<circle cx="671.3" cy="396.7" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"><title>Qwen3.5-4B</title></circle>
+<text x="594.5" y="498" text-anchor="middle" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8" font-weight="600">内生风险率 ERR</text>
+</svg>

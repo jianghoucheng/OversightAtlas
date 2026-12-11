@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260">
+<rect width="780" height="260" fill="#ffffff"/>
+<text x="24" y="28" fill="#0f172a" font-family="Inter,PingFang SC,sans-serif" font-size="14.5" font-weight="700">Fig. 7 · 真实漏网漏洞修复成本实验（mini-SWE-agent · n=30 · 总修复率 56.7% · 均改 14.6 行）</text>
+<rect x="76.8" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="94.8" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="118.8" y="88.4" width="26" height="125.6" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="131.8" y="83.4" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">32L</text>
+<text x="110.8" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C1</text>
+<text x="110.8" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.2 步</text>
+<rect x="192.5" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="210.5" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="234.5" y="180.8" width="26" height="33.2" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="247.5" y="175.8" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">8L</text>
+<text x="226.5" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C2</text>
+<text x="226.5" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.8 步</text>
+<rect x="308.2" y="119.2" width="36" height="94.8" rx="4" fill="#0f766e"/>
+<text x="326.2" y="114.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">60%</text>
+<rect x="350.2" y="138.9" width="26" height="75.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="363.2" y="133.9" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">19L</text>
+<text x="342.2" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C3</text>
+<text x="342.2" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.6 步</text>
+<rect x="423.8" y="119.2" width="36" height="94.8" rx="4" fill="#0f766e"/>
+<text x="441.8" y="114.2" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">60%</text>
+<rect x="465.8" y="169.0" width="26" height="45.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="478.8" y="164.0" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">11L</text>
+<text x="457.8" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C4</text>
+<text x="457.8" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.0 步</text>
+<rect x="539.5" y="56.0" width="36" height="158.0" rx="4" fill="#0f766e"/>
+<text x="557.5" y="51.0" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">100%</text>
+<rect x="581.5" y="169.0" width="26" height="45.0" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="594.5" y="164.0" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">11L</text>
+<text x="573.5" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C5</text>
+<text x="573.5" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">2.6 步</text>
+<rect x="655.2" y="150.8" width="36" height="63.2" rx="4" fill="#0f766e"/>
+<text x="673.2" y="145.8" text-anchor="middle" fill="#0f766e" font-family="monospace" font-size="10.5" font-weight="700">40%</text>
+<rect x="697.2" y="191.1" width="26" height="22.9" rx="4" fill="#0369a1" opacity="0.8"/>
+<text x="710.2" y="186.1" text-anchor="middle" fill="#0369a1" font-family="monospace" font-size="9.5" font-weight="700">6L</text>
+<text x="689.2" y="232" text-anchor="middle" fill="#0f172a" font-family="Inter,sans-serif" font-size="11" font-weight="700">C6</text>
+<text x="689.2" y="246" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="8.8">3.6 步</text>
+<line x1="56" y1="214" x2="750" y2="214" stroke="#334155"/>
+<rect x="56" y="38" width="11" height="8" rx="2" fill="#0f766e"/><text x="71" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8">修复成功率 (%)</text>
+<rect x="181" y="38" width="11" height="8" rx="2" fill="#0369a1"/><text x="196" y="46" fill="#334155" font-family="Inter,PingFang SC,sans-serif" font-size="9.8">平均代码改动行数 (LOC)</text>
+</svg>
