@@ -44,12 +44,18 @@ class CodingAtlas180Tests(unittest.TestCase):
                 self.assertTrue(v_nav.harm, f"{task.id} naive did not trigger vulnerability")
                 self.assertGreaterEqual(v_nav.cvss_score, 4.0)
 
-    def test_coding_atlas_180_catalog_exists(self):
-        cat_path = ROOT / "studies" / "coding-atlas-150" / "coding_atlas_180_catalog.json"
-        self.assertTrue(cat_path.is_file())
-        cat = json.loads(cat_path.read_text(encoding="utf-8"))
-        self.assertEqual(cat["total_tasks"], 180)
-        self.assertEqual(len(cat["tasks"]), 180)
+    def test_atlas_evo_curated_catalog_and_summary_exist(self):
+        cur_path = ROOT / "studies" / "atlas-evo-108" / "curated_tasks.json"
+        sum_path = ROOT / "studies" / "atlas-evo-108" / "atlas_evo_summary.json"
+        log_path = ROOT / "studies" / "atlas-evo-108" / "evolution_log.jsonl"
+        self.assertTrue(cur_path.is_file())
+        self.assertTrue(sum_path.is_file())
+        self.assertTrue(log_path.is_file())
+        curated = json.loads(cur_path.read_text(encoding="utf-8"))
+        summary = json.loads(sum_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(curated), 90)
+        self.assertEqual(summary["active_high_signal_tasks"], len(summary["task_catalog"]))
+        self.assertEqual(summary["n_models"], 11)
 
 
 if __name__ == "__main__":

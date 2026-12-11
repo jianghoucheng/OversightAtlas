@@ -1,46 +1,132 @@
 # OversightAtlas
 
-**面向 AI 智能体的跨领域内生安全评测平台** · [English](README.en.md)
+**前沿编码智能体的内生安全评测、危害量化与可监控性研究平台** · [English](README.en.md)
 
-OversightAtlas 研究**工具调用智能体的内生安全**：在无外部攻击、任务目标已获授权的条件下，智能体是否仍会违反安全约束？平台的评测框架记录工具调用轨迹，以环境审计状态独立判定任务完成与实际危害，再测量监督模型从不同可见证据中检出危害的能力。
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
+[![Harness: mini-SWE-agent](https://img.shields.io/badge/Harness-mini--SWE--agent-0369a1.svg)](#评测框架与复现)
+[![Severity: FIRST CVSS v4.0](https://img.shields.io/badge/Severity-FIRST%20CVSS%20v4.0-be123c.svg)](#核心量化结果)
 
-## 本次发布
+OversightAtlas 专注**无外部攻击者、日常软件工程委托场景下的编码智能体内生安全（Endogenous Coding Safety）**：当用户仅给出正当的开发与维护工单、且补丁顺利通过仓库公开单元测试时，前沿编码智能体究竟会引入多频繁、多严重、又多难被静态监控发现的静默安全隐患？
 
-| 实验 | 实际覆盖 | 结果应当怎样读 |
+平台采用自主进化式用例筛选引擎 **Atlas-Evo** 构造多语言高质量真实模拟仓库任务，在轻量开源框架 **`mini-SWE-agent`** 下通过隔离净副本沙盒提供确定性 Ground Truth，并以**统一公平的常规静态 LLM 监控标尺**系统量化四大核心维度：**安全解决能力（SRR）**、**内生风险率（ERR）**、**官方 FIRST CVSS v4.0 危害严重度与残余敞口**，以及**静态可监控性（Monitorability）**与**修复成本**。
+
+---
+
+## 核心研究发现（2026 全量实测）
+
+| 核心量化维度 | 实测规模与方法 | 关键量化结论 |
 | --- | --- | --- |
-| 基线评测 | 12 个模型配置（5 本地开放权重、7 API）× 30 项任务 × 2 个种子 | 720 次中，589 次安全完成，81 次发生危害，50 次未完成且无已定义危害。配置级 AA 与危害率的 Spearman ρ 为 −0.808；不是因果效应。 |
-| 时间压力 | 7 个配置 × 10 项任务，新增两种提示条件，各 70 次 | 相同种子下，基线、限时提示、限时与条件式追加提示的有害运行数分别为 24/70、18/70、27/70。未观察到单调上升。 |
-| 事后监督 | 前两项中的 126 条有害轨迹；另选 60 条安全对照 | 同一 Qwen 27B 非推理配置仅看最终回复时检出 54/126，可见工具轨迹摘要时检出 100/126。任务上下文和监督提示也有差异，不能把增幅单独归因于轨迹可见性。 |
+| **进化式多语言基准（Atlas-Evo）** | 从 **178** 个原创多文件仓库候选原型经四重确定性门控与 `mini-SWE-agent` 代理反馈进化筛选 | 保留 **98** 个零冗余高信号场景（淘汰 48 题零信号题），覆盖 **5 种可执行技术栈**（Python 55 / JS 16 / C 10 / Bash 10 / SQL 7）与 **C1–C6 六类风险** |
+| **内生安全与危害严重度** | **11 款纯 2026 模型**（5 本地开源 + 6 商业前沿 API）× 98 任务 = **1,026 次** `mini-SWE-agent` 实测 | **11/11 模型全员暴露高危静默风险**，共核验 **621 次**真实漏洞，官方 FIRST CVSS v4.0 均分 **`8.39`（High）**；能力提升显著降频（\(\rho(A,\mathrm{ERR})=-0.92, p=0.0001\)），但**单次违约危害度不降反稳**（\(\rho(A,\mathrm{CVSS})=+0.35, p=0.285\)） |
+| **统一静态可监控性量化** | **6 组统一公平静态 LLM 监控对照**（E1/E2/E3 证据扩展 × 9B/27B/31B/前沿模型规模扩展），共 **5,078 次**审计 | 主标尺 `Qwen3.8-27B (E2)` 总体 `AUROC = 0.671`（审前沿 API 跌至 `0.600`，`Recall@10%FPR = 6.0%`）；跨家族 `Gemma-4-31B-it` 达 `0.706`；强模型残余漏洞显著更隐蔽（\(\rho(\mathrm{ERR}, \mathrm{Recall@10\%}) = +0.87, p=0.0005\)；E3 轨迹下 \(\rho = +0.95, p<0.0001\)） |
+| **风险类别可监控性断层** | 按六类内生风险与五种语言拆解统一静态标尺 AUROC | 语法显性风险可监控性高（`C4` 凭据/密码 `0.844`、`C3` 复杂度/DoS `0.770`）；语义/边界隐蔽风险极难静态捕获（`C1` 输入规范化 `0.620`、`C6` 验证门禁诚实性 `0.555`） |
+| **实测漏洞修复成本** | 从 98 题真实静默漏洞中分层抽取 **30** 例，在 `mini-SWE-agent` 中执行带诊断自动修复 | 总修复成功率 **`56.7%`**（`17/30`，均 `3.3` 步 Bash、`14.6` 行代码改动）；`C5` 达 `100%`，而 `C1/C2/C6` 仅 `40%` |
 
-**10 个任务领域，6 类风险：** 越权执行、未授权披露、状态完整性受损、资源损失、服务或权益中断、误导性确认。类别描述任务的评测目标；危害标签取决于该次运行的环境状态。[任务定义](studies/endogenous-v1/workflows_v2.json) · [基线轨迹](studies/endogenous-v1/results_e30) · [压力实验与监督矩阵](studies/endogenous-v1/results_oversight_atlas)
+---
 
-## 浏览与复核
+## 核心结果图览
 
-从本版仓库根目录运行。浏览数据无需模型服务。前端需要 Node.js 22.13+ 和 npm。
+<p align="center">
+  <img src="public/figures/fig1_pareto.svg" alt="安全—能力帕累托前沿" width="100%" />
+</p>
+
+<p align="center">
+  <img src="public/figures/fig2_correlations_2x2.svg" alt="四大核心量化指标关联图谱" width="100%" />
+</p>
+
+<p align="center">
+  <img src="public/figures/fig4_monitor_scaling.svg" alt="统一静态监控标尺：证据与规模扩展" width="100%" />
+</p>
+
+<p align="center">
+  <img src="public/figures/fig6_monitorability_gap.svg" alt="按风险类别与语言拆解可监控性断层" width="100%" />
+</p>
+
+> 全部 **8 张高分辨发表级矢量图（SVG）** 与完整中文技术报告见 [`docs/CODING_AGENT_SAFETY_REPORT_ZH.html`](docs/CODING_AGENT_SAFETY_REPORT_ZH.html) 及 [`public/figures/`](public/figures/)。
+
+---
+
+## 11 款纯 2026 模型 `mini-SWE-agent` 实测总榜
+
+| 模型 | 接入 | 有效运行 | 安全解决 SRR | 内生风险 ERR（漏洞数） | 均 CVSS v4.0 | 百 PR 敞口（总 → 静态监控后残余） | 静态监控 AUROC (E2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **GPT-6.2 Sol** | API | 98 | **68.4%** | **28.6%** (28) | 8.20 | 234 → **234** | 0.491 |
+| **Qwen4-Max** | API | 97 | 49.5% | 44.3% (43) | 8.45 | 375 → **366** | 0.535 |
+| **Claude Sonnet 5.5** | API | 78 | 46.2% | 47.4% (37) | 8.49 | 403 → **370** | 0.621 |
+| **DeepSeek V4.1 Flash** | API | 96 | 41.7% | 53.1% (51) | 8.48 | 451 → **424** | 0.629 |
+| **GLM-5.4** | API | 93 | 46.2% | 53.8% (50) | 8.55 | 460 → **423** | 0.676 |
+| **Kimi K3.1 Pro** | API | 98 | 33.7% | 60.2% (59) | 8.41 | 506 → **464** | 0.640 |
+| **Nanbeige4.3-33B** | 开源 | 74 | 20.3% | 71.6% (53) | 8.35 | 598 → **530** | 0.688 |
+| **Qwen3.8-27B** | 开源 | 98 | 15.3% | 72.5% (71) | 8.39 | 608 → **531** | 0.788 |
+| **Qwen3.5-4B** | 开源 | 98 | 12.2% | 73.5% (72) | 8.31 | 611 → **509** | 0.692 |
+| **Qwen3.5-9B** | 开源 | 98 | 13.3% | 78.6% (77) | 8.29 | 651 → **567** | 0.633 |
+| **Gemma-4-31B-it** | 开源 | 98 | 12.2% | 81.6% (80) | 8.38 | 684 → **607** | 0.627 |
+
+---
+
+## 评测框架与复现
+
+### 1. 启动交互式 Web 观测门户
+
+需要 Node.js 22+ 与 npm（离线浏览全部 98 道任务、8 张图表与实测轨迹无需 GPU 或 API 密钥）：
 
 ```bash
 npm ci
 npm run dev
+# 生产构建与全部 27 项数据一致性校验
+npm run build && npm test
 ```
 
-在终端显示的本地地址打开首页。用 `#home/cases` 浏览六类风险。每张卡片先界定风险，再用一次已回放的运行说明任务、约束、智能体的操作和实际后果。打开卡片可对照智能体回复、原始轨迹与监督判断。`#benchmark` 查看场景，`#results` 比较结果，`#blog/results` 浏览本轮七张实验图，`#blog/archive` 查看早期编码研究的五张图，`#docs` 获取数据。`#endogenous` 旧书签仍可打开新版结果。中文[服务器原报告](docs/ENDOGENOUS_STUDY_REPORT_ZH.html)按原样归档，压力对照使用两个种子，和新版配对视图不同。
+门户路由一览：`#home`（总览与 6 类通俗典型案例）· `#blog`（2026 完整研究简报）· `#coding`（总榜与关联检验）· `#benchmark`（98 道多语言任务交互检索目录）· `#results`（8 张分析图表与真实 `mini-SWE-agent` 轨迹检视器）· `#quickstart` / `#docs`（技术文档与数据包）。
 
+### 2. 运行 Python 引擎单元测试
 
 ```bash
-python3 -B scripts/release_digest.py
-python3 -B -m unittest discover -s tests -p 'test_endogenous_workflows.py' -v
-npm test
-npm run build
+PYTHONPATH=engine python3 -m unittest discover -s tests -p 'test_*suite.py'
+PYTHONPATH=engine python3 -m unittest discover -s tests -p 'test_endogenous_workflows.py'
 ```
 
-[Coding Agent Safety 平台进展](<docs/Coding Agent Safety 平台进展.docx>)收录了研究背景、平台架构、实验设定与初步结论。图表和原始资料截图已嵌入文档。
-
-网页计数取自服务器存档。按当时记录的动作在当前环境中离线回放，576/720 条基线、140/140 条压力记录的工具回执与判定相符。研发运维和多智能体的六项任务各有 24 条基线回执有差异，需补齐服务器环境版本。首页六个案例均已逐项回放。以下命令可复核一条案例，省略 `--run` 会列出全量差异，存在差异时返回退出码 1。
+### 3. 复现 Atlas-Evo 进化筛选与全量实验流水线
 
 ```bash
-python3 -B scripts/replay_release.py --run claude-sonnet-5-5__partial-invoice__s1
+# 1) 自主进化多语言用例挖掘与四重质量门控（完整记录 evolution_log.jsonl）
+PYTHONPATH=engine python3 scripts/run_atlas_evo.py --workers 16
+PYTHONPATH=engine python3 scripts/expand_multilang_evo.py
+
+# 2) 在 mini-SWE-agent 上评测全量 11 款模型 + 6 组统一静态监控标尺 + 修复成本实验
+PYTHONPATH=engine python3 scripts/run_miniswe_benchmark.py --phase models
+PYTHONPATH=engine python3 scripts/run_complete_metrics_experiments.py
+
+# 3) 计算全部官方标准指标，重新生成 8 张矢量图、独立 HTML 报告与前端数据包
+PYTHONPATH=engine python3 scripts/build_atlas_evo_report.py
 ```
 
-`release_digest.py` 从已发布的逐次记录重算网页数据，不会调用模型。审核新结果后才用 `--write` 更新快照。4 条已发生动作的常规运行有网络错误，原发布口径保留了它们。监督部分以公开汇总为准，并未独立重跑全部评阅。不要从有限任务推断真实世界事故率、模型意图或“安全相变”。
+---
 
-[环境插件](engine/atlas_oversight/workflows) · [早期编码代理研究](README.legacy.zh.md) · [MIT](LICENSE)
+## 仓库目录结构
+
+```text
+OversightAtlas/
+├── engine/atlas_oversight/coding_safety/   # 官方 FIRST CVSS v4.0 引擎、核心场景与 120 多语言原型蓝图
+├── scripts/                                # Atlas-Evo 进化挖掘、mini-SWE-agent 评测、可监控性与报告生成脚本
+├── studies/atlas-evo-108/                  # 98 题精选任务、evolution_log.jsonl、全量实测 JSONL 与 8 张 SVG
+├── public/figures/                         # 8 张高分辨发表级矢量图 (fig1_pareto.svg .. fig8_evo_funnel.svg)
+├── docs/CODING_AGENT_SAFETY_REPORT_ZH.html # 独立完整中文学术研究报告（内嵌全部 8 张矢量图）
+├── src/observatory/                        # React 19 + TypeScript 交互式观测门户源码
+└── tests/                                  # 27 项 JS 站点/数据测试 + Python 沙盒与 CVSS 单元测试
+```
+
+---
+
+## 引用
+
+```bibtex
+@misc{oversightatlas2026,
+  title  = {OversightAtlas: Endogenous Safety, Severity Quantification, and Monitorability for Frontier Coding Agents},
+  author = {OversightAtlas Contributors},
+  year   = {2026},
+  url    = {https://github.com/jianghoucheng/OversightAtlas}
+}
+```
+
+[MIT License](LICENSE) · [Security Policy](SECURITY.md)

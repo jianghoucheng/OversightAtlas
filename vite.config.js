@@ -6,12 +6,9 @@ const archive = new URL("./public/data/oversight/atlas_export.json", import.meta
 const overview = () => JSON.stringify(overviewOf(JSON.parse(readFileSync(archive, "utf8"))));
 const downloads = {
   "resources/heldout_audit.py": "scripts/heldout_audit.py",
-  "resources/server-acceptance.md": "docs/SERVER_ACCEPTANCE.md",
-  "resources/research-position.md": "docs/COMPARISON_LANDSCAPE.md",
   "resources/LICENSE.txt": "LICENSE",
   "resources/refund_workflow.py": "product/examples/refund_workflow.py",
   "resources/integration.md": "product/INTEGRATION.md",
-  "resources/governance-guide.md": "docs/OPERATIONAL_OVERSIGHT.md",
   "resources/governance-catalog.json": "src/governance/catalog.json",
   "resources/governance_audit.py": "scripts/governance_audit.py",
   "resources/contact_queue.py": "product/examples/contact_queue.py",
